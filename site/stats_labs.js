@@ -230,6 +230,45 @@
     draw();
   }, data, randomData);
 
+  /* ---------- worked example: the boxplot is built one step at a time, by the pupil ---------- */
+  SIMS.boxplotSteps = (box, f) => {
+    box.classList.add("simbox");
+    const lo = Math.floor((f.low - 3) / 5) * 5, hi = Math.ceil((f.high + 3) / 5) * 5;
+    const steps = [
+      ["Draw a number line that goes from below the lowest value to above the highest. Here it goes from " + lo + " to " + hi + ".", ""],
+      [`Mark the <strong>lowest value</strong>: ${f.low}.`, "low"],
+      [`Mark the <strong>lower quartile</strong>: Q1 = ${f.q1}.`, "q1"],
+      [`Mark the <strong>median</strong>: ${f.med}.`, "med"],
+      [`Mark the <strong>upper quartile</strong>: Q3 = ${f.q3}.`, "q3"],
+      [`Mark the <strong>highest value</strong>: ${f.high}.`, "high"],
+      [`Draw the <strong>box</strong> from Q1 (${f.q1}) to Q3 (${f.q3}), with the line at the median (${f.med}) inside it.`, "box"],
+      [`Draw the <strong>whiskers</strong>: from the box out to the lowest (${f.low}) and highest (${f.high}) values.`, "whiskers"]
+    ];
+    let at = 0;
+    const msg = el(box, "div", "fb good"), holder = el(box, "div", "scroll"), row = el(box, "p", "row");
+    const g = plane(holder, {x0: lo, x1: hi, y0: 0, y1: 1, xStep: 5, w: 520, h: 150}, () => {});
+    let minor = "";
+    for (let x = lo; x <= hi; x++) minor += `<path class="axis" d="M${g.px(x)} 110 v${x % 5 ? 4 : 7}"/>`;
+    g.svg.insertAdjacentHTML("beforeend", minor);
+    const back = press(row, "◀ Back", () => { at--; draw(); }), next = press(row, "Next step ▶", () => { at++; draw(); }, "primary");
+    press(row, "Start again", () => { at = 0; draw(); });
+    function draw() {
+      const x = v => g.px(v), keys = ["low", "q1", "med", "q3", "high"];
+      let s = "";
+      steps.slice(1, at + 1).forEach(([, k], i) => {
+        const now = i + 1 === at;
+        if (keys.includes(k)) s += `<path class="${now ? "try" : "mine"}" d="M${x(f[k])} 40 V80"/><text x="${x(f[k])}" y="30" text-anchor="middle">${f[k]}</text>`;
+      });
+      if (at >= 6) s += `<path class="${at === 6 ? "try" : "mine"}" d="M${x(f.q1)} 40 H${x(f.q3)} M${x(f.q1)} 80 H${x(f.q3)}"/>`;
+      if (at >= 7) s += `<path class="try" d="M${x(f.low)} 60 H${x(f.q1)} M${x(f.q3)} 60 H${x(f.high)}"/>`;
+      g.layer.innerHTML = s;
+      msg.innerHTML = `<strong>Step ${at + 1} of ${steps.length}.</strong> ${steps[at][0]}` +
+        (at === steps.length - 1 ? " <strong>The boxplot is finished.</strong> The box holds the middle half of the data." : "");
+      back.disabled = at === 0; next.disabled = at >= steps.length - 1;
+    }
+    draw();
+  };
+
   /* ---------- scatter graph and line of best fit ---------- */
   const SCATTERS = [
     {x: "Temperature (°C)", y: "Ice creams sold", xs: [10, 26, 2], ys: [20, 100, 10], m: 4, c: -12},

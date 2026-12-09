@@ -312,6 +312,13 @@
       }
     }
     if (!example.lines.length) return;
+    // a boxplot example: the pupil clicks through the drawing, one line at a time
+    const five = (example.lines[0] || "").match(/lowest ([\d.]+), Q1 ([\d.]+), median ([\d.]+), Q3 ([\d.]+), highest ([\d.]+)/i);
+    if (five && window.SIMS.boxplotSteps) {
+      add(card, "div", {class: "sol"}, example.lines[0]);
+      const [low, q1, med, q3, high] = five.slice(1).map(Number);
+      return window.SIMS.boxplotSteps(add(card, "div", {class: "sol"}), {low, q1, med, q3, high});
+    }
     const out = add(card, "div", {class: "sol", "aria-live": "polite"});
     const row = add(card, "div", {class: "row"});
     let shown = 0;
