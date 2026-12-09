@@ -75,3 +75,10 @@ so the QR code carries that address.
   question of a quiz is its own round (numbered in order), so the tracking page treats a quiz like any other questions. The relay carries a quiz as one round with `items`.
 - Suggested quiz: the tracking page saves the five question types in this browser; the question page then shows them with a Set button for each (it picks a fresh question of that type). It holds no pupil data.
 - Tests: `node tests/test_live.js` (PINs, files, relay, every question's payload has no answers, and the tracking sums against a class worked out by hand).
+
+## Publishing (GitHub Pages)
+
+Live at https://mc-dermott.github.io/n5-revision/ (repo `MC-Dermott/n5-revision`, public, served from the `gh-pages` branch).
+To update after a change: `git add -A && git commit -m "..." && git push`, then `./deploy.sh`.
+`deploy.sh` publishes `site/` without `live/` (the live-class pages need the local relay, so they are not public).
+The GitHub login has no `workflow` scope, which is why this uses a branch rather than a GitHub Actions workflow.
