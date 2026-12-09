@@ -82,3 +82,23 @@ Live at https://mc-dermott.github.io/n5-revision/ (repo `MC-Dermott/n5-revision`
 To update after a change: `git add -A && git commit -m "..." && git push`, then `./deploy.sh`.
 `deploy.sh` publishes `site/` without `live/` (the live-class pages need the local relay, so they are not public).
 The GitHub login has no `workflow` scope, which is why this uses a branch rather than a GitHub Actions workflow.
+
+## Live class questions online (stage 2: Cloudflare Worker) — deployed 2026-12-09 at https://n5-live.n5maths-live.workers.dev
+
+Redeploy after any change to `site/live` or `worker/`: `./build_worker.sh && npx wrangler deploy`. Secrets PASSCODE and KEY_SECRET are already set on the Worker. The revision site itself stays on GitHub Pages; only the live tools go on Cloudflare.
+
+- `worker/index.js` is the same relay as `relay/server.js`, as a Cloudflare Worker. Each class code is one Durable Object that holds the session **in memory only** (never written to storage). `wrangler.toml` sets it up (free plan: SQLite-backed Durable Objects, used as memory only).
+- `build_worker.sh` copies just the live pages, the question bank, the answer checker, pictures and QR code into `dist/` (about 9 MB).
+- **Teacher key**: not stored. It is `HMAC(KEY_SECRET, code)`, so the Worker can check it without remembering anything.
+- **Restore**: if Cloudflare drops a quiet session from memory, the teacher's page notices on its next check and sends the current question back (rebuilt from the question ids), keeping the same class code and round. Pupil pages wait 20 seconds before saying "All done", so they carry on. Answers sent in the last couple of seconds before the drop are lost; pupils can send again.
+- **Passcode**: starting a session needs the passcode (a Worker secret). The teacher page asks for it the first time. Pupils joining need no passcode. Failed passcode tries and code-guessing are throttled.
+- Local tests: `npm run dev:worker` (needs a `.dev.vars` file with `PASSCODE=` and `KEY_SECRET=`, any text, 16+ characters) then `npm run test:worker`. Checked 2026-12-09: passcode, wrong keys, join, question, answers, collect-and-remove, quiz, restore, end, folder safety, plus a browser run (passcode prompt, question set, session dropped and restored).
+
+### To put it online (you do these; I haven't touched any account)
+1. Make a free Cloudflare account. Ask school IT that `*.workers.dev` isn't blocked for pupils.
+2. In this folder: `npm install`, then `npx wrangler login`.
+3. `npx wrangler secret put PASSCODE` (choose a long one), and `npx wrangler secret put KEY_SECRET` (any long random text; keep a copy, changing it breaks running sessions).
+4. `./build_worker.sh && npx wrangler deploy`. It prints the address, like `https://n5-live.<your-name>.workers.dev`. Pupils open that address (it goes to the join page); you use `…/live/teach.html`.
+5. Try it with a colleague's phones on the school wifi before a class.
+- Free plan: about 100,000 Worker requests and 100,000 Durable Object requests a day (check the current limits). Each pupil device checks every 2.5 s, so one lesson of 30 pupils is very roughly 20,000 to 40,000 of each. If you hit the limit, slow the polling in `join.js` or change plan.
+- The "Class tools" links at the top of the live pages point at the site's home (`../index.html`); on the Worker that goes to the join page.

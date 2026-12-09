@@ -438,11 +438,114 @@
     one("Spread", `The ${d.what} for `, [["Which number tells you how spread out they are?", ["Mean", "Standard deviation"], "Standard deviation"], ["Whose standard deviation is bigger?", names, bigSd]], names);
   }, null, randomComparison);
 
+  /* ---------- build a stem-and-leaf diagram, order it, then read it ---------- */
+  const randomStems = () => {
+    const unit = ["minutes", "customers", "marks", "years"][rnd(0, 3)], n = rnd(11, 15);
+    return {unit, values: Array.from({length: n}, () => rnd(1, 5) * 10 + rnd(0, 9))};
+  };
+  SIMS.stemLeafLab = (box, data) => lab(box, "🌿 Build a stem-and-leaf diagram", (body, d) => {
+    const {values, unit} = d, sorted = [...values].sort((a, b) => a - b), n = sorted.length;
+    const stems = [...new Set(sorted.map(v => Math.floor(v / 10)))];
+    const lo = Math.min(...stems), hi = Math.max(...stems), rows = [];
+    for (let s = lo; s <= hi; s++) rows.push(s);
+    const leaves = Object.fromEntries(rows.map(s => [s, []]));   // leaves in the order the pupil put them
+    const done = Object.fromEntries(rows.map(s => [s, 0]));       // how many leaves of the row are in order
+    let sel = null, placed = 0;
+    el(body, "p", "", "<strong>Step 1.</strong> Tap a number, then tap the row for its tens. Only the units digit goes in the row.");
+    const pool = el(body, "div", "chips"), out = el(body, "div"), table = el(body, "table", "prop stem sl"), after = el(body, "div");
+    let selChip = null;
+    shuffle(values).forEach(v => press(pool, v, e => {
+      selChip = e.currentTarget; sel = v;
+      pool.querySelectorAll(".chip").forEach(x => x.classList.toggle("med", x === selChip));
+      out.innerHTML = "";
+    }, "chip"));
+    const stage = () => placed < n ? 1 : rows.some(s => done[s] < leaves[s].length) ? 2 : 3;
+    const paint = () => {
+      table.innerHTML = rows.map(s => {
+        const sortedPart = leaves[s].slice(0, done[s]).map(l => `<span class="chip ok">${l}</span>`).join("");
+        return `<tr data-s="${s}"><th>${s}</th><td>${sortedPart}<span class="rest"></span></td></tr>`;
+      }).join("");
+      rows.forEach(s => {
+        const tr = table.querySelector(`tr[data-s="${s}"]`), rest = tr.querySelector(".rest");
+        if (stage() === 1) { tr.onclick = () => put(s); tr.classList.add("tap"); }
+        const todo = leaves[s].slice(done[s]);
+        todo.forEach(l => {
+          const b = press(rest, l, () => order(s, l, b), "chip");
+          b.disabled = stage() === 1;
+        });
+      });
+    };
+    const put = s => {
+      if (!selChip) return say(out, false, "Tap a number first, then its row.");
+      if (Math.floor(sel / 10) !== s) return say(out, false, `✗ ${sel} is ${Math.floor(sel / 10)} ten${Math.floor(sel / 10) === 1 ? "" : "s"} and ${sel % 10} unit${sel % 10 === 1 ? "" : "s"}, so it goes in row ${Math.floor(sel / 10)}.`);
+      leaves[s].push(sel % 10); placed++;
+      selChip.disabled = true; selChip.classList.remove("med"); selChip = null; sel = null;
+      out.innerHTML = "";
+      paint();
+      if (placed === n) { pool.hidden = true; step2(); }
+    };
+    const order = (s, l, b) => {
+      const left = leaves[s].slice(done[s]);
+      if (l !== Math.min(...left)) return say(out, false, `✗ Not ${l} yet. Row ${s} has a smaller leaf still to go.`);
+      const at = leaves[s].indexOf(l, done[s]);
+      leaves[s].splice(at, 1); leaves[s].splice(done[s], 0, l); done[s]++;
+      out.innerHTML = "";
+      paint();
+      if (stage() === 3) step3();
+    };
+    function step2() {
+      el(after, "p", "", "<strong>Step 2.</strong> Now put each row in order. Tap its leaves, smallest first.");
+      // rows with one leaf are already in order
+      rows.forEach(s => { if (leaves[s].length <= 1) done[s] = leaves[s].length; });
+      paint();
+      if (stage() === 3) step3();
+    }
+    function step3() {
+      after.innerHTML = "";
+      const mid = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+      const counts = {}; sorted.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+      const top = Math.max(...Object.values(counts)), modes = Object.keys(counts).filter(v => counts[v] === top).map(Number);
+      say(out, true, "✓ Diagram finished. Every row is in order.");
+      el(after, "p", "", `<strong>Key:</strong> ${lo} | ${sorted[0] % 10} = ${lo * 10 + sorted[0] % 10} ${unit}. <strong>Step 3.</strong> Use your diagram to answer. Give whole values (stem and leaf), not just the leaf.`);
+      const ask = [["How many values are there?", "n", [n], "Count every leaf."],
+        ["Mode", "mode", top > 1 ? modes : [], "The value that appears most often. Look for the repeated leaf in a row, and give the whole number."],
+        ["Median", "median", [mid], `The middle value of the ordered list. With ${n} values, ${n % 2 ? `it is value number ${(n + 1) / 2}` : `it is halfway between values ${n / 2} and ${n / 2 + 1}`}.`],
+        ["Range", "range", [sorted[n - 1] - sorted[0]], "Highest value minus lowest value. The lowest is the first leaf, the highest is the last."]];
+      const form = el(after, "div", "readvalues"), inputs = ask.map(([label, key, ok, hint]) => {
+        const p = el(form, "p", "", `<label>${label} = </label>`), i = el(p, "input");
+        i.type = "text"; i.inputMode = "decimal"; i.style.width = "5em";
+        if (key === "mode" && !ok.length) { i.placeholder = "none"; }
+        return {i, key, ok, hint};
+      });
+      const msg = el(after, "div");
+      press(el(after, "p", "row"), "Check my answers", () => {
+        let all = true;
+        inputs.forEach(({i, ok, key}) => {
+          const raw = i.value.trim().toLowerCase();
+          const good = key === "mode" && !ok.length ? (raw === "" || raw === "none" || raw === "no mode") : raw !== "" && ok.includes(+raw);
+          i.classList.toggle("bad", !good); if (!good) all = false;
+        });
+        if (all) return say(msg, true, `✓ All correct. The median is ${mid}, so ${Math.floor(n / 2)} value${Math.floor(n / 2) === 1 ? "" : "s"} are below it and as many above.`);
+        const first = inputs.find(({i}) => i.classList.contains("bad"));
+        say(msg, false, `✗ The red ones are not right. ${first.hint}`);
+      }, "primary");
+    }
+    paint();
+  }, data, randomStems);
+
   /* Where each one sits: [lesson id, heading, [[section number, picture]]] */
   window.STATS_LABS = [["finance-and-statistics-comparing-data-sets", "Do it yourself",
-    [[1, "quartileLab"], [2, "boxplotLab"], [5, "compareLab"], [6, "lineLab"], [7, "scatterLab"]]]];
+    [[1, "quartileLab"], [2, "boxplotLab"], [5, "compareLab"], [6, "lineLab"], [7, "scatterLab"]]],
+    ["finance-and-statistics-statistical-graphs", "Do it yourself", [[4, "stemLeafLab"]]]];
   /* practice skills that offer a "Plot it yourself" button */
   window.SKILL_LABS = {"Median and Quartiles": "quartileLab", "Interquartile Range and Spread": "quartileLab",
     "Constructing Boxplots": "boxplotLab", "Scatter Graphs": "scatterLab", "Line Graphs": "lineLab",
-    "Comparing Mean and Standard Deviation": "compareLab"};
+    "Comparing Mean and Standard Deviation": "compareLab", "Stem-and-Leaf Diagrams": "stemLeafLab"};
+  /* the numbers behind a "Key: 2 | 5 = 25 units" diagram printed in a question */
+  window.parseStemLeaf = html => {
+    const m = html.match(/<pre>([\s\S]*?)<\/pre>/); if (!m) return undefined;
+    const values = [], key = m[1].match(/Key: .*? = \d+ (.+)/);
+    m[1].split("\n").forEach(line => { const r = line.match(/^(\d+) \| ([\d ]+)$/); if (r) r[2].trim().split(" ").forEach(l => values.push(+r[1] * 10 + +l)); });
+    return values.length ? {values, unit: key ? key[1].trim() : "units"} : undefined;
+  };
 })();

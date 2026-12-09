@@ -392,16 +392,16 @@
     const slot = el("div", {class: "card"});
     const b = button(add(parent, "div", {class: "row tools"}), lab === "compareLab" ? "🗣️ Practise writing comparisons"
       : /quartileLab|boxplotLab/.test(lab) ? "✏️ Plot it yourself"
-      : /scatterLab|lineLab/.test(lab) ? "✏️ Plot one yourself" : "🛠️ Practise the method step by step", () => {
+      : /scatterLab|lineLab/.test(lab) ? "✏️ Plot one yourself" : lab === "stemLeafLab" ? "✏️ Build the diagram yourself" : "🛠️ Practise the method step by step", () => {
       const open = b.getAttribute("aria-expanded") !== "true";
       b.setAttribute("aria-expanded", open);
-      if (!slot.firstChild) window.SIMS[lab](slot, listed ? listed[0].split(", ").map(Number) : undefined);
+      if (!slot.firstChild) window.SIMS[lab](slot, lab === "stemLeafLab" ? window.parseStemLeaf(q.text) : listed ? listed[0].split(", ").map(Number) : undefined);
       slot.hidden = !open;
     });
     b.setAttribute("aria-expanded", "false");
     slot.hidden = true;
     parent.appendChild(slot);
-    if (openNow && /boxplotLab|scatterLab|lineLab|quartileLab/.test(lab)) b.click();   // in a lesson's check question the tool is already open; the pupil can close it
+    if (openNow && /boxplotLab|scatterLab|lineLab|quartileLab|stemLeafLab/.test(lab)) b.click();   // in a lesson's check question the tool is already open; the pupil can close it
   }
 
   function checkBlock(parent, section, onRight) {

@@ -1,0 +1,22 @@
+# Live class questions on Cloudflare. Nothing here is deployed until you run `npx wrangler deploy` (see README).
+name = "n5-live"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]   # only so the bundler accepts plenary.js, which also runs under Node
+
+# one public address only (no preview addresses)
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "SESSION"
+class_name = "Session"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Session"]

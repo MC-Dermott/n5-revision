@@ -264,3 +264,6 @@ figure{margin:0 0 16px}
 figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .plot .ghost{stroke:var(--good);stroke-width:3;stroke-dasharray:6 5;fill:none}.plot .meanpt{fill:none;stroke:var(--good);stroke-width:2.5}.prop td.done{opacity:.4;text-decoration:line-through}
 .chips .ghostslot{outline:3px dashed var(--good);outline-offset:2px}.chips .bad,.answer input.bad{border-color:var(--bad);background:var(--bad-bg)}.chips small{font-size:11px;margin-left:2px}
+.prop.sl{margin:8px 0;width:100%}.prop.sl th{width:2.5em;font-size:1.2em}.prop.sl td{text-align:left}.prop.sl tr.tap{cursor:pointer}.prop.sl tr.tap:hover td,.prop.sl tr.tap:hover th{background:var(--tint)}
+.prop.sl .chip{display:inline-block;margin:2px 4px 2px 0;min-width:34px}.prop.sl .chip.ok{background:var(--tint);border-color:var(--accent)}
+.readvalues label{font-weight:700}.readvalues input.bad{border-color:var(--bad);background:var(--bad-bg)}

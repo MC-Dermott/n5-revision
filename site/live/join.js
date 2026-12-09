@@ -188,6 +188,11 @@
     if (!S.joined) return;
     if (!document.hidden) {
       const j = await api("GET", {c: S.code});
+      if (!j.ok && j.error === "missing" && (S.lostAt = S.lostAt || Date.now()) && Date.now() - S.lostAt < 20000) {
+        timer = setTimeout(poll, 3000);        // the teacher's page may be putting the session back; wait a little before saying it's over
+        return;
+      }
+      if (j.ok) S.lostAt = 0;
       if (!j.ok && j.error === "missing") {
         S.ended = true;
         app.innerHTML = `<div class="card" style="max-width:520px;margin:0 auto;text-align:center"><h1>All done</h1><p class="soft">This class question has finished. You can close this page.</p></div>`;

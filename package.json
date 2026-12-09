@@ -1,0 +1,19 @@
+{
+  "name": "n5-revision-site",
+  "version": "1.0.0",
+  "description": "N5 Applications of Maths revision site. site/ is static (GitHub Pages); worker/ is the optional Cloudflare relay for live class questions.",
+  "scripts": {
+    "test": "node tests/test_site.js && node tests/test_live.js",
+    "build:worker": "./build_worker.sh",
+    "dev:worker": "./build_worker.sh && wrangler dev --port 8787",
+    "test:worker": "node tests/test_worker.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MC-Dermott/n5-revision.git"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

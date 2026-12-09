@@ -60,8 +60,13 @@
   const joinUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "join.html";
   $("start").addEventListener("click", async () => {
     $("startmsg").textContent = "Starting…";
-    const j = await api("POST", null, {op: "new", title: $("cls").value.trim()});
-    if (!j.ok) { $("startmsg").textContent = j.error === "net" ? "Can't reach the relay. Is it running?" : "Couldn't start (" + j.error + ")."; return; }
+    const j = await api("POST", null, {op: "new", title: $("cls").value.trim(), pass: $("pass").value});
+    if (j.error === "passcode") {
+      $("passrow").hidden = false; $("pass").focus();
+      $("startmsg").textContent = $("pass").value ? "That passcode isn't right." : "Enter the passcode.";
+      return;
+    }
+    if (!j.ok) { $("startmsg").textContent = j.error === "net" ? "Can't reach the relay. Is it running?" : j.error === "slow" ? "Too many tries. Wait a few minutes." : "Couldn't start (" + j.error + ")."; return; }
     S = {code: j.code, key: j.key, cls: $("cls").value.trim(), sid: Math.random().toString(36).slice(2, 8), rounds: [], joined: {}, used: [],
       showNames: false, downloaded: true, started: Date.now()};
     save(); render(); renderSuggest(); renderQuiz(); poll();
@@ -255,6 +260,18 @@
     }
   }
 
+  // If the relay has dropped the session (Cloudflare can do this to a quiet one), put the current question back so pupils can carry on.
+  async function restore() {
+    if (!S.rounds.length) return false;
+    const r = S.rounds[S.rounds.length - 1].r;
+    const parts = S.rounds.filter(x => x.r === r).sort((a, b) => (a.qi || 0) - (b.qi || 0));
+    const variants = e => e.ids.map(id => toVariant(BYID[id].q));
+    const round = parts[0].size > 1 ? {mode: "quiz", items: parts.map(e => ({variants: variants(e)}))} : {mode: parts[0].mode, variants: variants(parts[0])};
+    const j = await api("POST", null, {op: "restore", c: S.code, k: S.key, r, round, title: S.cls});
+    if (j.ok) banner("The relay lost track of the class for a moment and has been put back. Pupils may need to send their last answer again.", "warn");
+    return !!j.ok;
+  }
+
   async function poll() {
     clearTimeout(timer);
     if (!S) return;
@@ -265,7 +282,7 @@
         banner("");
         if (j.items.length) { apply(j.items); save(); lastChange = Date.now(); render(); }
       } else if (j.error === "missing") {
-        banner("The relay no longer has this session (it was restarted or ended). Your results so far are still here. Download them, then end and start again.", "bad");
+        if (!(await restore())) banner("The relay no longer has this session (it was restarted or ended). Your results so far are still here. Download them, then end and start again.", "bad");
       } else banner("Can't reach the relay. Trying again…", "warn");
     }
     timer = setTimeout(poll, document.hidden ? 5000 : 2000);
