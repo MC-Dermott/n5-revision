@@ -267,3 +267,4 @@ figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .prop.sl{margin:8px 0;width:100%}.prop.sl th{width:2.5em;font-size:1.2em}.prop.sl td{text-align:left}.prop.sl tr.tap{cursor:pointer}.prop.sl tr.tap:hover td,.prop.sl tr.tap:hover th{background:var(--tint)}
 .prop.sl .chip{display:inline-block;margin:2px 4px 2px 0;min-width:34px}.prop.sl .chip.ok{background:var(--tint);border-color:var(--accent)}
 .readvalues label{font-weight:700}.readvalues input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.chips .chip.lowhalf{background:var(--tint)}.chips .chip.uphalf{background:var(--warn-bg)}.chips .chip.lowhalf.med,.chips .chip.uphalf.med{border-color:var(--accent);outline:2px solid var(--accent)}

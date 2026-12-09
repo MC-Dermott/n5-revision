@@ -27,6 +27,20 @@
     }
   });
 
+  SIMS.iqrSpread = box => sim(box, {
+    title: "↔️ The interquartile range measures the spread of the middle", ask: "Spread the 12 numbers out. Watch the box (Q1 to Q3) and the IQR.",
+    sliders: [{key: "k", label: "How spread out", min: 1, max: 5, value: 2}],
+    draw({k}) {
+      const data = [-4, -3, -2.5, -2, -1, -0.5, 0.5, 1, 2, 2.5, 3, 4].map(o => 10 + Math.round(o * k) / 2);
+      const med = a => a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
+      const q1 = med(data.slice(0, 6)), q3 = med(data.slice(6)), x = v => 20 + 20 * v;
+      const picture = dots(data).replace("</svg>", `<rect class="accent" x="${x(q1)}" y="14" width="${x(q3) - x(q1)}" height="26" fill="none" stroke-width="3"/>
+        <text x="${x(q1)}" y="10" text-anchor="middle">Q1 ${dp(q1)}</text><text x="${x(q3)}" y="10" text-anchor="middle">Q3 ${dp(q3)}</text></svg>`);
+      return picture + bar("Interquartile range", q3 - q1, 12, "less", dp(q3 - q1)) +
+        `<p class="sum">IQR = Q3 − Q1 = ${dp(q3)} − ${dp(q1)} = <strong>${dp(q3 - q1)}</strong><br>${q3 - q1 < 2 ? "The middle numbers are close together: not very spread out." : "A bigger IQR → the middle numbers are <strong>more spread out</strong>."}</p>`;
+    }
+  });
+
   SIMS.spread = box => sim(box, {
     title: "↔️ Standard deviation measures spread", ask: "The average stays at 10. Spread the dots out.",
     sliders: [{key: "k", label: "How far apart", min: 0, max: 5, value: 2}],
@@ -176,7 +190,7 @@
   });
 
   window.STATS_SIMS = [
-    ["finance-and-statistics-comparing-data-sets", "Averages and spread", [[3, "spread"], [4, "balance"], [5, "twoSets"]]],
+    ["finance-and-statistics-comparing-data-sets", "Averages and spread", [[3, "iqrSpread"], [4, "balance"], [4, "spread"], [5, "twoSets"]]],
     ["finance-and-statistics-probability-and-expected-frequency", "Probability", [[1, "counters"], [2, "twoWay"], [3, "spinners"], [4, "expected"], [5, "rolls"]]],
     ["numeracy-probability", "", [[1, "counters"]]],
     ["numeracy-pie-charts", "Pie charts", [[3, "pie"]]],

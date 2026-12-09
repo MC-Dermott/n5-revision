@@ -170,6 +170,47 @@
     }
   }, data, randomData);
 
+  /* ---------- worked example: the median and quartiles are found one step at a time, by the pupil ---------- */
+  SIMS.quartileSteps = (box, values) => {
+    box.classList.add("simbox");
+    const f = five(values), a = f.sorted, n = a.length, half = Math.floor(n / 2), up = Math.ceil(n / 2), odd = n % 2 === 1;
+    const num = x => +x.toFixed(2);
+    const midOf = (lo, hi) => { const m = hi - lo; return m % 2 ? [lo + (m - 1) / 2] : [lo + m / 2 - 1, lo + m / 2]; };   // index (or two indexes) of the middle of a[lo..hi)
+    const how = (lo, hi, name, value) => {
+      const [i, j] = midOf(lo, hi), m = hi - lo;
+      return j === undefined ? `${name} is the middle of these ${m}: <strong>${num(value)}</strong>.`
+        : `These ${m} numbers have two in the middle, so ${name} is halfway between them: (${a[i]} + ${a[j]}) ÷ 2 = <strong>${num(value)}</strong>.`;
+    };
+    const steps = [
+      `Here are the ${n} numbers, in the order they were written down.`,
+      "Put them <strong>in order</strong>, smallest first. Always do this first.",
+      odd ? `There are ${n} numbers, so the <strong>median</strong> is the middle one, number ${(n + 1) / 2}: <strong>${f.med}</strong>.`
+        : `There are ${n} numbers, so the middle is between number ${n / 2} and number ${n / 2 + 1}. The <strong>median</strong> is halfway between them: (${a[n / 2 - 1]} + ${a[n / 2]}) ÷ 2 = <strong>${num(f.med)}</strong>.`,
+      `The median splits the list into a <strong>lower half</strong> and an <strong>upper half</strong>${odd ? ", and the median itself is left out" : ""}.`,
+      `<strong>Q1</strong> is the middle of the lower half. ${how(0, half, "Q1", f.q1)}`,
+      `<strong>Q3</strong> is the middle of the upper half. ${how(up, n, "Q3", f.q3)}`
+    ];
+    let at = 0;
+    const msg = el(box, "div", "fb good"), line = el(box, "div", "chips ordered"), row = el(box, "p", "row");
+    const back = press(row, "◀ Back", () => { at--; draw(); }), next = press(row, "Next step ▶", () => { at++; draw(); }, "primary");
+    press(row, "Start again", () => { at = 0; draw(); });
+    function draw() {
+      const list = at === 0 ? values : a;
+      const marks = list.map(() => "");
+      if (at >= 2) midOf(0, n).forEach(i => { marks[i] = "med"; });
+      if (at >= 3) a.forEach((_, i) => { if (!marks[i] || !odd) marks[i] = marks[i] || (i < half ? "lowhalf" : i >= up ? "uphalf" : ""); });
+      if (at >= 3 && !odd) midOf(0, n).forEach(i => { marks[i] = i < half ? "lowhalf med" : "uphalf med"; });
+      if (at >= 4) midOf(0, half).forEach(i => { marks[i] = "quart"; });
+      if (at >= 5) midOf(up, n).forEach(i => { marks[i + 0] = "quart"; });
+      line.innerHTML = "";
+      list.forEach((v, i) => el(line, "span", "chip " + marks[i], v));
+      msg.innerHTML = `<strong>Step ${at + 1} of ${steps.length}.</strong> ${steps[at]}` +
+        (at === steps.length - 1 ? ` <strong>Median ${num(f.med)}, Q1 ${num(f.q1)}, Q3 ${num(f.q3)}.</strong> IQR = Q3 − Q1 = ${num(f.q3)} − ${num(f.q1)} = ${num(f.q3 - f.q1)}.` : "");
+      back.disabled = at === 0; next.disabled = at >= steps.length - 1;
+    }
+    draw();
+  };
+
   /* ---------- draw a boxplot: put the five lines on the grid yourself ---------- */
   SIMS.boxplotLab = (box, data) => lab(box, "📦 Draw the boxplot", (body, values) => {
     const f = five(values);
