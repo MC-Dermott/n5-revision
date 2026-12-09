@@ -474,11 +474,16 @@
       if (x.big) add(block, "div", {class: "bigidea"}, `<span>Main idea</span><p>${esc(x.big)}</p>`);
       if (section.teach) { block.appendChild(body); glossary(body, extra.glossary); }
       if (x.figure) add(block, "figure", {class: "card q"}, x.figure + `<figcaption class="soft small">${esc(x.caption || "")}</figcaption>`);
-      for (const name of [].concat(x.sim || [])) window.SIMS[name](add(block, "div", {class: "card q"}));
+      // pictures come first; the "have a go yourself" tools come after the worked examples
+      const labNames = new Set([...(window.STATS_LABS || []), ...(window.NUMERACY_LABS || []), ...(window.GEOMETRY_LABS || [])]
+        .flatMap(([, , list]) => list.map(item => item[1])));
+      const sims = [].concat(x.sim || []);
+      for (const name of sims.filter(s => !labNames.has(s))) window.SIMS[name](add(block, "div", {class: "card q"}));
       section.examples.forEach((e, k) => {
         add(block, "div", {class: "kicker"}, section.examples.length > 1 ? `Worked example ${k + 1}` : "Worked example");
         workedExample(block, e, (x.predict || [])[k]);
       });
+      for (const name of sims.filter(s => labNames.has(s))) window.SIMS[name](add(block, "div", {class: "card q"}));
       if (x.keyIdea) add(block, "div", {class: "keyidea"}, `<div class="kicker">Remember</div>${esc(x.keyIdea)}`);
       if (x.why) add(block, "details", {class: "card q"}, `<summary>Why? ${esc(x.why[0])}</summary><p>${esc(x.why[1])}</p>`);
       if (section.warnings.length) {
