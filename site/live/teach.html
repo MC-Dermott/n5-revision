@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set a question for the class</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body class="live">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../index.html"><span class="logo">N5</span><span><strong>Class tools</strong><small>Teacher pages</small></span></a>
+    <nav class="livebar"><a href="classes.html">PIN lists</a><a href="teach.html" class="on">Set a question</a><a href="track.html">Tracking</a></nav>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <div class="stack">
+    <section class="card" id="setup" hidden>
+      <h1 style="margin-top:0">Set a question for the class</h1>
+      <p class="soft">Pupils join with a code and their PIN. You choose a question and see their answers arrive. Answers are not stored on any website. They pass through to this page and live only here until you close it, so download them if you want to keep them.</p>
+      <div class="grid2">
+        <div><label class="field" for="cls">Class name (goes in the downloaded file)</label><input type="text" id="cls" placeholder="e.g. 4B"></div>
+        <div><label class="field" for="list">Your PIN list (optional, shows names to you only)</label><input type="file" id="list" accept=".csv,text/csv"></div>
+      </div>
+      <p class="small soft" id="listmsg"></p>
+      <label class="row small"><input type="checkbox" id="remember"> Remember the list on this computer</label>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="start" type="button">Start</button><span id="startmsg" class="small soft"></span></div>
+    </section>
+
+    <section id="live" class="stack" hidden>
+      <div class="card">
+        <div class="codebox">
+          <div><div class="kicker" style="margin-top:0">Pupils join with this code</div><div class="bigcode" id="code"></div>
+            <div class="small soft">at <b id="joinurl"></b></div></div>
+          <img id="qr" alt="QR code to join">
+          <div class="stack" style="margin-left:auto">
+            <button class="btn primary" id="showcode" type="button">Show to the class</button>
+            <button class="btn" id="download" type="button">Download results</button>
+            <button class="btn" id="end" type="button">End and clear</button>
+          </div>
+        </div>
+        <div class="small soft" id="clsline" style="margin-top:8px"></div>
+      </div>
+      <div id="banner"></div>
+
+      <div class="card" id="suggestcard" hidden></div>
+
+      <div class="card" id="setcard">
+        <h2 style="margin-top:0">Set a question</h2>
+        <div class="grid2">
+          <div><label class="field" for="unit">Unit</label><select id="unit"></select></div>
+          <div><label class="field" for="topic">Topic</label><select id="topic"></select></div>
+          <div><label class="field" for="skill">Question type</label><select id="skill"></select></div>
+        </div>
+        <div class="row" style="margin:12px 0 4px">
+          <label class="row small"><input type="radio" name="mode" value="same" checked> Same question for everyone</label>
+          <label class="row small"><input type="radio" name="mode" value="each"> Different numbers for each pupil</label>
+        </div>
+        <div class="preview" id="preview"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="set" type="button">Set this question</button>
+          <button class="btn" id="another" type="button">Another one</button>
+          <button class="btn" id="addquiz" type="button">Add to a quiz</button>
+        </div>
+      </div>
+
+      <div class="card" id="quizcard" hidden></div>
+
+      <div class="card" id="resp"></div>
+      <div id="earlier"></div>
+    </section>
+  </div>
+</main>
+<div class="overlay" id="overlay" hidden>
+  <div class="small soft">Join at <b id="ojoin"></b></div>
+  <div class="bigcode" id="ocode"></div>
+  <img id="oqr" alt="QR code to join">
+  <div class="soft">Then type your PIN</div>
+  <button class="btn" id="oclose" type="button">Close</button>
+</div>
+<script src="../data/bank.js"></script>
+<script src="../plain_feedback.js"></script>
+<script src="../check.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="plenary.js"></script>
+<script src="teach.js"></script>
+</body>
+</html>

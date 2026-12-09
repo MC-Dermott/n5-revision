@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class PIN lists</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body class="live">
+<header class="noprint">
+  <div class="wrap top">
+    <a class="brand" href="../index.html"><span class="logo">N5</span><span><strong>Class tools</strong><small>Teacher pages</small></span></a>
+    <nav class="livebar"><a href="classes.html" class="on">PIN lists</a><a href="teach.html">Set a question</a><a href="track.html">Tracking</a></nav>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <h1 class="noprint">Class PIN lists</h1>
+  <div class="stack noprint">
+    <div class="card">
+      <p class="soft">Each pupil gets a 5-character PIN. Pupils type their PIN to join a question, so the website and your downloaded results only ever contain PINs. <b>The list that links PINs to names stays on your computer.</b> Nothing on this page is sent anywhere.</p>
+      <div class="grid2">
+        <div><label class="field" for="cls">Class name</label><input type="text" id="cls" placeholder="e.g. 4B"></div>
+        <div><label class="field" for="load">Add to a list you already saved (optional)</label><input type="file" id="load" accept=".csv,text/csv"></div>
+      </div>
+      <label class="field" for="names" style="margin-top:12px">Pupil names, one per line</label>
+      <textarea id="names" placeholder="Ann Smith&#10;Ben Jones&#10;…"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="make" type="button">Make PINs</button>
+        <span class="soft small" id="msg"></span>
+      </div>
+    </div>
+    <div class="card" id="result" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Your list</h2>
+        <div class="row">
+          <button class="btn primary" id="save" type="button">Download list (spreadsheet)</button>
+          <button class="btn" id="print" type="button">Print PIN slips</button>
+        </div>
+      </div>
+      <p class="soft small">Keep the downloaded file somewhere private, such as your OneDrive. If you lose it, you can't tell whose PIN is whose. Pupils who join later: load the file above, add their names and make PINs again. Existing PINs stay the same.</p>
+      <table class="table" id="table"><thead><tr><th>Class</th><th>Name</th><th>PIN</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="printonly"><div class="slips" id="slips"></div></div>
+</main>
+<script src="plenary.js"></script>
+<script src="classes.js"></script>
+</body>
+</html>

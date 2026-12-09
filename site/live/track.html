@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class tracking</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body class="live">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../index.html"><span class="logo">N5</span><span><strong>Class tools</strong><small>Teacher pages</small></span></a>
+    <nav class="livebar"><a href="classes.html">PIN lists</a><a href="teach.html">Set a question</a><a href="track.html" class="on">Tracking</a></nav>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <div class="stack">
+    <section class="card">
+      <h1 style="margin-top:0">Tracking</h1>
+      <p class="soft">Drop in the results files you downloaded (as many as you like), and your PIN list if you want to see names. Everything is worked out on this computer. Nothing is uploaded.</p>
+      <div class="drop" id="drop">Drop files here, or <label style="text-decoration:underline;cursor:pointer">choose files<input type="file" id="files" accept=".csv,text/csv" multiple hidden></label></div>
+      <p class="small soft" id="loaded"></p>
+    </section>
+    <section id="out" class="stack" hidden>
+      <div class="card">
+        <div class="grid2">
+          <div><label class="field" for="fcls">Class</label><select id="fcls"></select></div>
+          <div><label class="field" for="fsince">From</label><select id="fsince"></select></div>
+          <div><label class="field" for="fmode">One column for each</label><select id="fmode"><option value="lesson">Lesson (date)</option><option value="week">Week</option><option value="month">Month</option></select></div>
+        </div>
+        <div class="row" style="margin-top:10px"><span id="totals" class="soft"></span><button class="btn" id="names" type="button" style="margin-left:auto">Show names</button></div>
+      </div>
+
+      <div class="card" id="suggest"></div>
+
+      <div class="card">
+        <h2 style="margin-top:0">The class, topic by topic</h2>
+        <p class="small soft">Percentage right in each column, hardest topic first. Press a topic to see its question types and the mistakes pupils made. The arrow compares the latest column with everything before it (only shown when there are 3 or more answers on each side).</p>
+        <div id="classtable" style="overflow-x:auto"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Pupils</h2>
+        <p class="small soft">Lowest first. <b>Often</b> means it went badly (under half right) in at least 2 separate lessons, and in at least half the lessons where it came up. Press a pupil for the full picture.</p>
+        <div id="pupils" style="overflow-x:auto"></div>
+      </div>
+      <div class="card" id="detail" hidden></div>
+
+      <div class="card"><h2 style="margin-top:0">Pupils and topics</h2><p class="small soft">Percentage right for each pupil in each topic. Empty means not asked yet.</p><div id="heat" style="overflow-x:auto"></div></div>
+    </section>
+  </div>
+</main>
+<script src="plenary.js"></script>
+<script src="analyse.js"></script>
+<script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio and proportion pictures</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:760px;margin:0 auto;padding:16px} .card{margin:14px 0}</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html#/learn">← Lessons</a></p>
+  <h1 id="title">Ratio and proportion pictures</h1>
+  <p class="soft">Move the sliders and watch what changes.</p>
+</main>
+<script src="extras.js"></script>
+<script src="ratio_sims.js"></script>
+<script src="finance_sims.js"></script>
+<script src="stats_labs.js"></script>
+<script src="stats_sims.js"></script>
+<script src="geometry_labs.js"></script>
+<script src="geometry_sims.js"></script>
+<script src="numeracy_labs.js"></script>
+<script src="numeracy_sims.js"></script>
+<script>
+  const main = document.querySelector("main");
+  const set = new URLSearchParams(location.search).get("set") || "ratio", done = new Set();
+  const SETS = {
+    ratio: ["Ratio and proportion pictures", window.RATIO_SIMS],
+    finance: ["Finance pictures", window.FINANCE_SIMS],
+    stats: ["Statistics pictures and graphs", [...window.STATS_SIMS, ...window.STATS_LABS]],
+    geometry: ["Geometry and measure pictures", [...window.GEOMETRY_SIMS, ...window.GEOMETRY_LABS]],
+    numeracy: ["Numeracy pictures", [...window.NUMERACY_SIMS, ...window.NUMERACY_LABS]]
+  };
+  const [title, groups] = SETS[set] || SETS.ratio;
+  document.title = document.getElementById("title").textContent = title;
+  const merged = new Map();
+  for (const [id, heading, list] of groups) {
+    const key = set === "geometry" || set === "numeracy" ? id : heading + id;
+    const got = merged.get(key) || [id, heading, []];
+    got[1] = got[1] || heading;
+    got[2].push(...list);
+    merged.set(key, got);
+  }
+  for (const [, heading, list] of merged.values()) {
+    if (heading) main.appendChild(Object.assign(document.createElement("h2"), {textContent: heading}));
+    for (const entry of list) {
+      // ratio and finance list [skill, picture]; statistics, geometry and numeracy list [section, picture]
+      const name = entry[1];
+      if (done.has(name)) continue;   // some pictures appear in two lessons
+      done.add(name);
+      window.SIMS[name](main.appendChild(Object.assign(document.createElement("div"), {className: "card q"})));
+    }
+  }
+</script>
+</body>
+</html>
