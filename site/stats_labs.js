@@ -539,7 +539,7 @@
     ["finance-and-statistics-statistical-graphs", "Do it yourself", [[4, "stemLeafLab"]]]];
   /* practice skills that offer a "Plot it yourself" button */
   window.SKILL_LABS = {"Median and Quartiles": "quartileLab", "Interquartile Range and Spread": "quartileLab",
-    "Constructing Boxplots": "boxplotLab", "Scatter Graphs": "scatterLab", "Line Graphs": "lineLab",
+    "Constructing Boxplots": "boxplotLab", "Comparing Boxplots": "boxplotLab", "Scatter Graphs": "scatterLab", "Line Graphs": "lineLab",
     "Comparing Mean and Standard Deviation": "compareLab", "Stem-and-Leaf Diagrams": "stemLeafLab"};
   /* the numbers behind a "Key: 2 | 5 = 25 units" diagram printed in a question */
   window.parseStemLeaf = html => {
