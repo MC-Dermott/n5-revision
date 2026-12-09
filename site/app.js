@@ -313,6 +313,8 @@
     }
     if (!example.lines.length) return;
     // a boxplot example: the pupil clicks through the drawing, one line at a time
+    const sdList = /^<p>Σx =/.test(example.lines[0] || "") && example.intro.replace(/<[^>]+>/g, " ").match(/\d+(?:\.\d+)?(?:, \d+(?:\.\d+)?){4,}/);
+    if (sdList && window.SIMS.sdSteps) return window.SIMS.sdSteps(add(card, "div", {class: "sol"}), sdList[0].split(", ").map(Number));
     const listed = /^<p>Ordered:/.test(example.lines[0] || "") && example.intro.replace(/<[^>]+>/g, " ").match(/\d+(?:\.\d+)?(?:, \d+(?:\.\d+)?){5,}/);
     if (listed && window.SIMS.quartileSteps) return window.SIMS.quartileSteps(add(card, "div", {class: "sol"}), listed[0].split(", ").map(Number));
     const five = (example.lines[0] || "").match(/lowest ([\d.]+), Q1 ([\d.]+), median ([\d.]+), Q3 ([\d.]+), highest ([\d.]+)/i);

@@ -211,6 +211,37 @@
     draw();
   };
 
+  /* ---------- worked example: mean and standard deviation, one step at a time ---------- */
+  SIMS.sdSteps = (box, values) => {
+    box.classList.add("simbox");
+    const n = values.length, num = x => +x.toFixed(2), total = values.reduce((p, c) => p + c, 0), mean = total / n;
+    const dev = values.map(v => num(v - mean)), sq = values.map(v => num((v - mean) ** 2)), ss = num(sq.reduce((p, c) => p + c, 0));
+    const s = Math.sqrt(ss / (n - 1));
+    const steps = [
+      `Here are the ${n} numbers.`,
+      `Add them up: Σx = ${values.join(" + ")} = <strong>${num(total)}</strong>.`,
+      `<strong>Mean</strong>: x̄ = Σx ÷ n = ${num(total)} ÷ ${n} = <strong>${num(mean)}</strong>.`,
+      `Take the mean off each number: <strong>x − x̄</strong>. Some answers are negative.`,
+      `Square each answer: <strong>(x − x̄)²</strong>. Now they are all positive. Add them: Σ(x − x̄)² = <strong>${ss}</strong>.`,
+      `Divide by <strong>n − 1</strong>, which is ${n - 1} (not ${n}): ${ss} ÷ ${n - 1} = ${num(ss / (n - 1))}.`,
+      `Square root it: s = √(${ss} ÷ ${n - 1}) = <strong>${num(s)}</strong>. <strong>The standard deviation is ${num(s)}.</strong>`
+    ];
+    let at = 0;
+    const msg = el(box, "div", "fb good"), holder = el(box, "div", "scroll"), row = el(box, "p", "row");
+    const back = press(row, "◀ Back", () => { at--; draw(); }), next = press(row, "Next step ▶", () => { at++; draw(); }, "primary");
+    press(row, "Start again", () => { at = 0; draw(); });
+    function draw() {
+      const cells = list => list.map(v => `<td>${v}</td>`).join("");
+      let h = `<tr><th>x</th>${cells(values)}${at >= 1 ? `<th>Σx = ${num(total)}</th>` : ""}</tr>`;
+      if (at >= 3) h += `<tr><th>x − x̄</th>${cells(dev)}<td></td></tr>`;
+      if (at >= 4) h += `<tr><th>(x − x̄)²</th>${cells(sq)}<th>Σ = ${ss}</th></tr>`;
+      holder.innerHTML = `<table class="prop">${h}</table>` + (at >= 2 ? `<p class="sum">Mean x̄ = ${num(mean)}${at >= 5 ? ` &nbsp; ${ss} ÷ ${n - 1} = ${num(ss / (n - 1))}` : ""}${at >= 6 ? ` &nbsp; s = √${num(ss / (n - 1))} = ${num(s)}` : ""}</p>` : "");
+      msg.innerHTML = `<strong>Step ${at + 1} of ${steps.length}.</strong> ${steps[at]}`;
+      back.disabled = at === 0; next.disabled = at >= steps.length - 1;
+    }
+    draw();
+  };
+
   /* ---------- draw a boxplot: put the five lines on the grid yourself ---------- */
   SIMS.boxplotLab = (box, data) => lab(box, "📦 Draw the boxplot", (body, values) => {
     const f = five(values);
