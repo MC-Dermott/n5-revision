@@ -464,35 +464,50 @@
     const topicIds = [...new Set(lesson.sections.flatMap(s => s.refs.map(r => r[0])))];
     const colour = COLOURS[lesson.unit] || "var(--accent)";
 
+    const part = parseInt(number, 10), onSection = part >= 1 && part <= n;
+    const href = j => `#/learn/${lesson.id}/${j}`;
     app.innerHTML = "";
-    const hero = add(app, "section", {class: "hero", style: `--unit:${colour}`});
-    const words = add(hero, "div", {}, `<p class="crumb"><a href="#/learn">All lessons</a> / ${esc(lesson.unit)}</p><h1>${esc(lesson.title)}</h1>` +
-      (extra.summary ? `<p class="lead">${esc(extra.summary)}</p>` : "") +
-      (extra.realWorld ? `<div class="card realworld"><div class="kicker">When would I use this?</div>${esc(extra.realWorld)}</div>` : "") +
-      `<p class="row"><span class="pill">${n} section${n > 1 ? "s" : ""}</span>${lesson.worksheet ? '<span class="pill">Same as your class sheet</span>' : ""}</p>`);
-    const badge = examBadge(lesson.id);
-    if (badge) words.insertAdjacentHTML("beforeend", badge);
-    const actions = add(words, "div", {class: "row"});
-    const goTo = j => document.getElementById("s" + j).scrollIntoView({behavior: "smooth"});
-    button(actions, "Start the lesson ↓", () => goTo(1), "primary");
-    button(actions, "Teach this lesson", () => { document.body.classList.add("teaching"); document.getElementById("s1").scrollIntoView(); });
-    if (extra.art) add(hero, "div", {class: "art"}, extra.art);
 
+    /* The lesson's front page: what it is, then one button per section. */
+    if (!onSection) {
+      const hero = add(app, "section", {class: "hero", style: `--unit:${colour}`});
+      const words = add(hero, "div", {}, `<p class="crumb"><a href="#/learn">All lessons</a> / ${esc(lesson.unit)}</p><h1>${esc(lesson.title)}</h1>` +
+        (extra.summary ? `<p class="lead">${esc(extra.summary)}</p>` : "") +
+        (extra.realWorld ? `<div class="card realworld"><div class="kicker">When would I use this?</div>${esc(extra.realWorld)}</div>` : "") +
+        `<p class="row"><span class="pill">${n} section${n > 1 ? "s" : ""}</span>${lesson.worksheet ? '<span class="pill">Same as your class sheet</span>' : ""}</p>`);
+      const badge = examBadge(lesson.id);
+      if (badge) words.insertAdjacentHTML("beforeend", badge);
+      const actions = add(words, "div", {class: "row"});
+      add(actions, "a", {class: "btn primary", href: href(1)}, "Start the lesson →");
+      button(actions, "Teach this lesson", () => { document.body.classList.add("teaching"); location.hash = href(1); });
+      if (extra.art) add(hero, "div", {class: "art"}, extra.art);
+      const list = add(app, "div", {class: "sections"});
+      add(list, "h2", {}, "Sections");
+      lesson.sections.forEach((s, j) => add(list, "a", {class: "card secbtn", href: href(j + 1), style: `--unit:${colour}`},
+        `<span class="num">${j + 1}</span><strong>${esc(s.title)}</strong><i>${sectionDone(s) ? "✓ done" : "Open →"}</i>`));
+      const foot = add(app, "div", {class: "row foot"});
+      add(foot, "a", {class: "btn", href: "#/learn"}, "← All lessons");
+      for (const t of topicIds.slice(0, 1)) add(foot, "a", {class: "btn", href: "#/topic/" + t}, "Go straight to practice →");
+      return;
+    }
+
+    /* One section on its own page. */
+    const bar = add(app, "div", {class: "lessonbar"}, `<p class="crumb"><a href="#/learn">All lessons</a> / <a href="#/learn/${lesson.id}">${esc(lesson.title)}</a> / Section ${part} of ${n}</p>`);
     const layout = add(app, "div", {class: "lesson"});
     const side = add(layout, "aside");
     add(side, "div", {class: "kicker"}, "In this lesson");
     const contents = add(side, "div", {class: "contents"});
-    const links = lesson.sections.map((s, j) => {
-      const b = add(contents, "button", {type: "button", onclick: () => goTo(j + 1)},
-        `<span>${j + 1}</span>${esc(s.title)}<i>${sectionDone(s) ? " ✓" : ""}</i>`);
-      return b;
-    });
+    const links = lesson.sections.map((s, j) => add(contents, "button", {type: "button", class: j + 1 === part ? "on" : "", onclick: () => { location.hash = href(j + 1); }},
+      `<span>${j + 1}</span>${esc(s.title)}<i>${sectionDone(s) ? " ✓" : ""}</i>`));
+    add(side, "p", {class: "small"}, `<a href="#/learn/${lesson.id}">← All sections</a>`);
     add(side, "div", {class: "kicker"}, "Then");
     for (const t of topicIds) add(side, "p", {class: "small"}, `<a href="#/topic/${t}">Practise ${esc(B.topics.find(x => x.id === t).name)}</a>`);
+    button(side, "Teach this lesson", () => document.body.classList.add("teaching"));
 
     const main = add(layout, "article");
     button(main, "Leave teaching view", () => document.body.classList.remove("teaching"), "leave");
     lesson.sections.forEach((section, j) => {
+      if (j + 1 !== part) return;
       const x = extraFor(section, j);
       const block = add(main, "section", {id: "s" + (j + 1), class: "partblock"});
       const head = add(block, "div", {class: "parthead"});
@@ -522,11 +537,10 @@
       if (section.refs.length) checkBlock(block, section, () => { links[j].querySelector("i").textContent = " ✓"; });
     });
     const foot = add(main, "div", {class: "row foot"});
-    add(foot, "a", {class: "btn", href: "#/learn"}, "← All lessons");
-    for (const t of topicIds.slice(0, 1)) add(foot, "a", {class: "btn primary", href: "#/topic/" + t}, "Now practise →");
-    const part = parseInt(number, 10);
-    // pictures above the target have set sizes only once loaded, so jump after layout
-    if (part >= 1 && part <= n) requestAnimationFrame(() => document.getElementById("s" + part).scrollIntoView());
+    if (part > 1) add(foot, "a", {class: "btn", href: href(part - 1)}, `← ${esc(lesson.sections[part - 2].title)}`);
+    else add(foot, "a", {class: "btn", href: `#/learn/${lesson.id}`}, "← All sections");
+    if (part < n) add(foot, "a", {class: "btn primary", href: href(part + 1)}, `Next: ${esc(lesson.sections[part].title)} →`);
+    else for (const t of topicIds.slice(0, 1)) add(foot, "a", {class: "btn primary", href: "#/topic/" + t}, "Now practise →");
   }
 
   // ---------------------------------------------------------------- pages
@@ -913,7 +927,7 @@
     const here = page === "topic" ? "practice" : page;
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + here));
     tally();
-    if (!(inLesson && sub)) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   window.addEventListener("keydown", e => { if (e.key === "Escape") document.body.classList.remove("teaching"); });

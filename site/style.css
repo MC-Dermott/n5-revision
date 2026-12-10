@@ -274,3 +274,10 @@ figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .examfreq .years{display:flex;gap:4px}
 .examfreq .yr{min-width:30px;text-align:center;padding:4px 0;border-radius:6px;font-size:12px;font-weight:700;border:2px solid var(--line);color:var(--soft,#667)}
 .examfreq .yr.in{background:var(--tint);border-color:var(--accent);color:inherit}
+.sections{margin:22px 0}.sections h2{margin:0 0 10px}
+.secbtn{display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:16px 18px;text-decoration:none;color:var(--ink);border-left:6px solid var(--unit,var(--accent))}
+.secbtn .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--unit,var(--accent));color:#fff;font-weight:800;flex:none}
+.secbtn strong{flex:1;font-size:1.1rem}.secbtn i{font-style:normal;color:var(--soft);white-space:nowrap}.secbtn:hover{background:var(--tint)}
+.lessonbar{margin:4px 0 14px}.lessonbar .crumb{margin:0}
+.contents button.on{background:var(--tint);font-weight:800;border-left:3px solid var(--accent);margin-left:-2px}
+.teaching .lessonbar{display:none}
