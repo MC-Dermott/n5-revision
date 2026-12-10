@@ -94,7 +94,10 @@
 
   /* An answer input; returns a function giving the current answer. */
   /* A sentence with blanks: literal text, and a drop-down wherever there is a list of choices. */
+  // the pupil chooses the starter ("On average,") from a list instead of being given it
+  const STARTERS = ["In total,", "On average,", "Most of the time,", "At the start,"];
   function sentence(parent, frame, initial, onChange) {
+    if (typeof frame[0] === "string" && frame[0].startsWith("On average, ")) frame = [STARTERS, frame[0].slice("On average,".length), ...frame.slice(1)];
     const box = add(parent, "div", {class: "frame"}), blanks = [];
     for (const piece of frame) {
       if (typeof piece === "string") { box.appendChild(document.createTextNode(piece)); continue; }
