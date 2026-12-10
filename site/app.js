@@ -547,12 +547,12 @@
   }
 
   // ---------------------------------------------------------------- pages
-  function topicCards(parent, topics, href) {
+  function topicCards(parent, topics, href, note) {
     const grid = add(parent, "div", {class: "grid"});
     for (const t of topics) {
       const s = stats(allOf(t));
       add(grid, "a", {class: "card", href: href(t), style: `--unit:${COLOURS[t.unit] || "var(--accent)"}`},
-        `<h3>${esc(t.name)}</h3><div class="soft small">${t.levels.length} skill${t.levels.length > 1 ? "s" : ""}</div>
+        `<h3>${esc(t.name)}</h3><div class="soft small">${t.levels.length} skill${t.levels.length > 1 ? "s" : ""}</div>${note ? note(t) : ""}
          <div class="bar"><i style="width:${100 * s.right / s.n}%"></i></div><div class="soft small">${s.right}/${s.n} right</div>`);
     }
   }
@@ -591,20 +591,45 @@
     button(row2, `Flagged (${flagged.length})`, () => runSet("Flagged", "",
       () => flagged.map(id => BYID[id].q), "#/practice")).disabled = !flagged.length;
 
-    nmPanel(app);
-
-    for (const u of UNITS) {
-      add(app, "h2", {}, u);
-      topicCards(app, COURSE.filter(t => t.unit === u), t => "#/topic/" + t.id);
-    }
+    /* Pick one topic. The filters at the top narrow the list: by unit, and to the topics that come up in every exam. */
+    add(app, "h2", {}, "Choose a topic");
+    const nmOf = {};
+    for (const item of NM) for (const [id] of item.from) (nmOf[id] = nmOf[id] || []).push(item.name);
+    const filters = add(app, "div", {class: "row filters"}), grid = add(app, "div");
+    let pastOnly = [];   // the "past papers only" list, shown only when no filter is on
+    const draw = () => {
+      pastOnly.forEach(e => { e.hidden = practiceFilter.unit !== "All units" || practiceFilter.never; });
+      filters.innerHTML = "";
+      add(filters, "span", {class: "soft"}, "Show:");
+      for (const u of ["All units", ...UNITS]) button(filters, u, () => { practiceFilter.unit = u; draw(); }, practiceFilter.unit === u ? "primary" : "");
+      if (NM.length) {
+        const nb = button(filters, "⭐ Never miss only", () => { practiceFilter.never = !practiceFilter.never; draw(); }, practiceFilter.never ? "primary" : "");
+        nb.setAttribute("aria-pressed", practiceFilter.never);
+        nb.title = `Topics that came up in every National 5 exam since ${window.NEVER_MISS.first}`;
+      }
+      grid.innerHTML = "";
+      const shown = COURSE.filter(t => (practiceFilter.unit === "All units" || t.unit === practiceFilter.unit) && (!practiceFilter.never || nmOf[t.id]));
+      if (practiceFilter.never) add(grid, "p", {class: "soft"}, `These topics came up in <strong>every</strong> National 5 exam since ${window.NEVER_MISS.first} (${window.NEVER_MISS.years} exams). Learn these first.`);
+      if (!shown.length) return add(grid, "p", {class: "soft"}, "No topics match.");
+      for (const u of UNITS) {
+        const list = shown.filter(t => t.unit === u);
+        if (!list.length) continue;
+        add(grid, "h2", {}, u);
+        topicCards(grid, list, t => "#/topic/" + t.id, t => nmOf[t.id] ? `<div class="small nm"><span class="pill">⭐ Never miss</span> ${esc([...new Set(nmOf[t.id])].join(", "))}</div>` : "");
+      }
+    };
+    draw();
 
     // past paper skills with no generated questions yet
+    const firstPast = app.children.length;
     const covered = new Set(B.topics.map(t => PP_ALIAS[t.name] || t.name));
     const extra = Object.keys(B.pastPapers).filter(k => !covered.has(k.split("|")[1]));
     if (extra.length) {
       add(app, "h2", {}, "Past papers only");
       add(app, "p", {class: "soft"}, "No practice questions yet. Here are real exam questions with the answers.");
       for (const k of extra) papers(app, k.split("|")[1], B.pastPapers[k]);
+      pastOnly = [...app.children].slice(firstPast);
+      draw();
     }
   }
 
@@ -641,50 +666,58 @@
   });
 
   /* "Never miss" topics: came up in every exam since 2018 (site/never_miss.js, made from the past papers). */
+  const practiceFilter = {unit: "All units", never: false};   // kept while the pupil moves between topics
   const NM = (window.NEVER_MISS || {items: []}).items;
   const NM_LOOKUP = id => COURSE.find(t => t.id === id);
   const nmLevels = item => item.from.flatMap(([id, skills]) => {
     const t = NM_LOOKUP(id);
     return t ? t.levels.filter(l => !l.noncalc && (!skills.length || skills.includes(l.name))) : [];
   });
-  const nmLine = item => `${item.marksPerYear} marks a year on average`;
-  /* Topics in a random order, the ones worth more marks tending to come first. */
+    /* Topics in a random order, the ones worth more marks tending to come first. */
   const nmOrder = () => shuffle(NM.filter(i => nmLevels(i).length))
     .map(i => ({i, k: -Math.log(Math.random()) / i.marksPerYear})).sort((a, b) => a.k - b.k).map(x => x.i);
 
-  function nmPanel(parent) {
-    if (!NM.length) return;
-    const nm = window.NEVER_MISS;
-    add(parent, "h2", {}, "Never miss");
-    add(parent, "p", {class: "soft"},
-      `These ${NM.length} topics came up in <strong>every</strong> National 5 exam since ${nm.first} (${nm.years} exams). Together they are about ${Math.round(NM.reduce((a, i) => a + i.pct, 0))}% of all the marks. Learn these first.`);
-    const row = add(parent, "div", {class: "row"});
-    button(row, "Never-miss mix of 10", () => runSet("Never miss: mixed set", "10 questions from topics that come up every year.",
-      () => nmOrder().slice(0, 10).map(i => pick(nmLevels(i), 1)[0]).filter(Boolean), "#/practice"), "primary");
-    const link = add(row, "a", {class: "btn", href: "#/test"}, "Never-miss timed test");
-    const grid = add(parent, "div", {class: "grid"});
-    for (const item of NM) {
-      const levels = nmLevels(item), s = stats(levels.flatMap(l => l.questions));
-      const card = add(grid, "a", {class: "card", href: "#/practice"},
-        `<h3>${esc(item.name)}</h3><div class="soft small">${esc(nmLine(item))}</div>
-         <div class="bar"><i style="width:${100 * s.right / (s.n || 1)}%"></i></div><div class="soft small">${s.right}/${s.n} right</div>`);
-      card.addEventListener("click", e => { e.preventDefault(); runSet(item.name, esc(nmLine(item)), () => pick(levels, 6), "#/practice"); });
-    }
+  /* Gap Buster looks like Practice: pick a topic (filtered by unit), then see that topic's common mistakes. */
+  const gapTopics = g => [...new Set(g.from.map(([name]) => COURSE.find(x => x.name === name)).filter(Boolean))];
+  const gapFilter = {unit: "All units"};
+  function gaps() {
+    app.innerHTML = `<h1>Gap Buster</h1><p class="soft">These are mistakes people often make. Choose a topic, read the tips, then try some questions.</p>`;
+    add(app, "h2", {}, "Choose a topic");
+    const filters = add(app, "div", {class: "row filters"}), grid = add(app, "div");
+    const draw = () => {
+      filters.innerHTML = "";
+      add(filters, "span", {class: "soft"}, "Show:");
+      for (const u of ["All units", ...UNITS]) button(filters, u, () => { gapFilter.unit = u; draw(); }, gapFilter.unit === u ? "primary" : "");
+      grid.innerHTML = "";
+      for (const u of UNITS) {
+        if (gapFilter.unit !== "All units" && gapFilter.unit !== u) continue;
+        const topics = COURSE.filter(t => t.unit === u && GAPS.some(g => gapTopics(g).includes(t)));
+        if (!topics.length) continue;
+        add(grid, "h2", {}, u);
+        const cards = add(grid, "div", {class: "grid"});
+        for (const t of topics) {
+          const list = GAPS.filter(g => gapTopics(g).includes(t));
+          add(cards, "a", {class: "card", href: "#/gaps/" + t.id, style: `--unit:${COLOURS[t.unit] || "var(--accent)"}`},
+            `<h3>${esc(t.name)}</h3><div class="soft small">${list.length} common mistake${list.length > 1 ? "s" : ""}</div>
+             <ul class="small gaplist">${list.map(g => `<li>${esc(g.title)}</li>`).join("")}</ul>`);
+        }
+      }
+    };
+    draw();
   }
 
-  function gaps() {
-    app.innerHTML = `<h1>Gap Buster</h1><p class="soft">These are mistakes people often make. Read the tip. Then try some questions.</p>`;
-    for (const u of UNITS) {
-      add(app, "h2", {}, u);
-      for (const g of GAPS.filter(x => x.unit === u)) {
-        const levels = gapLevels(g), s = stats(levels.flatMap(l => l.questions));
-        const card = add(app, "div", {class: "card q"});
-        add(card, "h3", {}, esc(g.title));
-        add(card, "p", {}, esc(g.tip));
-        const row = add(card, "div", {class: "row"});
-        button(row, "Bust this gap", () => runSet(g.title, `<strong>Tip:</strong> ${esc(g.tip)}`, () => pick(levels, 6), "#/gaps"), "primary");
-        add(row, "span", {class: "soft small"}, `${esc(g.cite)} · ${s.right} right so far`);
-      }
+  function gapTopic(id) {
+    const t = COURSE.find(x => x.id === id), list = t ? GAPS.filter(g => gapTopics(g).includes(t)) : [];
+    if (!list.length) return gaps();
+    app.innerHTML = `<p><a href="#/gaps">← All topics</a></p><h1>${esc(t.name)}: common mistakes</h1>`;
+    for (const g of list) {
+      const levels = gapLevels(g), s = stats(levels.flatMap(l => l.questions));
+      const card = add(app, "div", {class: "card q"});
+      add(card, "h3", {}, esc(g.title));
+      add(card, "p", {}, esc(g.tip));
+      const row = add(card, "div", {class: "row"});
+      button(row, "Bust this gap", () => runSet(g.title, `<strong>Tip:</strong> ${esc(g.tip)}`, () => pick(levels, 6), "#/gaps/" + t.id), "primary");
+      add(row, "span", {class: "soft small"}, `${esc(g.cite)} · ${s.right} right so far`);
     }
   }
 
@@ -922,7 +955,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg), gaps, test: testSetup, gym, results};
+    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");

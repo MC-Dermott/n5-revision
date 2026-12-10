@@ -281,3 +281,5 @@ figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .lessonbar{margin:4px 0 14px}.lessonbar .crumb{margin:0}
 .contents button.on{background:var(--tint);font-weight:800;border-left:3px solid var(--accent);margin-left:-2px}
 .teaching .lessonbar{display:none}
+.nm{margin-top:6px}.nm .pill{background:var(--warn-bg);color:var(--warn)}
+.gaplist{margin:6px 0 0;padding-left:18px;color:var(--soft)}
