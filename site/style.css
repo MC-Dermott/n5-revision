@@ -283,3 +283,5 @@ figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .teaching .lessonbar{display:none}
 .nm{margin-top:6px}.nm .pill{background:var(--warn-bg);color:var(--warn)}
 .gaplist{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+.pill.hard{background:var(--warn-bg);color:var(--warn);font-weight:800}
+.ppq-row{display:flex;align-items:center;gap:14px;margin-bottom:8px;padding:10px 14px}.ppq-row strong{flex:1}.ppq-row input{width:22px;height:22px}

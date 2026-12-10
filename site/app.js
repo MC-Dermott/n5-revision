@@ -15,6 +15,7 @@
   const KEY = "n5apps-revision-v1";
   let store;
   try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+  store.pp = store.pp || {};          // past paper question link -> ticked as done
   store.done = store.done || {};      // question id -> true (right) / false
   store.flags = store.flags || {};
   store.tests = store.tests || [];
@@ -79,6 +80,7 @@
     const head = add(card, "div", {class: "head"});
     add(head, "h3", {}, `${number} · ${esc(t.name)}`);
     const right = add(head, "div", {class: "row"});
+    if (q.ch) add(right, "span", {class: "pill hard"}, "🔥 Challenging");
     add(right, "span", {class: "pill"}, esc(l.name));
     const flag = button(right, store.flags[q.id] ? "⚑ Flagged" : "⚐ Flag", () => {
       if (store.flags[q.id]) delete store.flags[q.id]; else store.flags[q.id] = true;
@@ -639,12 +641,48 @@
     add(d, "div", {class: "links"}, links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(""));
   }
 
-  function topic(id) {
+  /* The real SQA questions for a topic: [wanted name, links] or null. */
+  function pastPapersFor(t) {
+    const wanted = PP_ALIAS[t.name] || t.name;
+    const key = [t.unit + "|" + wanted, ...Object.keys(B.pastPapers)].find(k => B.pastPapers[k] && k.split("|")[1] === wanted);
+    return key ? [wanted, B.pastPapers[key]] : null;
+  }
+
+  /* Only the real exam questions for one topic, to work through and tick off. */
+  function pastPaperPage(t) {
+    const [, links] = pastPapersFor(t);
+    app.innerHTML = `<p><a href="#/topic/${t.id}">← ${esc(t.name)}</a></p><h1>${esc(t.name)}: past paper questions</h1>
+      <p class="soft">Real SQA questions, newest first. Each one opens with its marking instructions. Try it on paper first, then check your working against them. Tick it when you have done it.</p>`;
+    const doneCount = () => links.filter(l => store.pp[l.url]).length;
+    const row = add(app, "div", {class: "row"});
+    const count = add(row, "span", {class: "pill"}, "");
+    const list = add(app, "div", {class: "ppq"});
+    const update = () => { count.textContent = `${doneCount()} of ${links.length} done`; };
+    button(row, "🎲 Give me one I have not done", () => {
+      const left = links.filter(l => !store.pp[l.url]);
+      if (!left.length) return alert("You have ticked every question for this topic.");
+      window.open(left[Math.floor(Math.random() * left.length)].url, "_blank", "noopener");
+    }, "primary");
+    for (const l of links) {
+      const r = add(list, "div", {class: "card ppq-row"});
+      const box = add(r, "input", {type: "checkbox", "aria-label": `${l.label} done`});
+      box.checked = !!store.pp[l.url];
+      box.addEventListener("change", () => { if (box.checked) store.pp[l.url] = true; else delete store.pp[l.url]; save(); update(); });
+      add(r, "strong", {}, esc(l.label));
+      add(r, "a", {class: "btn", href: l.url, target: "_blank", rel: "noopener"}, "Open question ↗");
+    }
+    update();
+  }
+
+  function topic(id, sub) {
     const t = B.topics.find(x => x.id === id);
     if (!t) return practice();
+    if (sub === "papers" && pastPapersFor(t)) return pastPaperPage(t);
     app.innerHTML = `<p><a href="#/practice">← All topics</a></p><h1>${esc(t.name)}</h1>`;
     const actions = add(app, "div", {class: "row"});
     button(actions, "A mix of everything", () => runSet(t.name, "", () => pick(t.levels, 8), "#/topic/" + t.id), "primary");
+    const pp = pastPapersFor(t);
+    if (pp) add(actions, "a", {class: "btn", href: `#/topic/${t.id}/papers`}, `📄 Past paper questions only (${pp[1].length})`);
     const taught = lessonLink(t.levels[0].name, t.id);
     if (taught) add(actions, "a", {class: "btn", href: taught.replace(/\/\d+$/, "")}, "Read the lesson");
     add(app, "h2", {}, "Or one skill at a time");
@@ -955,7 +993,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, results};
+    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");

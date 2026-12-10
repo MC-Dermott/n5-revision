@@ -387,6 +387,9 @@ def main():
             for level in levels:
                 with contextlib.redirect_stdout(io.StringIO()):
                     qs, notes = export_level(unit, name, level)
+                for q in qs:   # "Challenging": the harder exam-style versions that real papers have (2022 Q8 two pizzas, 2024 Q6 two cakes)
+                    if level and level.startswith("Exam Style") and re.search(r"\b(two|three) identical\b", q["text"]):
+                        q["ch"] = 1
                 all_notes[(name, level or name)] = notes
                 entry["levels"].append({"name": level or name, "questions": qs,
                                         "exam": bool(level and level.startswith("Exam Style"))})
