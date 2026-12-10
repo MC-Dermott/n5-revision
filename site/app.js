@@ -432,6 +432,28 @@
     fill();
   }
 
+  /* "In the exam" badge for a lesson: how often its topic came up in the exams since 2018 (site/never_miss.js). */
+  function examBadge(lessonId) {
+    const E = window.EXAM_FREQ;
+    const names = E && E.lessons[lessonId];
+    if (!names) return "";
+    const n = E.years.length;
+    const lines = [...new Set(names)].map(name => {
+      const t = E.topics[name];
+      if (!t) return "";
+      const total = t.p1 + t.p2, p1 = total ? t.p1 / total : 0;
+      const paper = !total ? "" : p1 === 0 ? "Always on Paper 2." : p1 === 1 ? "Always on Paper 1." : p1 >= 0.75 ? "Mostly on Paper 1." : p1 <= 0.25 ? "Mostly on Paper 2." : "On both papers.";
+      const marks = t.marksPerYear >= 1 ? `About ${Math.round(t.marksPerYear * 10) / 10} marks a year.` : "Only a few marks.";
+      const how = t.sittings === n ? `<strong>Came up in all ${n} exams</strong> since ${E.years[0]}.`
+        : `Came up in <strong>${t.sittings} of ${n}</strong> exams since ${E.years[0]}.`;
+      const tip = t.sittings === n ? "Learn this one well." : t.sittings >= n - 1 ? "It nearly always comes up." : "It does not come up every year, but it can.";
+      const grid = E.years.map(y => `<span class="yr ${t.years.includes(y) ? "in" : ""}" title="${y}${t.years.includes(y) ? ": came up" : ": did not come up"}">${String(y).slice(2)}</span>`).join("");
+      return `<div class="examline"><div>${names.length > 1 ? `<b>${esc(name.replace(/;.*/, ""))}</b><br>` : ""}${how} ${marks} ${paper} ${tip}</div>
+        <div class="years" aria-label="Years it came up">${grid}</div></div>`;
+    }).join("");
+    return `<div class="card examfreq"><div class="kicker">In the exam</div>${lines}<p class="soft small">Based on the ${n} N5 Applications exams sat since ${E.years[0]} (2021 was not sat).</p></div>`;
+  }
+
   function lessonPage(id, number) {
     const lesson = B.lessons.find(x => x.id === id);
     if (!lesson) return learn();
@@ -448,6 +470,8 @@
       (extra.summary ? `<p class="lead">${esc(extra.summary)}</p>` : "") +
       (extra.realWorld ? `<div class="card realworld"><div class="kicker">When would I use this?</div>${esc(extra.realWorld)}</div>` : "") +
       `<p class="row"><span class="pill">${n} section${n > 1 ? "s" : ""}</span>${lesson.worksheet ? '<span class="pill">Same as your class sheet</span>' : ""}</p>`);
+    const badge = examBadge(lesson.id);
+    if (badge) words.insertAdjacentHTML("beforeend", badge);
     const actions = add(words, "div", {class: "row"});
     const goTo = j => document.getElementById("s" + j).scrollIntoView({behavior: "smooth"});
     button(actions, "Start the lesson ↓", () => goTo(1), "primary");
@@ -550,6 +574,8 @@
     button(row2, `Flagged (${flagged.length})`, () => runSet("Flagged", "",
       () => flagged.map(id => BYID[id].q), "#/practice")).disabled = !flagged.length;
 
+    nmPanel(app);
+
     for (const u of UNITS) {
       add(app, "h2", {}, u);
       topicCards(app, COURSE.filter(t => t.unit === u), t => "#/topic/" + t.id);
@@ -597,6 +623,38 @@
     return t.levels.filter(l => !skills.length || skills.includes(l.name));
   });
 
+  /* "Never miss" topics: came up in every exam since 2018 (site/never_miss.js, made from the past papers). */
+  const NM = (window.NEVER_MISS || {items: []}).items;
+  const NM_LOOKUP = id => COURSE.find(t => t.id === id);
+  const nmLevels = item => item.from.flatMap(([id, skills]) => {
+    const t = NM_LOOKUP(id);
+    return t ? t.levels.filter(l => !l.noncalc && (!skills.length || skills.includes(l.name))) : [];
+  });
+  const nmLine = item => `${item.marksPerYear} marks a year on average`;
+  /* Topics in a random order, the ones worth more marks tending to come first. */
+  const nmOrder = () => shuffle(NM.filter(i => nmLevels(i).length))
+    .map(i => ({i, k: -Math.log(Math.random()) / i.marksPerYear})).sort((a, b) => a.k - b.k).map(x => x.i);
+
+  function nmPanel(parent) {
+    if (!NM.length) return;
+    const nm = window.NEVER_MISS;
+    add(parent, "h2", {}, "Never miss");
+    add(parent, "p", {class: "soft"},
+      `These ${NM.length} topics came up in <strong>every</strong> National 5 exam since ${nm.first} (${nm.years} exams). Together they are about ${Math.round(NM.reduce((a, i) => a + i.pct, 0))}% of all the marks. Learn these first.`);
+    const row = add(parent, "div", {class: "row"});
+    button(row, "Never-miss mix of 10", () => runSet("Never miss: mixed set", "10 questions from topics that come up every year.",
+      () => nmOrder().slice(0, 10).map(i => pick(nmLevels(i), 1)[0]).filter(Boolean), "#/practice"), "primary");
+    const link = add(row, "a", {class: "btn", href: "#/test"}, "Never-miss timed test");
+    const grid = add(parent, "div", {class: "grid"});
+    for (const item of NM) {
+      const levels = nmLevels(item), s = stats(levels.flatMap(l => l.questions));
+      const card = add(grid, "a", {class: "card", href: "#/practice"},
+        `<h3>${esc(item.name)}</h3><div class="soft small">${esc(nmLine(item))}</div>
+         <div class="bar"><i style="width:${100 * s.right / (s.n || 1)}%"></i></div><div class="soft small">${s.right}/${s.n} right</div>`);
+      card.addEventListener("click", e => { e.preventDefault(); runSet(item.name, esc(nmLine(item)), () => pick(levels, 6), "#/practice"); });
+    }
+  }
+
   function gaps() {
     app.innerHTML = `<h1>Gap Buster</h1><p class="soft">These are mistakes people often make. Read the tip. Then try some questions.</p>`;
     for (const u of UNITS) {
@@ -619,6 +677,14 @@
 
   function testSetup() {
     app.innerHTML = `<h1>Timed test</h1><p class="soft">There is no help. You get your marks at the end. Each part is worth 1 point.</p>`;
+    if (NM.length) {
+      add(app, "h2", {}, "Never-miss test");
+      add(app, "p", {class: "soft"}, `Questions only from the ${NM.length} topics that came up in every exam since ${window.NEVER_MISS.first}. The topics that earn the most marks come up most often.`);
+      const nmRow = add(app, "div", {class: "row"});
+      for (const [label, n, mins] of [["Never miss: 10 questions, 20 minutes", 10, 20], ["Never miss: 20 questions, 45 minutes", 20, 45]])
+        button(nmRow, label, () => startTest(null, n, mins, "Never miss"), "primary");
+      add(app, "h2", {}, "Or choose your own");
+    }
     const chosen = new Set(UNITS);
     add(app, "h2", {}, "Units");
     const row = add(app, "div", {class: "row"});
@@ -642,8 +708,13 @@
   }
 
   /* One question per topic where possible, from exam-style skills or the harder half of the skills. */
-  function startTest(topics, n, mins) {
+  function startTest(topics, n, mins, kind) {
     let order = [];
+    if (kind === "Never miss") {        // one question per topic first (higher-mark topics first), then go round again
+      const items = NM.filter(i => nmLevels(i).length);
+      topics = items.map(i => ({levels: nmLevels(i)}));
+      while (order.length < n) order = order.concat(nmOrder().map(i => topics[items.indexOf(i)]));
+    }
     while (order.length < n) order = order.concat(shuffle(topics));
     const used = new Set(), questions = [];
     for (const t of order) {
@@ -657,7 +728,7 @@
       used.add(q.id);
       questions.push(q);
     }
-    test = {questions, answers: {}, ends: Date.now() + mins * 60000};
+    test = {questions, answers: {}, kind, ends: Date.now() + mins * 60000};
     app.innerHTML = "";
     const bar = add(app, "div", {class: "timer"});
     const time = add(bar, "b", {role: "timer"});
@@ -720,7 +791,7 @@
       store.done[q.id] = all;
       return card;
     });
-    store.tests.push({when: new Date().toISOString().slice(0, 10), score, total});
+    store.tests.push({when: new Date().toISOString().slice(0, 10), score, total, kind: test.kind});
     store.tests = store.tests.slice(-20);
     save(); tally();
     app.innerHTML = `<h1>${score} out of ${total}</h1><p class="soft">${Math.round(100 * score / total)}% on this test.</p>`;
@@ -816,8 +887,8 @@
     }
     if (store.tests.length) {
       add(app, "h2", {}, "Tests");
-      add(app, "table", {}, `<thead><tr><th>Date</th><th>Score</th></tr></thead><tbody>` +
-        store.tests.slice().reverse().map(x => `<tr><td>${esc(x.when)}</td><td>${x.score}/${x.total}</td></tr>`).join("") + "</tbody>");
+      add(app, "table", {}, `<thead><tr><th>Date</th><th>Test</th><th>Score</th></tr></thead><tbody>` +
+        store.tests.slice().reverse().map(x => `<tr><td>${esc(x.when)}</td><td>${esc(x.kind || "Mixed")}</td><td>${x.score}/${x.total}</td></tr>`).join("") + "</tbody>");
     }
     add(app, "h2", {}, "Start again");
     const clear = button(app, "Clear all my answers", () => {

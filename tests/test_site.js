@@ -178,6 +178,24 @@ for (const [key, name] of Object.entries(global.window.SKILL_LABS)) {
 }
 console.log(`${BANK.lessons.length} lessons, ${parts} sections, ${examples} worked examples, ${widgets} widgets checked`);
 
+// never-miss topics (site/never_miss.js): every topic id and skill must exist and give questions
+require(path.join(site, "never_miss.js"));
+const NMI = global.window.NEVER_MISS.items;
+for (const [lid, names] of Object.entries(global.window.EXAM_FREQ.lessons)) {
+  if (!BANK.lessons.some(l => l.id === lid)) fails.push(`exam badge: no lesson ${lid}`);
+  for (const nm of names) if (!global.window.EXAM_FREQ.topics[nm]) fails.push(`exam badge: no exam topic "${nm}"`);
+}
+if (NMI.length < 15) fails.push(`never-miss: only ${NMI.length} topics`);
+for (const item of NMI) {
+  let n = 0;
+  for (const [id, skills] of item.from) {
+    const t = BANK.topics.find(x => x.id === id);
+    if (!t) { fails.push(`never-miss "${item.name}": no topic ${id}`); continue; }
+    for (const sk of skills) if (!t.levels.some(l => l.name === sk)) fails.push(`never-miss "${item.name}": no skill "${sk}" in ${id}`);
+    n += t.levels.filter(l => !l.noncalc && (!skills.length || skills.includes(l.name))).reduce((a, l) => a + l.questions.length, 0);
+  }
+  if (n < 10) fails.push(`never-miss "${item.name}": only ${n} questions`);
+}
 console.log(`${questions} questions, ${wrongs} common errors, ${GAPS.length} gap areas checked`);
 if (fails.length) {
   console.log(`${fails.length} FAILURES`);

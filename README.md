@@ -42,6 +42,12 @@ Also on `site/sims.html?set=geometry`.
 Numeracy: `site/numeracy_sims.js` (pictures, lesson placement) and `site/numeracy_labs.js` (order of operations, fractions,
 percentages, rounding, time, speed-distance-time, drawing a pie chart). Also on `site/sims.html?set=numeracy`.
 
+## Never-miss topics (Practice and Test pages)
+`site/never_miss.js` lists the exam topics that came up in every sat exam since 2018, with the marks each is worth a year, and which site
+skills cover each. It is made by `python3 build_never_miss.py` from `N5 Apps/References/question-type-frequency.json` (rebuild that report
+first when a new year's paper is added, and edit `MAP` in the script if topics change). It feeds the "Never miss" section on Practice
+and the "Never-miss test" on Test (topics drawn in proportion to their marks). Task diagrams are in the list of every-year topics but have no site lessons yet.
+
 ## Reading level
 Every explanation must suit pupils with a low reading age: short sentences, everyday words, numbered steps, a number example,
 no abstract wording, no exam-report references. Lesson notes: `site/plain_lessons_*.js` (they replace the worksheet notes).
