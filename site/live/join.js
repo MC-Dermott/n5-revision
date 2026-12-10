@@ -137,7 +137,7 @@
       Q.i = i; Q.at = Date.now();
       const v = items[i];
       app.innerHTML = `<div class="card stack pupilq" style="max-width:640px;margin:0 auto">
-        <div class="small soft">Quiz · question ${i + 1} of ${n} · PIN <b style="letter-spacing:.12em">${esc(S.pin)}</b></div>
+        <div class="small soft">${esc(typeof round.label === "string" ? round.label.slice(0, 40) : "Quiz")} · question ${i + 1} of ${n} · PIN <b style="letter-spacing:.12em">${esc(S.pin)}</b></div>
         <div class="row" aria-hidden="true">${items.map((_, k) => `<span style="width:${100 / n - 2}%;height:6px;border-radius:3px;background:${k === i ? "var(--accent)" : answered(k) ? "var(--good)" : "var(--line)"}"></span>`).join("")}</div>
         ${questionHtml(v)}
         <div class="row" style="justify-content:space-between">

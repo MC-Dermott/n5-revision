@@ -265,7 +265,14 @@
       Find the difference between them.
       Count the gaps between them.
       Difference ÷ gaps = what 1 small gap is worth.
-      Count on from a number to the arrow.`, ""]
+      Count on from a number to the arrow.`, ""],
+    [`! Some instruments have two scales, one for each unit. A thermometer can show °C and °F.
+      Find the scale for the unit you are given.
+      Find the scale for the unit you are asked for.
+      On that scale, work out what 1 small gap is worth.
+      Follow the needle (or the red line) across to that scale.
+      Count on from the nearest number. Write the reading with its unit.`,
+      "Do not read the scale you were given. A reading very close to yours is accepted."]
   ]);
   const places = last => `Find the digit you are rounding to.
       Look at the digit on its right.

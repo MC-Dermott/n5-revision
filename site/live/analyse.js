@@ -116,6 +116,32 @@
     return out;
   }
 
-  const api = {pct, weekStart, periodOf, trend, classTable, pupilTable, suggestQuiz};
+  /* A 5-a-day from the Skill Gym. `pool` lists every Skill Gym question type as {topicId, topic, skill}, in the order to offer new ones.
+     First the types this class gets wrong most (as in a suggested quiz, but only Skill Gym ones), then types never tried, then types
+     that are above 90% but were practised longest ago, so the five is always full and nothing mastered is dropped for good. */
+  function suggestFive(rows, pool, opts = {}) {
+    const n = opts.n || 5, ids = new Set(pool.map(p => p.topicId));
+    const mine = rows.filter(r => ids.has(r.topicId));
+    const out = suggestQuiz(mine, {n, perTopic: 2}).map(x => Object.assign({kind: "weak"}, x));
+    const key = x => x.topicId + "|" + x.skill, have = new Set(out.map(key));
+    const last = new Map(), seen = new Set();
+    for (const r of mine) { const k = r.topicId + "|" + r.skill; seen.add(k); if (!last.has(k) || r.date > last.get(k)) last.set(k, r.date); }
+    const perTopic = () => out.reduce((m, x) => (m[x.topicId] = (m[x.topicId] || 0) + 1, m), {});
+    const add = (items, kind, why) => {
+      for (const p of items) {
+        if (out.length >= n) return;
+        if (have.has(key(p)) || (perTopic()[p.topicId] || 0) >= 2) continue;
+        have.add(key(p)); out.push({topicId: p.topicId, topic: p.topic, skill: p.skill, kind, why: why(p)});
+      }
+    };
+    add(pool.filter(p => !seen.has(key(p))), "new", () => "Not tried yet in these results");
+    add(pool.filter(p => seen.has(key(p))).sort((a, b) => last.get(key(a)) < last.get(key(b)) ? -1 : 1), "keep", p => "Doing well, last practised " + last.get(key(p)));
+    if (out.length < n) {                                // a very small pool: allow a third from one topic
+      for (const p of pool) { if (out.length >= n) break; if (!have.has(key(p))) { have.add(key(p)); out.push({topicId: p.topicId, topic: p.topic, skill: p.skill, kind: "new", why: "To make up five"}); } }
+    }
+    return out.slice(0, n);
+  }
+
+  const api = {pct, weekStart, periodOf, trend, classTable, pupilTable, suggestQuiz, suggestFive};
   if (typeof module !== "undefined") module.exports = api; else root.ANALYSE = api;
 })(typeof window !== "undefined" ? window : globalThis);

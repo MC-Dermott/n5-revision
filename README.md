@@ -108,3 +108,15 @@ Redeploy after any change to `site/live` or `worker/`: `./build_worker.sh && npx
 5. Try it with a colleague's phones on the school wifi before a class.
 - Free plan: about 100,000 Worker requests and 100,000 Durable Object requests a day (check the current limits). Each pupil device checks every 2.5 s, so one lesson of 30 pupils is very roughly 20,000 to 40,000 of each. If you hit the limit, slow the polling in `join.js` or change plan.
 - The "Class tools" links at the top of the live pages point at the site's home (`../index.html`); on the Worker that goes to the join page.
+
+### 5-a-day (Skill Gym), added 2026-12-10
+- **Set a question page, "5-a-day" card:** five slots, each a Skill Gym question type (grouped by topic), with the drawn question and its answer shown. "Another question" swaps it, "Pick a spread for me" takes five different topics at random, "Use the suggested 5" fills from the tracking page. "Different numbers for each pupil" works as for single questions. "Set the 5-a-day" sends it as a quiz labelled "5-a-day" (pupils see "5-a-day · question 2 of 5", answer all, send once). It uses the same quiz machinery, so results, CSV, restore and the marks grid all work unchanged.
+- **Tracking page, "Suggested 5-a-day" card:** `ANALYSE.suggestFive` uses Skill Gym results only: the question types this class gets wrong most first (same scoring as the suggested quiz), then types not tried yet (taken in turn across topics), then types above 90% that were practised longest ago, so there are always five, at most two from one topic. "Send to the question page" saves it in `localStorage["n5live-suggest5"]` (no pupil data).
+- The main "Suggested quiz" card now leaves Skill Gym types out, so the two suggestions don't overlap.
+- Tests: `tests/test_live.js` has the suggestion rules.
+
+### Two-scale reading-scales questions and tolerance marking (added 2026-12-10)
+- Three new Skill Gym levels under Reading Scales, from `N5apps/topics/numeracy/reading_dual_scales.py`: **Gauge with Two Scales** (tyre pressure psi/bar, kPa/psi, speedometer mph/km/h), **Thermometer with Two Scales** (°C/°F) and **Two Scales: Safe or Not?** (read the other unit, then decide). They copy the SQA questions (2018 Q4, 2019 Q4, 2021 Q4, 2022 Q1, 2023 Q2, 2024 Q1, 2026 Q1, Paper 1), where pupils mark a value on one scale and read the other.
+- Readings fall between marks, so these answers have a tolerance of half a small gap on the scale being read (`"tol"` on the part or scaffold step in `bank.js`; `ToleranceAnswer` in the app). `check.js` accepts anything within the tolerance, and the wrong-answer message shows the accepted range. Ordinary answers are marked as before.
+- The Skill Gym asks one question at a time, so it skips the two-part "Safe or Not?" level; that level appears in the live tools (5-a-day, Set a question).
+- The Comparing Data Sets lesson now has the stem and leaf section (worksheet Section 8); its plain-English notes are in `plain_lessons_2.js`. Re-exporting the bank also picked up two N5apps fixes made since the last export.

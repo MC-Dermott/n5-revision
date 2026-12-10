@@ -190,7 +190,7 @@
         const out = add(f, "span", {"aria-live": "polite"});
         f.addEventListener("submit", e => {
           e.preventDefault();
-          const ok = isCorrect(g(), s.a, {});
+          const ok = isCorrect(g(), s.a, typeof s.tol === "number" ? {tol: s.tol} : {});
           out.innerHTML = ok ? "✓ Correct" : `✗ Not quite <button type="button" class="btn">Show it</button>`;
           const reveal = out.querySelector("button");
           if (reveal) reveal.addEventListener("click", () => { out.textContent = "Answer: " + s.a; });
@@ -815,8 +815,9 @@
       const card = add(app, "div", {class: "card q"});
       add(card, "h3", {}, esc(t.unit === "Rounding" ? "Rounding: " + t.name : t.name));
       const row = add(card, "div", {class: "row"});
-      for (const l of t.levels) button(row, esc(l.name), () => drill(t, l.name, [l]));
-      if (t.levels.length > 1) button(row, "Mixed", () => drill(t, "Mixed", t.levels), "on");
+      const levels = t.levels.filter(l => !(l.questions[0] && l.questions[0].parts));   // the gym asks one quick question at a time
+      for (const l of levels) button(row, esc(l.name), () => drill(t, l.name, [l]));
+      if (levels.length > 1) button(row, "Mixed", () => drill(t, "Mixed", levels), "on");
       const best = store.best[t.id];
       if (best) add(card, "div", {class: "soft small", style: "margin-top:8px"}, `Best run in a row: ${best}`);
     }
@@ -859,7 +860,7 @@
         store.done[q.id] = r.ok;
         if (r.ok) { right++; streak++; store.best[t.id] = Math.max(store.best[t.id] || 0, streak); } else streak = 0;
         save(); tally();
-        add(out, "div", {class: "fb " + (r.ok ? "good" : "bad")}, r.ok ? "✓ Correct" : `✗ The answer is ${esc(part.a)}`);
+        add(out, "div", {class: "fb " + (r.ok ? "good" : "bad")}, r.ok ? "✓ Correct" : `✗ The answer is ${esc(part.a)}${typeof part.tol === "number" ? ` (anything from ${+(part.a - part.tol).toFixed(3)} to ${+(part.a + part.tol).toFixed(3)} is accepted)` : ""}`);
         if (!r.ok) solution(out, part);
         go.textContent = "Next";
         go.focus();

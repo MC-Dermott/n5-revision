@@ -111,6 +111,7 @@ WORKSHEETS = {
         5: one(CD, "Comparing Mean and Standard Deviation"),
         6: one(CD, "Line Graphs"),
         7: one(CD, "Scatter Graphs"),
+        8: one(CD, "Quartiles from Stem-and-Leaf Diagrams", "Comparing Back-to-Back Stem-and-Leaf Diagrams"),
     }),
     "Finance and Statistics/Questions/Probability_and_Expected_Frequency_Worksheet.docx": (
         PEF, "Finance and Statistics", {

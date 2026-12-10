@@ -69,7 +69,7 @@
     if (!j.ok) { $("startmsg").textContent = j.error === "net" ? "Can't reach the relay. Is it running?" : j.error === "slow" ? "Too many tries. Wait a few minutes." : "Couldn't start (" + j.error + ")."; return; }
     S = {code: j.code, key: j.key, cls: $("cls").value.trim(), sid: Math.random().toString(36).slice(2, 8), rounds: [], joined: {}, used: [],
       showNames: false, downloaded: true, started: Date.now()};
-    save(); render(); renderSuggest(); renderQuiz(); poll();
+    save(); render(); renderSuggest(); renderFive(); renderQuiz(); poll();
   });
 
   $("end").addEventListener("click", async () => {
@@ -103,14 +103,14 @@
   const mode = () => document.querySelector('input[name=mode]:checked').value;
 
   /* A question (or, for "different numbers", up to 8 of one type) from these levels of a topic, not used yet if possible. */
-  function draw(t, levels, avoid = []) {
+  function draw(t, levels, avoid = [], each = mode() === "each") {
     let pool = levels.flatMap(l => l.questions.map(q => ({q, l})));
     const fresh = pool.filter(x => !(S && S.used.includes(x.q.id)) && !avoid.includes(x.q.id));
     if (fresh.length) pool = fresh;
     if (!pool.length) return null;
     const first = shuffle(pool)[0];
     let qs = [first.q];
-    if (mode() === "each") qs = [first.q, ...shuffle(first.l.questions.filter(q => q.id !== first.q.id))].slice(0, 8);
+    if (each) qs = [first.q, ...shuffle(first.l.questions.filter(q => q.id !== first.q.id))].slice(0, 8);
     return {t, l: first.l, qs, anyType: levels.length > 1};
   }
   const draftIds = () => ((S && S.draft) || []).flatMap(d => d.qids);
@@ -176,24 +176,24 @@
       <button class="btn primary" id="qset" type="button">Set the quiz</button>`;
     box.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => { S.draft.splice(+b.dataset.del, 1); save(); renderQuiz(); choose(); }));
     $("qclear").addEventListener("click", () => { S.draft = []; save(); renderQuiz(); choose(); });
-    $("qset").addEventListener("click", setQuiz);
+    $("qset").addEventListener("click", async () => { if (await setQuiz()) { S.draft = []; save(); renderQuiz(); } });
   }
 
-  async function setQuiz() {
-    const d = S.draft || [];
+  async function setQuiz(d = (S.draft || []), label = "", btn = $("qset")) {
     if (!d.length) return;
-    $("qset").disabled = true;
+    if (btn) btn.disabled = true;
     const round = {mode: "quiz", items: d.map(x => ({variants: x.qids.map(id => toVariant(BYID[id].q))}))};
+    if (label) round.label = label;
     const j = await api("POST", null, {op: "round", c: S.code, k: S.key, round});
-    if (!j.ok) { $("qset").disabled = false; banner(j.error === "net" ? "Can't reach the relay." : "Couldn't set the quiz (" + j.error + ").", "bad"); return; }
+    if (!j.ok) { if (btn) btn.disabled = false; banner(j.error === "net" ? "Can't reach the relay." : "Couldn't set the quiz (" + j.error + ").", "bad"); return false; }
     d.forEach((x, i) => {
-      S.rounds.push({r: j.r, n: nextNumber(), size: d.length, qi: i + 1, at: Date.now(), topicId: x.topicId, topic: x.topic, skill: x.skill,
+      S.rounds.push({r: j.r, n: nextNumber(), size: d.length, qi: i + 1, label, at: Date.now(), topicId: x.topicId, topic: x.topic, skill: x.skill,
         mode: x.qids.length > 1 ? "each" : "same", ids: x.qids.slice(), answers: {}});
       x.qids.forEach(id => S.used.push(id));
     });
-    S.draft = [];
     save(); lastChange = Date.now(); render(); renderQuiz(); choose(); renderSuggest();
     window.scrollTo({top: $("resp").offsetTop - 12, behavior: "smooth"});
+    return true;
   }
 
   $("unit").addEventListener("change", fillTopics);
@@ -244,6 +244,76 @@
     $("sgclear").addEventListener("click", () => { try { localStorage.removeItem(SUG); } catch (e) { /* ignore */ } S.sdone = {}; renderSuggest(); });
   }
 
+
+  // ---------------------------------------------------------------- 5-a-day: five Skill Gym questions set as one quiz
+  const GYM = B.topics.filter(t => t.gym);
+  const GYM_OPTIONS = GYM.map(t => `<optgroup label="${esc(t.name)}">` + t.levels.map((l, i) => `<option value="${esc(t.id)}|${i}">${esc(t.name)} · ${esc(l.name)}</option>`).join("") + `</optgroup>`).join("");
+  const SUG5 = "n5live-suggest5";
+  function suggested5() { try { return JSON.parse(localStorage.getItem(SUG5)); } catch (e) { return null; } }
+  const fiveEach = () => !!($("fiveeach") && $("fiveeach").checked);
+
+  function fiveFill(key, avoid) {                      // a question (or several, for "different numbers") for one slot
+    const [tid, li] = key.split("|"), t = GYM.find(x => x.id === tid), l = t && t.levels[+li];
+    const got = l && draw(t, [l], avoid, fiveEach());
+    return got ? {key, topicId: t.id, topic: t.name, skill: l.name, qids: got.qs.map(q => q.id)} : null;
+  }
+  const fiveAvoid = (except = -1) => (S.five || []).flatMap((x, i) => (x && i !== except ? x.qids : []));
+  function fiveKey(item) {
+    const t = GYM.find(x => x.id === item.topicId), li = t ? t.levels.findIndex(l => l.name === item.skill) : -1;
+    return li < 0 ? null : t.id + "|" + li;
+  }
+  function fiveFromKeys(keys) {
+    S.five = [];
+    for (const k of keys.slice(0, 5)) S.five.push(k ? fiveFill(k, fiveAvoid()) : null);
+    while (S.five.length < 5) S.five.push(null);
+    save(); renderFive();
+  }
+
+  function renderFive() {
+    const box = $("fivecard");
+    if (!S) { box.hidden = true; return; }
+    box.hidden = false;
+    S.five = S.five || [null, null, null, null, null];
+    const sg = suggested5();
+    const rows = S.five.map((x, i) => {
+      const q = x ? BYID[x.qids[0]].q : null;
+      return `<li style="margin-bottom:12px"><div class="row"><select data-i="${i}" aria-label="Question ${i + 1} type"><option value="">Choose a type…</option>${GYM_OPTIONS}</select>
+        ${x ? `<button class="btn" data-another="${i}" type="button" style="padding:2px 12px">Another question</button>` : ""}</div>
+        ${q ? `<div class="preview small" style="margin-top:6px">${q.text}${q.img && safeImage(q.img.src) ? `<div><img src="../${esc(q.img.src)}" alt="" style="max-width:100%;height:auto;max-height:180px"></div>` : ""}
+          <details style="margin-top:4px"><summary class="small">Show the answer</summary>${answerHtml(q)}</details></div>` : ""}</li>`;
+    }).join("");
+    const filled = S.five.filter(Boolean).length;
+    box.innerHTML = `<h2 style="margin-top:0">5-a-day</h2>
+      <p class="small soft">Five quick Skill Gym questions. Pupils answer all five, then send once. Pick the types yourself, or use a suggestion.</p>
+      <div class="row">${sg && sg.items && sg.items.length ? `<button class="btn primary" id="fivesug" type="button">Use the suggested 5${sg.cls ? " for " + esc(sg.cls) : ""}</button>` : `<span class="small soft">No suggestion yet: the tracking page makes one from your results.</span>`}
+        <button class="btn" id="fivepick" type="button">Pick a spread for me</button>
+        ${sg && sg.items ? `<button class="btn" id="fiveclear" type="button">Forget the suggestion</button>` : ""}</div>
+      <ol style="margin-top:12px">${rows}</ol>
+      <label class="row small"><input type="checkbox" id="fiveeach"${S.fiveEach ? " checked" : ""}> Different numbers for each pupil</label>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="fiveset" type="button"${filled ? "" : " disabled"}>Set the 5-a-day${filled && filled < 5 ? ` (${filled} question${filled === 1 ? "" : "s"})` : ""}</button></div>`;
+    box.querySelectorAll("select[data-i]").forEach(sel => {
+      const i = +sel.dataset.i, x = S.five[i];
+      if (x) sel.value = x.key;
+      sel.addEventListener("change", () => { S.five[i] = sel.value ? fiveFill(sel.value, fiveAvoid(i)) : null; save(); renderFive(); });
+    });
+    box.querySelectorAll("[data-another]").forEach(b => b.addEventListener("click", () => {
+      const i = +b.dataset.another; S.five[i] = fiveFill(S.five[i].key, fiveAvoid(i)); save(); renderFive();
+    }));
+    $("fiveeach").addEventListener("change", () => { S.fiveEach = fiveEach(); save(); fiveFromKeys(S.five.map(x => x && x.key)); });
+    $("fivepick").addEventListener("click", () => {      // five different topics, a random type from each
+      const keys = shuffle(GYM).slice(0, 5).map(t => t.id + "|" + Math.floor(Math.random() * t.levels.length));
+      fiveFromKeys(keys);
+    });
+    const use = $("fivesug");
+    if (use) use.addEventListener("click", () => fiveFromKeys(sg.items.map(fiveKey)));
+    const clr = $("fiveclear");
+    if (clr) clr.addEventListener("click", () => { try { localStorage.removeItem(SUG5); } catch (e) { /* ignore */ } renderFive(); });
+    $("fiveset").addEventListener("click", async () => {
+      const d = S.five.filter(Boolean).map(x => ({topicId: x.topicId, topic: x.topic, skill: x.skill, qids: x.qids}));
+      if (await setQuiz(d, "5-a-day", $("fiveset"))) { S.five = [null, null, null, null, null]; save(); renderFive(); }
+    });
+  }
+
   // ---------------------------------------------------------------- collecting answers
   function banner(text, kind) { $("banner").innerHTML = text ? `<div class="fb ${kind || "warn"} warnbar">${text}</div>` : ""; }
 
@@ -266,7 +336,7 @@
     const r = S.rounds[S.rounds.length - 1].r;
     const parts = S.rounds.filter(x => x.r === r).sort((a, b) => (a.qi || 0) - (b.qi || 0));
     const variants = e => e.ids.map(id => toVariant(BYID[id].q));
-    const round = parts[0].size > 1 ? {mode: "quiz", items: parts.map(e => ({variants: variants(e)}))} : {mode: parts[0].mode, variants: variants(parts[0])};
+    const round = parts[0].size > 1 ? Object.assign({mode: "quiz", items: parts.map(e => ({variants: variants(e)}))}, parts[0].label ? {label: parts[0].label} : {}) : {mode: parts[0].mode, variants: variants(parts[0])};
     const j = await api("POST", null, {op: "restore", c: S.code, k: S.key, r, round, title: S.cls});
     if (j.ok) banner("The relay lost track of the class for a moment and has been put back. Pupils may need to send their last answer again.", "warn");
     return !!j.ok;
@@ -462,5 +532,5 @@
   S = load();
   if (S && !S.code) S = null;
   render();
-  if (S) { renderSuggest(); renderQuiz(); poll(); }
+  if (S) { renderSuggest(); renderFive(); renderQuiz(); poll(); }
 })();

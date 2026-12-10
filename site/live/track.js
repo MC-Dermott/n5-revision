@@ -70,12 +70,35 @@
     $("names").textContent = showNames ? "Hide names" : "Show names";
     const pupilsN = new Set(use.map(r => r.pin)).size, lessons = new Set(use.map(r => r.date)).size;
     $("totals").textContent = `${use.length} answers · ${pupilsN} pupils · ${lessons} lesson${lessons === 1 ? "" : "s"} · ${A.pct(use.filter(r => r.ok).length, use.length) ?? "–"}% right overall`;
-    if (!use.length) { for (const id of ["suggest", "classtable", "pupils", "heat"]) $(id).innerHTML = `<p class="soft">Nothing for that class and date.</p>`; $("detail").hidden = true; return; }
+    if (!use.length) { for (const id of ["suggest", "suggestfive", "classtable", "pupils", "heat"]) $(id).innerHTML = `<p class="soft">Nothing for that class and date.</p>`; $("detail").hidden = true; return; }
 
-    suggestion(use, cls);
+    suggestion(use.filter(r => !GYM.has(r.topicId)), cls);
+    suggestFive(use, cls);
     classTable(use, mode);
     pupilTable(use);
     heat(use);
+  }
+
+  // the Skill Gym question types, offered in turn across topics (the first type of every topic, then the second ...)
+  const GYM = new Set(window.BANK.topics.filter(t => t.gym).map(t => t.id));
+  const GYM_POOL = (() => {
+    const ts = window.BANK.topics.filter(t => t.gym), out = [], most = Math.max(...ts.map(t => t.levels.length));
+    for (let i = 0; i < most; i++) for (const t of ts) if (t.levels[i]) out.push({topicId: t.id, topic: t.name, skill: t.levels[i].name});
+    return out;
+  })();
+
+  function suggestFive(use, cls) {
+    const items = A.suggestFive(use, GYM_POOL);
+    $("suggestfive").innerHTML = `<h2 style="margin-top:0">Suggested 5-a-day${cls ? " for " + esc(cls) : ""}</h2>
+      <p class="small soft">Skill Gym question types only. The ones this class gets wrong most come first, then types not tried yet, then ones practised longest ago, so there are always five.</p>
+      <ol>${items.map(x => `<li><b>${esc(x.topic)}</b> · ${esc(x.skill)} <span class="small soft">(${esc(x.why)})</span></li>`).join("")}</ol>
+      <div class="row"><button class="btn primary" id="sendfive" type="button">Send to the question page</button><span class="small soft" id="sentfive"></span></div>`;
+    $("sendfive").addEventListener("click", () => {
+      try {
+        localStorage.setItem("n5live-suggest5", JSON.stringify({cls, at: Date.now(), items: items.map(x => ({topicId: x.topicId, topic: x.topic, skill: x.skill}))}));
+        $("sentfive").innerHTML = `Saved on this computer. <a href="teach.html">Open the question page</a> and start a session.`;
+      } catch (e) { $("sentfive").textContent = "Couldn't save it here."; }
+    });
   }
 
   function suggestion(use, cls) {

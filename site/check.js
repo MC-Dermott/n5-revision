@@ -31,12 +31,13 @@
     return gap <= Math.max(0.005, Math.abs(expected) * 0.002) + 1e-9;
   }
 
-  /* opts: {exact, simplest} */
+  /* opts: {exact, simplest, tol}. `tol` is for answers read off a scale: anything within that distance of the answer is right. */
   function isCorrect(user, expected, opts = {}) {
     if (String(user).trim() === "") return false;
     if (typeof expected === "number") {
       let u = number(user);
       if (u === null) { const f = fraction(user); u = f ? value(f) : null; }
+      if (u !== null && typeof opts.tol === "number") return Math.abs(u - expected) <= opts.tol + 1e-9;
       return u !== null && close(u, expected, opts.exact);
     }
     const e = String(expected).trim();
@@ -76,6 +77,7 @@
   function mark(user, part, opts) {
     const w = mistake(user, part);
     const exactHit = typeof part.a === "number" && number(user) !== null && Math.abs(number(user) - part.a) < 0.006;
+    if (typeof part.tol === "number") opts = Object.assign({}, opts, {tol: part.tol});
     const ok = isCorrect(user, part.a, opts) && (!w || exactHit);
     return {ok, mistake: ok || !w ? null : w.m};
   }

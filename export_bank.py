@@ -205,6 +205,8 @@ def plain(value):
 
 def part_data(q):
     d = {"a": plain(q.correct_answer)}
+    if getattr(q.correct_answer, "tol", None) is not None:      # read off a scale: accept anything within this distance
+        d["tol"] = round(q.correct_answer.tol, 6)
     if q.metadata.get("options"):
         d["opts"] = [str(o) for o in q.metadata["options"]]
     if q.metadata.get("frame"):
@@ -215,6 +217,7 @@ def part_data(q):
         d["dur"] = True
     if q.scaffold_steps:
         d["steps"] = [{"p": md(s["prompt"]), "a": plain(s["answer"]),
+                       **({"tol": round(s["answer"].tol, 6)} if getattr(s["answer"], "tol", None) is not None else {}),
                        **({"dur": True} if s.get("answer_type") == "duration" else {}),
                        **({"opts": s["options"]} if s.get("options") else {})}
                       for s in q.scaffold_steps]

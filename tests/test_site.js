@@ -197,9 +197,18 @@ for (const item of NMI) {
   if (n < 10) fails.push(`never-miss "${item.name}": only ${n} questions`);
 }
 console.log(`${questions} questions, ${wrongs} common errors, ${GAPS.length} gap areas checked`);
+// answers read off a scale are marked within a tolerance
+{
+  const C = require("../site/check.js"), part = {a: 7.65, tol: 0.1};
+  const expect = (cond, msg) => { if (!cond) fails.push("tolerance: " + msg); };
+  expect(C.mark("7.6", part, {}).ok && C.mark("7.7", part, {}).ok && C.mark("7.55", part, {}).ok, "readings within the tolerance are right");
+  expect(!C.mark("7.8", part, {}).ok && !C.mark("7.4", part, {}).ok && !C.mark("", part, {}).ok && !C.mark("x", part, {}).ok, "readings outside it are not");
+  expect(!C.mark("7.8", {a: 7.65}, {exact: true}).ok, "no tolerance on an ordinary answer");
+}
 if (fails.length) {
   console.log(`${fails.length} FAILURES`);
   console.log(fails.slice(0, 40).join("\n"));
   process.exit(1);
 }
 console.log("All checks passed");
+

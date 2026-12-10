@@ -199,3 +199,29 @@ console.log("CSV: quotes, commas, line breaks and a byte-order mark survive a ro
   assert.deepStrictEqual(A.suggestQuiz([]), []);
   console.log("Suggested quiz: worst question types first, mastered ones left out, at most 2 per topic");
 })();
+
+// ---------------------------------------------------------------- the 5-a-day suggestion (Skill Gym only)
+(() => {
+  const A = require(path.join(__dirname, "..", "site", "live", "analyse.js"));
+  const pool = [];
+  for (const t of ["g1", "g2", "g3"]) for (const s of ["a", "b", "c"]) pool.push({topicId: t, topic: t.toUpperCase(), skill: s});
+  const row = (date, topicId, skill, ok, pin = "P1") => ({date, topicId, topic: topicId.toUpperCase(), skill, pin, ok});
+  const five = A.suggestFive([], pool);
+  assert.strictEqual(five.length, 5, "a class with no results still gets five");
+  assert(five.every(x => x.kind === "new") && new Set(five.map(x => x.topicId)).size >= 3, "spread over topics, at most two from one");
+  const rows = [];
+  for (let i = 0; i < 6; i++) rows.push(row("2026-12-01", "g1", "a", i < 1), row("2026-12-01", "g2", "b", true), row("2026-12-01", "c1", "x", false));   // c1 is a course topic, ignored
+  const f = A.suggestFive(rows, pool);
+  assert.strictEqual(f.length, 5);
+  assert.deepStrictEqual([f[0].topicId, f[0].skill, f[0].kind], ["g1", "a", "weak"], "the weakest Skill Gym type comes first");
+  assert(!f.some(x => x.topicId === "c1"), "course topics are never in a 5-a-day");
+  assert(!f.some(x => x.topicId === "g2" && x.skill === "b" && x.kind === "weak"), "a type above 90% is not 'weak'");
+  assert(f.slice(1).every(x => x.kind === "new" || x.kind === "keep"));
+  assert.strictEqual(new Set(f.map(x => x.topicId + x.skill)).size, 5, "no type twice");
+  // everything mastered: the five fills with the ones practised longest ago
+  const mastered = pool.flatMap((p, i) => Array.from({length: 4}, () => row("2026-11-" + String(10 + i).padStart(2, "0"), p.topicId, p.skill, true)));
+  const m = A.suggestFive(mastered, pool);
+  assert.strictEqual(m.length, 5); assert(m.every(x => x.kind === "keep"));
+  assert.strictEqual(m[0].why, "Doing well, last practised 2026-11-10", "oldest first");
+  console.log("5-a-day suggestion: weakest Skill Gym types first, then new ones, then the longest-ago; always five, never a course topic");
+})();

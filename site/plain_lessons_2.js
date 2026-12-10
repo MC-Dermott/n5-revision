@@ -166,7 +166,15 @@
       Draw one straight line through the middle of the crosses.
       Keep some crosses above and some below.
       To estimate: go up to your line, then across.`,
-      "Do not join the crosses. The line does not have to start at 0."]
+      "Do not join the crosses. The line does not have to start at 0."],
+    [`! A stem and leaf diagram shows every number. The stem is the tens. The leaf is the units.
+      ! Read the key first. 2 | 1 means 21.
+      The leaves are already in order. Count the leaves, not the stems.
+      The middle leaf is the median.
+      Q1 is the middle of the first half. Q3 is the middle of the second half.
+      Two diagrams back to back? Read the left side from the middle outwards.
+      Write one sentence about the average (median) and one about the spread (IQR).`,
+      "Count the leaves, not the stems. Read the key first."]
   ]);
 
   P("finance-and-statistics-probability-and-expected-frequency", [
