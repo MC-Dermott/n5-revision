@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the Unit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>(()=>{try{const s=JSON.parse(localStorage.getItem("n5apps-revision-v1")||"{}");document.documentElement.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()</script>
+<style>
+  
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);margin:0}
+  header h1{margin:0;font-size:1.3rem}
+  .stats{display:flex;gap:18px;font-size:1.05rem}.stats b{font-size:1.25rem}
+  .tools button{background:var(--tint);color:var(--ink);border:1px solid var(--line);border:0;border-radius:8px;padding:8px 12px;font-size:.95rem;cursor:pointer;margin-left:6px}
+  .tools button:hover{border-color:var(--accent)}
+  main{max-width:900px;margin:0 auto;padding:22px}
+  .intro{font-size:1.15rem;margin:0 0 16px;color:var(--soft)}
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .tile{background:var(--card);border:3px solid #cbd5e1;border-radius:14px;padding:16px 14px;font-size:1.35rem;text-align:center;cursor:pointer;min-height:68px;display:flex;align-items:center;justify-content:center;font-family:inherit;color:inherit;transition:transform .08s}
+  .tile.unit{font-size:1.9rem;font-weight:700}
+  .tile:hover:not(.done){transform:translateY(-2px);border-color:#94a3b8}
+  .tile.sel{border-color:var(--sel);background:#e8f0ff;box-shadow:0 0 0 4px rgba(37,99,235,.2)}
+  .tile.done{border-color:var(--good);background:#e6f6ec;color:var(--good);cursor:default}
+  .tile.wrong{border-color:var(--bad);background:#fdeaea;animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .msg{min-height:2.2rem;margin:18px 0 0;font-size:1.3rem;font-weight:600;text-align:center}
+  .msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+  .next{display:none;margin:10px auto 0;font-size:1.3rem;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#1e293b;color:#fff;cursor:pointer}
+  body.big .tile{font-size:1.8rem;min-height:90px}body.big .tile.unit{font-size:2.5rem}
+  @media (max-width:640px){.board{gap:12px 14px}.tile{font-size:1.05rem;padding:12px 8px}.tile.unit{font-size:1.5rem}}
+:root{--sel:#2563eb}:root[data-theme=dark]{--sel:#7aa7ff}.tile.sel{background:var(--tint)}.tile.done{background:var(--good-bg)}.tile.wrong{background:var(--bad-bg)}.tile{border-color:var(--line)}.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}.next{background:var(--accent)!important;color:var(--accent-ink)!important}</style>
+</head>
+<body>
+<header>
+  <a href="index.html#/learn">← Lessons</a>
+  <h1>Match the Unit</h1>
+  <div class="stats">
+    <div>Rounds <b id="rounds">0</b></div>
+    <div>Mistakes <b id="mistakes">0</b></div>
+  </div>
+  <div class="tools"><button id="tglBig">Big text</button><button id="newRound">New round</button></div>
+</header>
+<main>
+  <p class="intro">Tap a measurement on the left, then tap the unit it would be measured in.</p>
+  <div class="board">
+    <div class="col" id="left"></div>
+    <div class="col" id="right"></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <button class="next" id="next">Next round &rarr;</button>
+</main>
+<script>
+/* One entry per unit, with several things that unit measures. A round uses 6 different units. */
+const BANK = [
+  {u:"mm",  items:["Thickness of a coin","Length of a screw","Width of a pencil lead"]},
+  {u:"cm",  items:["Perimeter of a book cover","Length of your hand","Height of a mug"]},
+  {u:"m",   items:["Perimeter of a garden","Length of a classroom","Fencing around a field"]},
+  {u:"km",  items:["Distance to the next town","Length of a motorway","Distance of a marathon"]},
+  {u:"mm²", items:["Area of a postage stamp","Area of a fingernail","Area of a computer chip"]},
+  {u:"cm²", items:["Area of a playing card","Area of a mobile phone screen","Area of a sheet of paper"]},
+  {u:"m²",  items:["Area of a bedroom floor","Area of a garden lawn","Area of a wall to be painted"]},
+  {u:"km²", items:["Area of an island","Area of a forest","Area of a large city"]},
+  {u:"cm³", items:["Volume of a dice","Volume of a teaspoon","Volume of a small box"]},
+  {u:"m³",  items:["Volume of a swimming pool","Volume of a skip","Volume of a classroom"]}
+];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+let rounds=0, mistakes=0, selL=null, selR=null, matched=0, N=6, lastUnits=[];
+
+function newRound(){
+  let units;
+  do{ units = shuffle(BANK.slice()).slice(0,N); } while(units.map(x=>x.u).sort().join()===lastUnits.join());
+  lastUnits = units.map(x=>x.u).sort();
+  const pairs = units.map(x=>({u:x.u, item:x.items[Math.floor(Math.random()*x.items.length)]}));
+  const L=$("left"), R=$("right"); L.innerHTML=""; R.innerHTML="";
+  shuffle(pairs.slice()).forEach(p=>L.appendChild(tile(p.item,p.u,false)));
+  shuffle(pairs.slice()).forEach(p=>R.appendChild(tile(p.u,p.u,true)));
+  selL=selR=null; matched=0; $("msg").textContent=""; $("msg").className="msg"; $("next").style.display="none";
+}
+function tile(text,key,isUnit){
+  const b=document.createElement("button");
+  b.className="tile"+(isUnit?" unit":""); b.textContent=text; b.dataset.key=key; b.dataset.side=isUnit?"R":"L";
+  b.onclick=()=>tap(b); return b;
+}
+function tap(b){
+  if(b.classList.contains("done")) return;
+  const side=b.dataset.side;
+  if(side==="L"){ if(selL) selL.classList.remove("sel"); selL=b; }
+  else { if(selR) selR.classList.remove("sel"); selR=b; }
+  b.classList.add("sel");
+  if(selL && selR) check();
+}
+function check(){
+  const l=selL, r=selR; selL=selR=null;
+  if(l.dataset.key===r.dataset.key){
+    l.classList.remove("sel"); r.classList.remove("sel"); l.classList.add("done"); r.classList.add("done");
+    matched++; $("msg").textContent="Correct!"; $("msg").className="msg good";
+    if(matched===N){ rounds++; $("rounds").textContent=rounds; $("msg").textContent="All matched! Well done."; $("next").style.display="block"; }
+  } else {
+    mistakes++; $("mistakes").textContent=mistakes;
+    $("msg").textContent="Not that one, think again."; $("msg").className="msg bad";
+    l.classList.add("wrong"); r.classList.add("wrong");
+    setTimeout(()=>{ for(const t of [l,r]) t.classList.remove("wrong","sel"); },400);
+  }
+}
+$("next").onclick=newRound; $("newRound").onclick=newRound;
+$("tglBig").onclick=()=>document.body.classList.toggle("big");
+newRound();
+</script>
+</body>
+</html>
