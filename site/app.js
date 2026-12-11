@@ -275,7 +275,7 @@
   }
 
   function learn() {
-    app.innerHTML = `<h1>Learn</h1><p class="soft">Read how to do it. Look at an example. Then try one yourself.</p><p class="row"><a class="btn" href="sims.html">Ratio and proportion pictures →</a><a class="btn" href="sims.html?set=finance">Finance pictures →</a><a class="btn" href="sims.html?set=stats">Statistics pictures and graphs →</a><a class="btn" href="sims.html?set=geometry">Geometry and measure pictures →</a><a class="btn" href="sims.html?set=numeracy">Numeracy pictures →</a></p>`;
+    app.innerHTML = `<h1>Learn</h1><p class="soft">Read how to do it. Look at an example. Then try one yourself.</p><p class="row"><a class="btn" href="sims.html">Ratio and proportion pictures →</a><a class="btn" href="sims.html?set=finance">Finance pictures →</a><a class="btn" href="sims.html?set=stats">Statistics pictures and graphs →</a><a class="btn" href="sims.html?set=geometry">Geometry and measure pictures →</a><a class="btn" href="sims.html?set=numeracy">Numeracy pictures →</a></p><h2>Quick games</h2><p class="row"><a class="btn" href="area_perimeter.html">Area or perimeter? →</a><a class="btn" href="unit_match.html">Match the unit →</a></p>`;
     for (const u of [...UNITS, "Number skills"]) {
       add(app, "h2", {}, u);
       const grid = add(app, "div", {class: "grid"});
@@ -570,8 +570,16 @@
         <a class="card" href="#/gaps"><h3>Gap Buster</h3><p class="soft">Fix the mistakes people often make in the exam.</p></a>
         <a class="card" href="#/test"><h3>Test</h3><p class="soft">Timed, no help, marked at the end with what to revise.</p></a>
         <a class="card" href="#/gym"><h3>Skill Gym</h3><p class="soft">Quick number practice with no calculator.</p></a>
+        <a class="card" href="#/scaffolds"><h3>Scaffolds</h3><p class="soft">Lattice, bus stop, chimney sums and more, step by step.</p></a>
       </div>
       <p class="soft small" style="margin-top:24px">Your work is saved on this device only. Nothing is sent away.</p>`;
+  }
+
+  // ---------------------------------------------------------------- scaffolds (lattice, bus stop, chimney sums ...)
+  function scaffolds() {
+    app.innerHTML = `<h1>Scaffolds</h1>
+      <p class="soft">Step-by-step tools for lattice multiplication, bus stop division, chimney sums, rounding and more. Type in your own numbers.</p>
+      <iframe src="scaffolds.html" title="Maths scaffolds" class="widget" style="width:100%;height:80vh;min-height:600px;border:1px solid var(--line);border-radius:12px;background:#faf7f0"></iframe>`;
   }
 
   function practice() {
@@ -993,7 +1001,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, results};
+    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, scaffolds, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");

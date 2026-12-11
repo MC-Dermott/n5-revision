@@ -302,6 +302,80 @@
     return out;
   };
 
+  P("numeracy-calculations-and-formulae", [
+    [`! Some sums have more than one step. Do them in the right order.
+      Brackets first.
+      Then multiply and divide.
+      Then add and subtract. Go from left to right.
+      eg 27.2 − 4.6 × 3 + 4.7. Do 4.6 × 3 = 13.8 first. Then 27.2 − 13.8 + 4.7 = 18.1
+      ! Using a formula? Use the same order.
+      Write the formula.
+      Check the units. Change them first if they do not match.
+      = cm to m: ÷ 100
+      = minutes to seconds: × 60
+      Put the numbers in. Work it out. Write the unit.
+      ! Lines and gaps: 5 lines have only 4 gaps between them.
+      = length = lines × line length + gaps × gap length`,
+      "Do not work from left to right only. Multiply and divide first."]
+  ]);
+
+  P("finance-and-statistics-budgeting-saving-and-costs", [
+    [`! Write down every cost. Some costs repeat. 4 nights at £90 is 4 × £90.
+      Add up all the costs.
+      ! A fee in % is a % of the price. 1.5% of £85,800 is 0.015 × 85,800.
+      ! Saving up: weeks = total cost ÷ saved each week.
+      Always round UP to a whole week.
+      ! Cheapest choice: work out the total for each one. Then compare.
+      Leave out any choice that does not fit what is asked.
+      ! Special offers: work out the price with the offer for the number you need.
+      ! Profit: money needed = cost + profit. Price of one = money needed ÷ number sold.
+      Round UP so you do make the profit.`,
+      "Count things that come twice, like 2 wheels. Show the total for each choice."]
+  ]);
+
+  P("geometry-and-measure-scale-drawings-and-bearings", [
+    [`! A scale of 1 cm : 10 km means 1 cm on the drawing is 10 km for real.
+      = Real to drawing: ÷ the scale
+      = Drawing to real: × the scale
+      ! A bearing is an angle from North. Turn clockwise. Write 3 figures. 45° is 045°.
+      ! To go back, turn round. The bearing changes by 180°.
+      Less than 180°? Add 180°.
+      180° or more? Take away 180°.
+      eg 065° back is 245°.
+      ! Drawing a journey: draw a North line at every corner. Measure from that line.`,
+      "Measure the bearing from North at the right corner. Write 3 figures."]
+  ]);
+
+  P("geometry-and-measure-task-precedence-diagrams", [
+    [`! A job is split into tasks. Some tasks cannot start until others finish.
+      In the table, the preceding task is the one that must finish first.
+      None means the task can start straight away.
+      ! In the diagram each task is a box. The letter is on top. The time is below.
+      An arrow goes from a task to the next task that needs it.
+      ! To find the minimum time:
+      Find every route through the diagram.
+      Add up the times on each route.
+      Pick the LONGEST total.
+      eg A 4, B 6, C 3, D 2. A, B, D is 12. A, C, D is 9. Minimum time is 12.`,
+      "Use the longest route, not the shortest. The job is not done until the slowest route is done.",
+    ]
+  ]);
+
+  P("geometry-and-measure-reading-scales-and-tables", [
+    [`! A dial or thermometer can have 2 scales. Read the one you are asked for.
+      Find two numbers next to each other on that scale.
+      Work out what one small gap is worth. Take one from the other, then ÷ the number of gaps.
+      Follow the needle across. Count the gaps from the nearest number.
+      Write the reading with its unit.`,
+      "Do not read the scale you were already given."],
+    [`! To read a table, find the right row and the right column.
+      The answer is where they meet.
+      Use every number you need. Then work out the answer.
+      ! A table of points: find the highest row you reach.
+      A smaller time is better. A bigger distance is better.`,
+      "Check the row and the column. Check the units."]
+  ]);
+
   /* Swap the lesson notes on the page for the plain ones. Examples (the actual questions) are not changed. */
   window.usePlainLessons = bank => {
     for (const lesson of bank.lessons) {

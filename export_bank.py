@@ -46,6 +46,11 @@ COURSE_UNITS = ["Numeracy", "Finance and Statistics", "Geometry and Measure"]
 SKILL_UNITS = ["Core Skills", "Rounding"]
 # "Division" is listed under both Numeracy and Core Skills; it lives in the Skill Gym.
 SKIP = {("Numeracy", "Division")}
+# Topics added after the first release: each draws its questions from its own random stream, so adding them
+# leaves every older question (and pupils' saved progress) exactly as it was.
+OWN_STREAM = {"Calculations and Formulae", "Budgeting, Saving and Costs", "Scale Drawings and Bearings",
+              "Task (Precedence) Diagrams", "Reading Scales and Tables"}
+
 # Answers that must be exact (no rounding leeway).
 EXACT_UNITS = {"Core Skills", "Rounding"}
 
@@ -385,8 +390,13 @@ def main():
             entry = {"id": slug(unit, name), "unit": unit, "name": name,
                      "gym": unit in SKILL_UNITS, "exact": unit in EXACT_UNITS, "levels": []}
             for level in levels:
+                saved = random.getstate()
+                if name in OWN_STREAM:
+                    random.seed(f"{SEED}-{name}-{level}")
                 with contextlib.redirect_stdout(io.StringIO()):
                     qs, notes = export_level(unit, name, level)
+                if name in OWN_STREAM:
+                    random.setstate(saved)
                 for q in qs:   # "Challenging": the harder exam-style versions that real papers have (2022 Q8 two pizzas, 2024 Q6 two cakes)
                     if level and level.startswith("Exam Style") and re.search(r"\b(two|three) identical\b", q["text"]):
                         q["ch"] = 1
