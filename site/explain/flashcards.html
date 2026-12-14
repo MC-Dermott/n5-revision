@@ -12,6 +12,11 @@
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:#14234b;color:#fff;padding:14px 20px}
 header h1{margin:0;font-size:1.25rem}
+ select{max-width:100%}
+ .menu{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;padding:0 0 10px;border:0;border-bottom:1px solid #3a4c82;background:transparent;position:static}
+ .menu a{color:#dbe4ff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}
+ .menu a:hover{background:#24386b}
+ .menu a.on{background:#fff;color:#14234b;font-weight:700}
 header p{margin:2px 0 0;color:#c4d0f0;font-size:.9rem}
 #courses{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 #courses button{border:1px solid #6f86c9;background:transparent;color:#dbe4ff;padding:5px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
@@ -85,7 +90,7 @@ a.lnk{color:#cfe0ff}
 </style>
 </head>
 <body>
-<header><h1 id="h1">Key Principle Flashcards</h1><p id="sub"></p><div id="courses"></div></header>
+<header><nav class="menu" id="menu" aria-label="Trainers"></nav><h1 id="h1">Key Principle Flashcards</h1><p id="sub"></p><div id="courses"></div></header>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>Cards are built from the same key principles, definitions and SQA marking points as the Explain Question Trainer. Your progress is saved in this browser only.</footer>
@@ -121,6 +126,14 @@ const PIO={
   };
  }
 };
+
+/* The same menu on every trainer page: shows where you are and keeps the chosen course. */
+function setMenu(page,k){
+ const base='';
+ const el=document.getElementById('menu');if(!el)return;
+ el.innerHTML=[['index','⌂ Home'],['explain','Explain questions'],['openended','Open-ended'],['flashcards','Flashcards']]
+  .map(p=>'<a href="'+base+p[0]+'.html?course='+k+'"'+(p[0]===page?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>').join('');
+}
 
 const COURSES={};
 // National 5 Physics — topics (with key principles) and questions.
@@ -1816,7 +1829,7 @@ function setCourse(k){
  ST[k]=ST[k]||{};F=ST[k];F.cards=F.cards||{};F.conf=F.conf||{};F.top=F.top||{};F.hyper=F.hyper||[];
  try{localStorage.setItem('explainTrainer.course',k)}catch(e){}
  $('#h1').textContent='Key Principle Flashcards — '+C.short;
- $('#sub').innerHTML=esc(C.name)+' · '+CL.length+' principle cards, '+DEF.length+' definition cards, '+QS.length+' situations · <a class="lnk" href="index.html?course='+k+'">⌂ All trainers</a> · <a class="lnk" href="explain.html?course='+k+'">Explain Question Trainer →</a> · <a class="lnk" href="openended.html?course='+k+'">Open-ended trainer →</a>';
+ $('#sub').innerHTML=esc(C.name)+' · '+CL.length+' principle cards, '+DEF.length+' definition cards, '+QS.length+' situations';setMenu('flashcards',k);
  document.title=C.name+' – Key Principle Flashcards';
  document.querySelectorAll('#courses button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
  S.topics=null;S.round=null;

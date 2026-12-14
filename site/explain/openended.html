@@ -12,6 +12,11 @@
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:#14234b;color:#fff;padding:14px 20px}
 header h1{margin:0;font-size:1.25rem}
+ select{max-width:100%}
+ .menu{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;padding:0 0 10px;border:0;border-bottom:1px solid #3a4c82;background:transparent;position:static}
+ .menu a{color:#dbe4ff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}
+ .menu a:hover{background:#24386b}
+ .menu a.on{background:#fff;color:#14234b;font-weight:700}
 header p{margin:2px 0 0;color:#c4d0f0;font-size:.9rem}
 #courses{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 #courses button{border:1px solid #6f86c9;background:transparent;color:#dbe4ff;padding:5px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
@@ -81,8 +86,8 @@ a.lnk{color:#cfe0ff}
 </style>
 </head>
 <body>
-<header><h1 id="h1">Open-ended Question Trainer</h1><p id="sub">3-mark questions marked on your level of understanding · plan, write, then judge your own answer</p>
-<div id="courses"></div><p style="margin-top:6px"><a class="lnk" href="index.html">⌂ All trainers</a> · <a class="lnk" href="explain.html">Explain Question Trainer</a> · <a class="lnk" href="flashcards.html">Key principle flashcards</a></p></header>
+<header><nav class="menu" id="menu" aria-label="Trainers"></nav><h1 id="h1">Open-ended Question Trainer</h1><p id="sub">3-mark questions marked on your level of understanding · plan, write, then judge your own answer</p>
+<div id="courses"></div></header>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>Questions labelled “SQA past paper” are real SQA questions; “Original question” ones were written for this trainer in the same style. Either way the ideas and sample answers are examples written for this trainer, not SQA marking instructions. Your progress is saved in this browser only.</footer>
@@ -118,6 +123,14 @@ const PIO={
   };
  }
 };
+
+/* The same menu on every trainer page: shows where you are and keeps the chosen course. */
+function setMenu(page,k){
+ const base='';
+ const el=document.getElementById('menu');if(!el)return;
+ el.innerHTML=[['index','⌂ Home'],['explain','Explain questions'],['openended','Open-ended'],['flashcards','Flashcards']]
+  .map(p=>'<a href="'+base+p[0]+'.html?course='+k+'"'+(p[0]===page?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>').join('');
+}
 
 const COURSES={};
 // National 5 Physics — topics (with key principles) and questions.
@@ -2042,6 +2055,7 @@ function setCourse(k){
  OQ=C.raw.map((r,i)=>({i,id:C.idp+i,topic:T[r[0]],src:r[1],ctx:r[2],q:r[3],links:r[5],ideas:r[6],avoid:r[7]||null,open:r[10]==='open'})).filter(q=>q.open&&((OPENX[k]||{})[q.i]));
  ST[k]=ST[k]||{};try{localStorage.setItem('explainTrainer.course',k)}catch(e){}
  S.cur=null;
+ setMenu('openended',k);
  document.querySelectorAll('#courses button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
  $('#h1').textContent='Open-ended Question Trainer — '+C.short;
 }

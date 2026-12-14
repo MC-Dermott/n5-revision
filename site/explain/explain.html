@@ -11,6 +11,11 @@
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:#14234b;color:#fff;padding:14px 20px}
 header h1{margin:0;font-size:1.25rem}
+ select{max-width:100%}
+ .menu{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;padding:0 0 10px;border:0;border-bottom:1px solid #3a4c82;background:transparent;position:static}
+ .menu a{color:#dbe4ff;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:.92rem}
+ .menu a:hover{background:#24386b}
+ .menu a.on{background:#fff;color:#14234b;font-weight:700}
 header p{margin:2px 0 0;color:#c4d0f0;font-size:.9rem}
 #courses{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 #courses button{border:1px solid #6f86c9;background:transparent;color:#dbe4ff;padding:5px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
@@ -73,7 +78,7 @@ footer{text-align:center;color:var(--mute);font-size:.82rem;padding:20px}
 </style>
 </head>
 <body>
-<header><h1 id="h1">Explain Question Trainer</h1><p id="sub"></p><div id="courses"></div><p style="margin:10px 0 0"><a class="lk2" id="homelink" href="index.html" style="color:#cfe0ff">⌂ All trainers</a> · <a id="flashlink" href="flashcards.html" style="color:#cfe0ff">Key principle flashcards &amp; matching →</a> · <a class="lk2" id="openlink" href="openended.html" style="color:#cfe0ff">Open-ended question trainer →</a></p></header>
+<header><nav class="menu" id="menu" aria-label="Trainers"></nav><h1 id="h1">Explain Question Trainer</h1><p id="sub"></p><div id="courses"></div></header>
 <nav id="nav"></nav>
 <main id="app"></main>
 <footer>Questions tagged “SQA past paper” and their marking points are condensed from SQA past papers and marking instructions; those tagged “Original question” were written to fill gaps and follow the same style. Your progress is saved in this browser only.</footer>
@@ -111,6 +116,14 @@ const PIO={
   };
  }
 };
+
+/* The same menu on every trainer page: shows where you are and keeps the chosen course. */
+function setMenu(page,k){
+ const base='';
+ const el=document.getElementById('menu');if(!el)return;
+ el.innerHTML=[['index','⌂ Home'],['explain','Explain questions'],['openended','Open-ended'],['flashcards','Flashcards']]
+  .map(p=>'<a href="'+base+p[0]+'.html?course='+k+'"'+(p[0]===page?' class="on" aria-current="page"':'')+'>'+p[1]+'</a>').join('');
+}
 
 const COURSES={};
 // National 5 Physics — topics (with key principles) and questions.
@@ -1885,7 +1898,7 @@ function setCourse(k){
  const sub=document.getElementById('sub');if(sub)sub.textContent=C.name+' · explain'+(QS.some(q=>q.open)?', justify and open-ended':' and justify')+' questions · build your answer from the key principle';
  document.querySelectorAll('#courses button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
  document.title=C.name+' – Explain Question Trainer';
- const hl=document.getElementById('homelink');if(hl)hl.href='index.html?course='+k;const fl=document.getElementById('flashlink');if(fl)fl.href='flashcards.html?course='+k;const ol=document.getElementById('openlink');if(ol)ol.href='openended.html?course='+k;
+ setMenu('explain',k);
 }
 const KEY='higherExplainTrainer.v1';
 let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
