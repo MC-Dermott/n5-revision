@@ -576,12 +576,6 @@
       <p class="soft small" style="margin-top:24px">Your work is saved on this device only. Nothing is sent away.</p>`;
   }
 
-  // ---------------------------------------------------------------- TEMPORARY: physics explain-question trainer (delete with site/explain/ and its nav link)
-  function physicsExplain() {
-    app.innerHTML = `<h1>Physics: explain questions</h1><p class="soft">National 5 Physics. <a href="explain/index.html?course=n5">Open full screen →</a></p>
-      <iframe src="explain/index.html?course=n5" title="Physics explain question trainer" style="width:100%;height:80vh;min-height:600px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>`;
-  }
-
   // ---------------------------------------------------------------- scaffolds (lattice, bus stop, chimney sums ...)
   function scaffolds() {
     app.innerHTML = `<h1>Scaffolds</h1>
@@ -1014,7 +1008,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, explain: physicsExplain, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
+    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");
