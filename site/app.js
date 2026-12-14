@@ -1015,7 +1015,11 @@
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");
-    (pages[page] || home)();
+    // "#/topic/<id>/s2" or "#/gym/<id>/s2" (from the search box) goes straight to one skill
+    const skill = /^s(\d+)$/.exec(sub || ""), found = skill && B.topics.find(t => t.id === arg), level = found && found.levels[+skill[1]];
+    if (level && page === "topic") runSet(level.name, esc(found.name), () => pick([level], 6), "#/topic/" + found.id);
+    else if (level && page === "gym") drill(found, level.name, [level]);
+    else (pages[page] || home)();
     const here = page === "topic" ? "practice" : page;
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + here));
     tally();
