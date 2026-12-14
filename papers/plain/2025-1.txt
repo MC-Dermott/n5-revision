@@ -1,0 +1,48 @@
+== 1
+-|You wrote both fractions with the same bottom number (or as decimals or percentages).|15/40 and 8/40 (or 37.5% and 20%)
+-|You added them.|23/40 (or 57.5%)
+-|You took this away from the whole to get Alison’s share.|17/40 (or 42.5%)
+!-|A correct answer with no working gets 0.
+== 2
+-|You worked out the total price for website B.|£35 − £10.50 = £24.50
+-|You worked out the total price for website C.|£30 − £7.50 + £2.80 = £25.30
+-|You worked out website A and chose the cheapest.|£21.50 + £3.49 = £24.99, so website B at £24.50
+!-|Compare all 3 final prices, not just the discounts.
+== 3
+a|You put at least 4 tasks and times in the correct boxes.|See the diagram in the SQA marking.
+a|You completed the whole diagram correctly.|
+b|You gave the minimum time.|2700 seconds
+== 4
+a|You found the median (put the numbers in order first).|21, 22, 24, 25, 28, 32, 36, 37. Median = 26.5
+a|You found both quartiles.|Lower = 23, upper = 34
+b|Your box plot ends are in the right places.|21 and 37
+b|You drew the box with the lower quartile, median and upper quartile.|23, 26.5 and 34
+c|You took the lower quartile from the upper quartile.|34 − 23 = 11
+d|You compared how spread out the times are, naming Lewis or Harris.|Lewis’s times were more consistent.
+e|You plotted at least 4 points correctly.|
+e|You plotted the other 4 points correctly.|
+f|You drew a straight line of best fit, sloping up, across all the points, with points above and below.|
+g|You read the journey time at 7:55 from YOUR line.|It must match your line.
+!d|Do not write “on average” here. This is about spread.
+== 5
+-|You changed the scores so they can be compared.|32 out of 40 = 80% (or 78% of 40 = 31.2)
+-|You said maths, because of your numbers.|80% is more than 78%, so maths
+== 6
+-|You worked out 3% of the sales over £58 000.|3% of £38 000 = £1140
+-|You added the basic salary.|£1870 + £1140 = £3010
+== 7
+a|You worked out the area of the semicircle.|½ × 3.14 × 10² = 157 m²
+a|You added the area of the rectangle.|240 + 157 = 397 m²
+b|You worked out the number of bags, rounding UP.|81 ÷ 5 = 16.2, so 17 bags
+b|You worked out the cost.|17 × £8 = £136
+== 8
+a|You found how many possible results there are.|40
+a|You counted the results where spinner B beats spinner A.|10
+a|You wrote the probability.|10/40 (= 1/4 = 25%)
+b|You worked out how many wins to expect (or how many prizes were given).|0.15 × 80 = 12 wins (or £70 ÷ 5 = 14 wins)
+b|You worked out a second number so you can compare.|12 × £5 = £60 (or 14 ÷ 80 = 0.175, or 0.15 × 80 = 12)
+b|You said MORE, and your numbers show it.|More than expected
+!a|10:40 or “10 to 40” is not accepted.
+== 9
+-|You found how much one share is.|180 ÷ 5 = 36 (9 − 4 = 5 shares)
+-|You found the total number of animals.|36 × 20 = 720

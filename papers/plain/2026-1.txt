@@ -1,0 +1,56 @@
+== 1
+-|You marked ONE of the two pressures correctly on the gauge.|8.2 bar or 112 psi
+-|You marked the OTHER pressure too and said whether the tyre is safe.|Both marked. 112 psi is less than 8.2 bar, so it is not safe.
+!-|You must mark both pressures on the gauge itself to get both marks.
+== 2
+-|You wrote both fractions with the same bottom number.|3/21 and 14/21
+-|You added them.|3/21 + 14/21 = 17/21
+-|You took this away from the whole to find the fraction with no dose yet.|21/21 − 17/21 = 4/21
+!-|A correct answer with no working gets 0. You do not need to simplify.
+== 3
+-|You worked out how much Helen saves each month.|20% of £350 = £70
+-|You divided the cost by this and rounded UP to whole months.|1250 ÷ 70 = 17.8…, so 18 months
+== 4
+a|You put at least 5 task letters and times in the correct boxes.|See the diagram in the SQA marking.
+a|You completed the whole diagram correctly.|D and E can swap places. H and J can swap places.
+b|You gave the minimum time.|71 hours
+== 5
+a|You found the median (put the numbers in order first).|Order: 7, 9, 10, 14, 17, 18, 21, 26, 27, 31. Median = 17.5
+a|You found BOTH quartiles.|Lower = 10, upper = 26
+b|Your box plot has its end points in the right places.|7 and 31
+b|You drew the box with the lower quartile, median and upper quartile.|10, 17.5 and 26
+c|You took the lower quartile away from the upper quartile.|26 − 10 = 16
+== 6
+-|You changed both lengths to the same unit.|180 cm = 1.8 m (or 12 m = 1200 cm)
+-|You wrote height over distance and simplified the fraction.|180/1200 = 3/20
+!-|A decimal or percentage on its own does not get the second mark.
+== 7
+-|You worked out the commission on the sales over £40 000.|5% of £16 000 = £800
+-|You added the commission to the basic salary.|£1765 + £800 = £2565
+== 8
+a|You plotted at least 4 points correctly.|
+a|You plotted the other 4 points correctly, with no extra points.|
+b|You drew a straight line of best fit, sloping up, across all the points, with some points above and some below.|
+c|You read the distance for 3.4 hours from YOUR line.|About 1400 miles (it must match your line)
+!b|The line should not go to the corner (0, 0).
+== 9
+-|You changed the time into seconds.|1½ minutes = 90 seconds
+-|You divided volume by time and gave a decimal.|54 ÷ 90 = 0.6 m³ per second
+!-|An answer left as a fraction does not get the second mark.
+== 10
+-|You found the price of a weight that helps you get to 1 kg.|50 g = £0.48, or 100 g = £0.96, or 1 g = £0.0096
+-|You scaled up to 1 kg.|£9.60
+!-|A correct answer with no working gets 0.
+== 11
+-|You listed or showed all the possible results, with labels.|A table of H and T against 1 to 6 (12 results)
+-|You picked out all the winning results.|Tails with 3 or 6. Heads with 1, 3 or 5.
+-|You wrote the probability as a fraction.|5/12
+!-|5:12 or “5 to 12” is not accepted. 5/12 with no working gets 0.
+== 12
+-|You worked out the curved part (a quarter of a circle).|¼ × 3.14 × 20 = 15.7 m
+-|You added the straight sides to the curve, leaving out the 1 m gap.|15.7 + 10 + 10 + 10 + 9 = 54.7 m
+== 13
+-|You wrote the “dislike” result from ONE survey as a fraction (or worked out the angle for one person).|60/360, or 70/480
+-|You made the two surveys comparable.|60/360 = 8/48 and 70/480 = 7/48. Or 1/6 of 480 = 80 people. Or 70 people = 52.5°.
+-|You said YES, it has decreased, and your numbers show it.|Yes: 7/48 is less than 8/48 (70 is less than 80, or 52.5° is less than 60°)
+!-|“Yes” with no working gets 0.

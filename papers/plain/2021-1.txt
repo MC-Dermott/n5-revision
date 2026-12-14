@@ -1,0 +1,61 @@
+== 1
+-|You worked out the mean in riyals.|136 800 ÷ 4 = 34 200
+-|You changed it into pounds.|34 200 ÷ 5 = £6840
+== 2
+a|You plotted 3 points correctly.|
+a|You plotted all 5 points correctly.|
+b|You drew a sensible line of best fit.|
+c|You read the age from YOUR line at 260 cm.|
+== 3
+-|You worked out 3% of the result.|3% of 3300 = 99
+-|You found the upper limit and answered.|3399 is less than 3400, so No
+== 4
+-|You marked between the right two numbers on the PSI scale.|between 60 and 90
+-|You marked 84 PSI in the correct place.|
+== 5
+a|You changed the overtime into normal-rate hours.|40 + 1.5 × 10 = 55 hours
+a|You worked out the hourly rate.|£550 ÷ 55 = £10
+b|You wrote the overtime as a fraction of normal hours.|16 out of 200 (5 weeks × 40 hours)
+b|You changed it into a percentage.|8%
+!b|Allan's 16 hours are over 5 weeks, so compare with 200 hours.
+== 6
+a|You read both quartiles from the box plot.|£2 and £3.90
+a|You took one from the other.|£1.90
+b|You compared the spread, naming the classes.|Mr Kenneth’s class had more varied lunch spending.
+== 7
+-|You divided 3 by 7.|0.4285…
+-|You rounded to 3 decimal places.|0.429
+== 8
+a|You read the UK gold medals from the graph.|27
+b|You read all three of France’s medals.|10, 18, 14
+b|You wrote the ratio in its simplest form.|5 : 9 : 7
+== 9
+-|You dealt with the time difference.|15:30 + 4 hours = 19:30 Aberdeen time
+-|You worked out the whole journey time.|13 hours 25 minutes
+-|You took away the time off the aircraft.|12 hours 10 minutes
+== 10
+a|You put at least 7 boxes in correctly.|
+a|You completed all the boxes correctly.|
+b|You chose the longest path through the diagram.|3 + 5 + 2 + 6 + 5 + 2 + 35 + 2
+b|You gave the time and answered.|No, it takes 60 minutes
+== 11
+-|You knew more painters means less time.|multiply by 3, divide by 5
+-|You worked out the time for 5 painters.|4.8 hours
+-|You added the 40 minute break.|5 hours 28 minutes
+-|You worked out the finishing time.|14:58
+== 12
+-|You used a common bottom number.|forty-fifths
+-|You added the two fractions.|38/45
+-|You found Lesley’s fraction.|7/45
+== 13
+a|You wrote height over distance.|(8 × 22.5) ÷ 960
+a|You simplified the fraction.|3/16
+b|You made the two gradients comparable.|3/16 and 3/15 (Helen’s 20%)
+b|You compared them and said she is correct.|3/15 is bigger than 3/16, so Helen is correct
+== 14
+-|You started to scale the price up.|960 g costs £15.36
+-|You found the price per kilogram.|£16
+== 15
+-|You worked out the total.|£1200
+-|You worked out the three angles.|Rent 198°, food 135°, savings 27°
+-|You drew the pie chart and labelled each slice.|

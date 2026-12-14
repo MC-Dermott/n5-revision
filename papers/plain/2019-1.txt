@@ -1,0 +1,60 @@
+== 1
+-|You worked out both limits.|22.3 cm and 22.7 cm
+-|You picked out the rejected candles.|22.2, 22.9, 21.6, 22.8
+-|You wrote this as a percentage of 10 candles.|40%
+== 2
+a|You worked out the basic pay.|30 × £12.50 = £375
+a|You knew how to work out overtime at time and a half.|1.5 × £12.50 × 7
+a|You worked out the total pay.|375 + 131.25 = £506.25
+b|You worked out the deposit.|£825 ÷ 5 = £165
+b|You took away the deposit and the final payment.|845.80 − (165 + 100) = £580.80
+b|You divided by 8.|£72.60
+== 3
+a|You worked out how many employees did 15+ hours.|6
+b|You found the angle or number of people for 9 hours or less.|240° or 48 people
+b|You wrote the probability.|48/72 (or 240/360 or 2/3)
+== 4
+-|You marked (or changed) one temperature.|
+-|You did the other one and gave your answer.|Gillian is correct: 24 °F is about −4.4 °C, which is colder than −3 °C
+== 5
+-|You knew to find the percentage, add it on and divide by 9.|
+-|You worked out the interest and fee.|7.5% of £4500 = £337.50
+-|You worked out the monthly payment.|£4837.50 ÷ 9 = £537.50
+== 6
+-|You put the decimals and percentage in the right order.|0.39, 0.388, 38.38%
+-|You changed 3/8 to a decimal and put it in the right place.|3/8 = 0.375, so it goes last
+!-|A correct list with no working only gets 1 mark.
+== 7
+a|You put the numbers in order and found the median.|26
+a|You found both quartiles.|Lower = 20, upper = 35
+b|Your box plot ends are in the right places.|14 and 49
+b|You drew the box with the lower quartile, median and upper quartile.|20, 26 and 35
+c|You took the lower quartile from the upper quartile.|35 − 20 = 15
+d|You compared the spread, mentioning passengers and the years.|The number of passengers who did not turn up was more varied in 2016.
+== 8
+a|You drew the base the correct length.|8 cm (within 1 mm)
+a|You measured the angles correctly.|12° and 90° (within 1°)
+b|You measured the height on your drawing.|About 1.7 cm
+b|You wrote height over length.|1.7/8 = 0.21 (about 17/80)
+!b|A fraction with a decimal inside it is not accepted as a final answer.
+== 9
+a|You worked out the flight time.|12 hours 45 minutes
+b|You found the time difference between London and Miami.|5 hours
+b|You worked out the Miami time and answered.|18:15 in Miami, so Yes, he will be home
+== 10
+-|You used a common bottom number (or changed to percentages).|twelfths
+-|You added the fractions.|9/12
+-|You found the fraction that is flour.|3/12
+== 11
+-|You found one share.|£1950 ÷ 6 = £325
+-|You added up the ages (or worked out another niece’s share).|30
+-|You found the total.|£9750
+== 12
+-|You wrote both as fractions.|15/42 and 21/49
+-|You made them comparable.|5/14 and 6/14
+-|You said who used more.|Gemma, because 6/14 is more than 5/14
+== 13
+-|You worked out the driving time.|220 ÷ 50 = 4.4 hours
+-|You changed the decimal into minutes.|0.4 hours = 24 minutes
+-|You added the 30 minute stop.|4 hours 54 minutes
+-|You worked out the latest time to leave.|06:51

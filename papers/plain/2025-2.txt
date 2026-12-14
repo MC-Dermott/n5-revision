@@ -1,0 +1,67 @@
+== 1
+-|You changed the height into metres.|182 cm = 1.82 m
+-|You used the BMI formula.|93.5 ÷ 1.82² = 28.2
+== 2
+-|You knew how to increase by 1.7%.|× 1.017
+-|You knew to do this for 3 years.|× 1.017³
+-|You worked out the salary after 3 years.|£49 332.79…
+-|You rounded to 3 significant figures.|£49 300
+!-|A correct answer with no working gets 0.
+== 3
+-|You found the total number of people.|20 + 34 + 26 = 80
+-|You worked out at least 2 of the angles.|White 90°, Milk 153°, Dark 117°
+-|You drew the pie chart and labelled each slice with the type of chocolate.|
+== 4
+a|You found how much pay is taxed at 8%.|£800 − £242 = £558
+a|You worked out 8% of it.|£44.64
+b|You worked out the pension payment.|7.5% of £800 = £60
+b|You took NI, income tax and pension away from £800.|£800 − £60 − £92.06 − £44.64 = £603.30
+== 5
+a|You worked out the volume of the box.|8.6 × 4.2 × 4.2 = 151.704
+a|You used the volume of a sphere formula (radius 2 cm).|4/3 × π × 2³
+a|You worked out the volume of BOTH balls.|67.02…
+a|You took the balls away from the box and wrote the units.|84.7 cm³
+b|You worked out how many boxes fit along the floor, one way round.|100 ÷ 8.6 → 11 and 75 ÷ 4.2 → 17
+b|You did the same with the boxes turned.|100 ÷ 4.2 → 23 and 75 ÷ 8.6 → 8
+b|You included the height and gave the bigger total.|40 ÷ 4.2 → 9. 1683 or 1656, so 1683
+c|You worked out the mean.|55
+c|You squared each difference from the mean (or found Σx and Σx²).|9, 169, 100, 9, 9
+c|You put them into the standard deviation formula.|√(296 ÷ 4)
+c|You finished the standard deviation.|8.6
+d|You compared the means, naming professional or amateur matches.|On average, amateur matches are shorter.
+d|You compared the standard deviations, naming the matches.|The length of professional matches is less varied.
+!b|Working with volumes only gets 0.
+== 6
+-|You put the two short sides into Pythagoras.|6² + 9²
+-|You found the longest side.|10.8 cm
+-|You worked out the curved edge (half a circle).|½ × π × 10.8 = 16.99…
+-|You added the two straight sides to the curve.|6 + 9 + 16.99… = 31.99 cm
+== 7
+a|You changed 180 hours into days.|7 days 12 hours
+a|You dealt with the 5 hour time difference.|04:00 + 5 hours = 09:00 in Southampton
+a|You counted back to get the date and time it left.|21:00 on 10 November
+b|You changed £1500 into US dollars.|1920 dollars
+b|You took away 7 days of spending.|1920 − 7 × 130 = 1010 dollars
+b|You found the rate by dividing Canadian by US dollars.|1363.50 ÷ 1010 = 1.35
+== 8
+-|You worked out both lengths for the drawing.|4 cm and 3.2 cm
+-|You measured the first bearing correctly from the start.|335° (within 1°)
+-|You drew 4 cm, then measured 030° and drew 3.2 cm from the end of the first line.|
+== 9
+a|You worked out the tolerance.|0.05% of 800 g = 0.4 g
+a|You found the top limit and said NO.|800.4 g, so 800.6 g does not meet the rules
+b|You worked out a unit price (or amount per £1) for one option.|A: £1.25 per litre. B: £1.18 per litre
+b|You did the same for the other option and chose.|Option B
+c|You worked out the time for 8 workers.|6 × 5 ÷ 8 = 3.75 hours
+c|You wrote it in hours and minutes.|3 hours 45 minutes
+d|You worked out the overtime pay (or the number of paid hours).|4.5 × 2 × £10.60 = £95.40 (or 44 hours)
+d|You worked out the gross pay.|£466.40
+== 10
+a|You changed miles to km (or found miles per minute).|3.4 × 1.609 = 5.4706 km
+a|You changed the minutes into hours (or changed to km).|33 ÷ 60 = 0.55 hours
+a|You worked out the speed in km per hour.|9.9 km/h
+b|You found the vertical height.|71 − 48 = 23 m
+b|You wrote the gradient as height over distance.|23/250
+b|You changed it to a decimal and said NO.|0.092 is less than 0.1
+c|You found the increase.|7.2 − 5.6 = 1.6
+c|You wrote it as a percentage of the starting distance.|1.6 ÷ 5.6 × 100 = 28.6%

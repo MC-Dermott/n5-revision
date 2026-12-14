@@ -1,0 +1,74 @@
+== 1
+-|You knew how to increase by 2.5%.|× 1.025
+-|You knew to do this for 3 years.|× 1.025³
+-|You worked out the money in the savings account.|£3230.67
+-|You worked out the other option and chose.|3 × £1080 = £3240, so stocks and shares is better
+== 2
+a|You used Pythagoras for the sloping fence.|4² + 2²
+a|You found its length.|4.47 m
+a|You added the other fence and divided by 2 m.|(6 + 4.47) ÷ 2
+a|You rounded UP to whole panels.|5.24, so 6 panels
+a|You worked out the cost.|6 × £21.40 = £128.40
+b|You split the grass into shapes (or took the triangle from the rectangle).|10 × 4 − ½ × 4 × 2
+b|You worked out the area and wrote the units.|36 m²
+== 3
+-|You found the Canadian dollars left.|900 × 1.75 − 945 = 630
+-|You knew to change into pounds first, then US dollars.|630 ÷ 1.75 = £360
+-|You worked out the US dollars.|360 × 1.31 = 471.60
+== 4
+a|You worked out the area of the quarter circle.|¼ × π × 1.4² = 1.539 m²
+a|You worked out the area of one rectangle.|22.5 m² or 45 m²
+a|You worked out the total area.|62.289 m²
+a|You multiplied by the depth in metres.|62.289 × 0.05 = 3.114 m³
+a|You changed it into litres.|3114 litres
+b|You worked out the cost of Brand A.|63 bags: £378.68
+b|You worked out the cost of Brand C.|90 bags: £287.40
+b|You worked out Brand B and chose the cheapest.|£419.30, so Brand C is cheapest
+== 5
+a|You worked out the NI at 12%.|0.12 × (50 000 − 8632) = £4964.16
+a|You worked out the NI at 2%.|0.02 × (54 890 − 50 000) = £97.80
+a|You added them.|£5061.96
+b|You worked out the pension payment.|0.087 × 54 890 = £4775.43
+b|You took away NI, pension and tax, then divided by 52.|£36 848.24 ÷ 52 = £708.62
+== 6
+a|You worked out the time in hours.|23.1 ÷ 42 = 0.55 hours
+a|You added 33 minutes to 08:12.|08:45
+b|You changed litres into gallons.|5 ÷ 4.545 = 1.1 gallons
+b|You worked out how far the car can go in km.|1.1 × 67 = 73.7 km
+b|You changed km into miles.|73.7 ÷ 1.609 = 45.8 miles
+b|You answered, comparing with the RETURN trip.|No: 45.8 miles is less than 52 miles
+== 7
+a|You used the cylinder formula (height 9 cm).|π × 3.5² × 9
+a|You worked out the juice for 26 cups.|346.36 × 26 = 9005 cm³
+a|You changed to matching units.|9.005 litres (or 1 bottle = 1750 ml)
+a|You rounded UP to whole bottles.|5.14…, so 6 bottles
+b|You worked out both pizza areas.|78.5 and 113.1 square inches
+b|You divided each price by its area.|
+b|You found the price per square inch of one pizza.|£4 ÷ 78.5 = £0.051
+b|You did the other one and chose.|£5.30 ÷ 113.1 = £0.047, so the 12 inch is better value
+c|You knew to multiply price, children and hours.|£5.20 × 13 × 2
+c|You worked out the total.|£135.20
+== 8
+a|You knew to add the profit to the cost and divide by the slices.|(38.20 + 20) ÷ 240
+a|You rounded UP to a sensible price.|£0.2425, so 25p
+b|You worked out both scale lengths.|3.5 cm and 6.3 cm
+b|You drew the first leg correctly.|Bearing 055° (within 1°), 3.5 cm
+b|You drew the second leg correctly.|Bearing 170° (within 1°), 6.3 cm
+b|You gave a three-figure bearing from your drawing.|About 317°
+b|You gave the distance from your drawing.|About 230 m
+c|You worked out the lucky dip probability.|30/150 = 0.2
+c|You found all the dice combinations.|36
+c|You counted the ways to get 9 or more.|10
+c|You wrote the dice probability and compared.|10/36 = 0.278, so the dice game is better
+== 9
+a|You worked out the mean.|40
+a|You squared each difference from the mean.|1, 1, 4, 1, 9, 16
+a|You put them into the standard deviation formula.|√(32 ÷ 5)
+a|You finished the standard deviation.|2.53
+b|You compared the means, mentioning sweets and the machines.|On average, the number of sweets in a packet did not change.
+b|You compared the standard deviations, mentioning sweets and the machines.|The new machine gives a more consistent number of sweets.
+c|You tried the packet different ways round.|
+c|You worked out the number for one way.|750, 875 or 945
+c|You tried at least one other way and gave the biggest.|945
+d|You saw that purple runs out first.|
+d|You worked out how many packets can be filled.|27 500 ÷ 8 = 3437 packets

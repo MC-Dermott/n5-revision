@@ -1,0 +1,63 @@
+== 1
+-|You knew how to decrease by 4.2%.|× 0.958
+-|You knew how to increase by 5.3%.|× 1.053
+-|You knew to do the increase twice.|× 1.053²
+-|You worked out the sales and rounded to 3 significant figures.|254 937… so 255 000
+== 2
+a|You worked out the mean.|£70.50
+a|You squared each difference from the mean (or found Σx and Σx²).|2.25, 20.25, 6.25, 6.25, 30.25, 0.25
+a|You put them into the standard deviation formula.|√(65.5 ÷ 5)
+a|You finished the standard deviation.|3.62
+b|You compared the means, mentioning prices and August or September.|On average, prices in August were cheaper.
+b|You compared the standard deviations, mentioning prices and the month.|Prices in August were less consistent.
+== 3
+-|You found how much pay is taxed at 12%.|£40 560 − £9568 = £30 992
+-|You worked out 12% of it.|£3719.04
+== 4
+a|You worked out how many boxes fit along the floor, one way round.|65 ÷ 15 → 4 and 48 ÷ 10 → 4
+a|You did the same with the boxes turned.|65 ÷ 10 → 6 and 48 ÷ 15 → 3
+a|You included the height and gave the bigger total.|25 ÷ 8 → 3. 48 or 54, so 54 boxes
+b|You knew more workers means less time.|multiply by 7, divide by 11
+b|You worked out the time for 1 employee.|7 × 44 = 308 minutes
+b|You worked out the time for 11 employees.|308 ÷ 11 = 28 minutes
+c|You worked out the total he sold them for.|£90.55
+c|You worked out the loss.|£92.65 − £90.55 = £2.10
+c|You wrote the loss as a percentage of what he spent.|2.10 ÷ 92.65 × 100 = 2.27%
+d|You picked the right price for each sandwich from the table.|£1.75, £2.05, £1.45
+d|You worked out the cost of all the sandwiches.|£118.25
+d|You added the delivery charge.|118.25 + 6 × 2.75 = £134.75
+!a|Working with volumes only gets 0.
+== 5
+a|You read the points from the table.|1160
+b|You found the right time in the table.|2 min 8 sec
+b|You changed the time into seconds (or decimal minutes).|128 seconds
+b|You divided distance by time.|800 ÷ 128 = 6.25 m/s
+c|You used the flight time (or the time difference).|19:18 − 7 h 23 min = 11:55 in Doha
+c|You found the Manchester time the flight left.|09:55
+d|You changed the pounds into riyals.|1500 × 4.67 = 7005
+d|You found the riyals left over.|7005 − 8 × 418 − 1836 = 1825
+d|You changed the riyals back into pounds.|1825 ÷ 4.67 = £390.79
+d|You changed the pounds into euros.|453.32 euros
+== 6
+a|You found the mean selling price.|8185.50 ÷ 107 = £76.50
+a|You used the matching rate from the table to work out commission.|15.5% of 8185.50 = £1268.75
+a|You added the basic wage.|£2468.75
+b|You found one share.|56 ÷ 7 = 8
+b|You found the total number sold.|8 × 15 = 120
+c|You worked out the cost from Company A.|£774
+c|You worked out the cost from Company B.|£780
+c|You chose the cheapest deal and took off 5%.|774 × 0.95 = £735.30
+d|You worked out both limits.|9.36 kg and 11.44 kg
+d|You picked out the safe extinguishers.|9.80, 10.94, 11.10, 10.55
+d|You wrote this as a fraction.|4/7
+== 7
+a|You changed both volumes to matching units.|14 litres = 14 000 ml
+a|You worked out the conditioner needed.|3.5 ml
+b|You used the cylinder formula correctly (radius 5 cm).|π × 5² × 8
+b|You worked out the volume of the light box.|628.3 cm³
+b|You worked out the water tank volume with height 40 cm.|30 × 30 × 40 = 36 000 cm³
+b|You took the light box away.|35 372 cm³
+c|You used Pythagoras on the square base.|30² + 30²
+c|You found the diameter of the circle.|42.43 cm
+c|You worked out the area of the circle (radius is half the diameter).|1413.7 cm²
+c|You changed it into square metres.|0.14 m²

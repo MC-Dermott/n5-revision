@@ -1,0 +1,61 @@
+== 1
+-|You worked out 3% of 400 g.|12 g
+-|You worked out both limits.|388 g and 412 g
+-|You wrote the fraction of cakes rejected.|4/13
+== 2
+-|You worked out the total cost of the trip.|270 + 90 × 4 + 450 + 30 = £1110
+-|You found how much she saves a week and divided.|£400 ÷ 8 = £50, so 1110 ÷ 50
+-|You rounded UP to whole weeks.|23 weeks
+== 3
+a|You plotted 4 points correctly.|
+a|You plotted all 8 points correctly.|
+b|You drew a sensible line of best fit.|
+c|You read the height at 20 kg from YOUR line.|
+== 4
+-|You worked out the temperature outside.|6 − 34 = −28 °C
+-|You marked it on the Celsius scale.|
+== 5
+-|You used a common bottom number (or changed to decimals).|twenty-firsts
+-|You added the two fractions.|16/21
+-|You found the fraction who chose vegetarian.|5/21
+== 6
+-|You did the multiplication first.|4.6 × 3 = 13.8
+-|You finished the sum and said Tom is not correct.|27.2 − 13.8 + 4.7 = 18.1, so No
+== 7
+a|You changed the pounds into boliviano.|750 × 9 = 6750
+b|You found what was left and changed it into pounds.|(6750 − 2700) ÷ 9 = £450
+b|You changed the pounds into Argentine peso.|450 × 20 = 9000
+== 8
+-|You knew to take the two discounts off one at a time.|
+-|You worked out the sale price.|75% of £700 = £525
+-|You took 5% off the sale price.|£498.75
+== 9
+-|You dealt with the flying time.|9:15 am + 6 h 35 + 7 h 20 = 11:10 pm
+-|You dealt with the 8 hour time difference.|11:10 pm + 8 hours = 7:10 am
+-|You worked out how long the stop was.|1 hour 40 minutes
+== 10
+a|You worked out 80% of 35.|28 marks
+b|You worked out the percentage for both papers together.|28 + 39 = 67 out of 100 = 67%
+!b|Do not just average 80% and 60%.
+== 11
+-|You knew what to add to get all the way round.|two half circles (diameter 20 cm) + 34 + 34
+-|You worked out the two half circles.|3.14 × 20 = 62.8 cm
+-|You added the straight sides and the extra 2.8 cm.|62.8 + 34 + 34 + 2.8 = 133.6 cm
+== 12
+a|You worked out both scale lengths.|8.2 cm and 4.6 cm
+a|You drew the first leg correctly.|Bearing 042° (within 1°), 8.2 cm
+a|You drew the second leg correctly.|Bearing 194° (within 1°), 4.6 cm
+b|You gave a three-figure bearing from your drawing.|About 250°
+b|You gave the distance from your drawing.|About 47 km
+== 13
+-|You used Pythagoras to find the height.|10² − 6²
+-|You found the height.|8 m
+-|You worked out the area of the triangle.|½ × 12 × 8 = 48 m²
+== 14
+-|You found the total number of combinations.|35
+-|You counted the answers less than 5.|13
+-|You wrote the probability.|13/35
+== 15
+-|You put both lengths in the same unit.|25 cm and 400 cm
+-|You wrote the gradient.|25/400
+-|You compared it with 1/14 and answered.|1/16 is less than 1/14, so Yes

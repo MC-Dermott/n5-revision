@@ -1,0 +1,76 @@
+== 1
+a|You knew how to decrease by 13%.|× 0.87
+a|You knew to do this for 3 years.|× 0.87³
+a|You worked out the value.|£921.90
+a|You rounded to 2 significant figures.|£920
+b|You knew how to work out percentage loss.|450 ÷ 1400 × 100
+b|You worked out the percentage.|32%
+== 2
+a|You found the median (numbers in order first).|19
+a|You found both quartiles.|Lower = 11, upper = 24
+b|Your box plot ends are in the right places.|5 and 34
+b|You drew the box with the lower quartile, median and upper quartile.|11, 19 and 24
+== 3
+-|You picked the only two packages that suit Ross.|B and D
+-|You worked out the yearly cost of one.|B: (8.95 + 20.99) × 12 + 59.99 = £419.27
+-|You worked out the other and chose.|D: £433.75, so Package B
+== 4
+a|You knew how to use the pie chart angle.|144/360 × 105 minutes
+a|You worked out the time.|42 minutes
+b|You changed 21 minutes into hours.|21 ÷ 60 = 0.35 hours
+b|You worked out the distance.|6.6 × 0.35 = 2.31 km
+== 5
+a|You knew more sheep means fewer days.|multiply, then divide
+a|You worked out the days for 1 sheep.|350 × 18 = 6300
+a|You worked out the days for 450 sheep.|6300 ÷ 450 = 14 days
+b|You used the cylinder formula with the radius.|π × 1.9² × 9.7
+b|You worked out the volume and wrote the units.|110 m³
+== 6
+-|You found the value of one share.|£154 ÷ 7 = £22
+-|You worked out the total.|15 × £22 = £330
+== 7
+-|You changed km into miles.|650 ÷ 1.609 = 404 miles
+-|You changed litres into gallons.|50 ÷ 4.545 = 11 gallons
+-|You worked out how far a full tank goes.|47 × 11 = 517 miles
+-|You answered and gave a reason.|Yes, because 517 is more than 404
+== 8
+a|You picked the cheapest price for each part and added the frame.|Remember 2 wheels and 2 tyres
+a|You found the total.|£2960.39
+b|You knew to find the deposit and the total of the payments.|
+b|You worked out the deposit.|15% of £2991 = £448.65
+b|You worked out the total finance cost.|448.65 + 36 × 76.50 = £3202.65
+b|You found how much more it costs.|£242.26
+c|You worked out the mean.|59.6
+c|You squared each difference from the mean.|2.56, 1.69, 0.25, 0.64, 0.64, 0.04
+c|You put them into the standard deviation formula.|√(5.82 ÷ 5)
+c|You finished the standard deviation.|1.08
+d|You compared the means, mentioning speed and the bikes.|On average, Scott’s top speed is higher on the new bike.
+d|You compared the standard deviations, mentioning speed and the bikes.|His top speed is more consistent on the new bike.
+== 9
+a|You filled in all the boxes correctly, with letters and times.|
+b|You chose the longest path through the diagram.|900 + 2 + 3 + 300 + 5 + 5
+b|You changed the time and answered.|Yes, it takes 20 minutes 15 seconds
+c|You found the two ways of packing the boxes.|
+c|You worked out the number of boxes for one way.|2108 or 2040
+c|You worked out the other way and gave the biggest.|2108 boxes
+d|You changed 277 hours into days and hours.|11 days 13 hours
+d|You added on the journey time (or took off the 5 hours).|15 June at 11:00 UK time
+d|You gave the local date and time.|15 June at 06:00
+== 10
+a|You took away the part with no National Insurance.|£42 000 − £8164 = £33 836
+a|You worked out 12% of it.|£4060.32
+a|You took NI, tax and pension from the salary.|£29 151.72
+a|You divided by 12.|£2429.31
+b|You took all her outgoings from her monthly pay.|2429.31 − 1714 = £715.31
+c|You worked out the monthly cost of the apartment.|£804.72
+c|You worked out the monthly cost of the farmhouse.|£618.91
+c|You compared all three and chose.|The 3 bedroom farmhouse is cheapest
+== 11
+a|You worked out the area of one or two strips of the walkway.|2 × 17.5 × 1.5 = 52.5
+a|You found the total walkway area.|64.5 m²
+b|You worked out how many boxes of tiles.|64.5 × 16 ÷ 50 = 20.64, so 21 boxes
+b|You worked out the cost.|21 × 71.95 = 1510.95 euro
+c|You knew how to split up the pool (or find the side area).|
+c|You worked out one part (or the side area).|64 m³ (or 17 m²)
+c|You worked out the whole volume.|136 m³
+c|You changed it into litres.|136 000 litres

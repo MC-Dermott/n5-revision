@@ -1,0 +1,75 @@
+== 1
+-|You knew how to increase by 7%.|× 1.07
+-|You knew to do the increase twice.|× 1.07²
+-|You knew how to decrease by 4%.|× 0.96
+-|You worked out the value and rounded to 3 significant figures.|£1011.18, so £1010
+== 2
+-|You used the cylinder formula (radius 1.5 cm).|π × 1.5² × 4
+-|You worked out the volume of the cylinder.|28.27 cm³
+-|You worked out the volume of the cuboid.|4.5 × 10 × 8 = 360 cm³
+-|You added them and wrote the units.|388.3 cm³
+== 3
+a|You read the rate for 7 December from the graph.|0.852
+a|You multiplied by 250.|£213
+b|You worked out the exchange rate for the laptop.|334.80 ÷ 400 = 0.837
+b|You found that rate on the graph and gave the date.|9 December
+== 4
+-|You picked the gold prices for March and September.|1210 and 1140
+-|You knew how to work out percentage loss.|loss ÷ 1210 × 100
+-|You worked it out to 2 decimal places.|5.79%
+== 5
+-|You knew how to find the curved part.|quarter of π × 20 (or half for both)
+-|You worked out one curve.|15.7 m
+-|You worked out the whole perimeter.|124.4 m
+-|You took off the two gaps and divided by 3.|(124.4 − 2.5) ÷ 3
+-|You rounded UP to whole lengths and worked out the cost.|41 lengths × £11.49 = £471.09
+== 6
+-|You worked out the total selling price.|375 × £5.20 = £1950
+-|You worked out 2.7% of it.|£52.65
+-|You took away the buying cost and commission.|1950 − 1687.50 − 52.65 = £209.85
+== 7
+a|You worked out the mean.|3.5 kg
+a|You squared each difference from the mean.|1, 1, 0.04, 0.16, 0.09, 0.01
+a|You put them into the standard deviation formula.|√(2.3 ÷ 5)
+a|You finished the standard deviation.|0.68 kg
+b|You compared the means, mentioning weights and the years.|On average, babies were heavier in 2017.
+b|You compared the standard deviations, mentioning weights and the years.|Weights in 2017 were more consistent.
+c|You plotted 4 points correctly.|
+c|You plotted all 8 points correctly.|
+c|You drew a sensible line of best fit.|
+c|You read the weight at 50 cm from YOUR line.|
+d|You picked the right row of the table (7.1 kg).|4 feeds, 8 scoops
+d|You worked out the powder needed for a week.|4 × 8 × 7 × 4.5 = 1008 g
+d|You compared and answered.|No: 1008 g is more than 900 g
+== 8
+a|You worked out the number of gaps.|366
+a|You worked out the length of the bridge.|366 × 2 + 367 × 4 = 2200 m
+b|You used Pythagoras in the triangle with 300 m and 295 m.|300² − 295²
+b|You found the height (or the height squared).|54.5… m (or 2975)
+b|You used Pythagoras again in the other triangle.|600² + 54.5²
+b|You added the two cables.|300 + 602.5 = 902.5 m
+== 9
+a|You worked out the total number of hours.|540
+a|You worked out the three angles.|Research 140°, meetings 64°, writing 156°
+a|You drew the pie chart and labelled each slice.|
+b|You put at least 5 tasks in the correct boxes.|
+b|You completed all the boxes correctly.|
+c|You found the two ways of packing with the cover facing up.|
+c|You worked out the number of books for one way.|160
+c|You worked out the other way and gave the biggest.|200 books
+d|You worked out the cost at Shop A.|£24
+d|You worked out the cost at Shop C.|£22
+d|You compared all three shops and chose.|Shop C
+== 10
+a|You worked out the area of the big circle.|π × 45.35² = 6461.07
+a|You worked out the area of the small circle.|π × 36.8² = 4254.47
+a|You took the small circle from the big one.|2206.6 m²
+a|You worked out the two straight strips.|8.55 × 84.4 × 2 = 1443.24 m²
+a|You added them to get the area of the track.|3649.8 m²
+b|You knew more workers means less time.|multiply by 5, divide by 7
+b|You worked out the time for 1 worker.|5 × 42 = 210 hours
+b|You worked out the time for 7 workers.|30 hours
+c|You took away the part with no National Insurance.|£17 108 − £8424 = £8684
+c|You worked out 12% of it.|£1042.08
+c|You worked out the pension payment.|7% of £17 108 = £1197.56
+c|You took NI, pension and tax from the salary.|£13 816.76

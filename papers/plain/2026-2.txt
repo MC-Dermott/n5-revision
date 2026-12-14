@@ -1,0 +1,66 @@
+== 1
+-|You knew how to increase by 36% for one year.|× 1.36
+-|You knew to do this for 3 years.|× 1.36³
+-|You used 750 and worked out the population after 3 years.|750 × 1.36³ = 1886.59…
+-|You rounded to 2 significant figures.|1900
+!-|Just “1900” with no working gets 0.
+== 2
+-|You worked out the area of the semicircle window.|½ × π × 0.27² = 0.1145… m²
+-|You took the window away from the area of the rectangle.|1.98 × 0.76 − 0.1145… = 1.39 m²
+!-|Use the radius (half of 0.54), not the diameter.
+== 3
+a|You found how much pay is taxed at 8%.|£42 000 − £12 584 = £29 416
+a|You worked out 8% of it.|£2353.28
+b|You worked out the pension payment.|11.2% of £42 000 = £4704
+b|You took NI, income tax and pension away from £42 000.|£42 000 − £2353.28 − £4787.12 − £4704 = £30 155.60
+== 4
+a|You changed the pounds into euros.|840 × 1.15 = 966 euros
+a|You took away 4 days of spending.|966 − (4 × 205) = 146 euros
+a|You changed the euros left into Turkish lira.|146 ÷ 1.15 × 44 = 5586.09 lira
+b|You worked out the flight time.|1680 ÷ 600 = 2.8 hours
+b|You changed 0.8 hours into minutes and added the time on.|2 h 48 min after 1:30 pm is 4:18 pm
+b|You added 1 hour for the time difference.|5:18 pm (17:18)
+c|You worked out both lengths for the drawing.|5.6 cm and 7.5 cm
+c|You drew the first bearing correctly from Glasgow.|161° (within 1°)
+c|You drew both lines the right length, with the second bearing right.|082° and 7.5 cm, drawn from Barcelona
+c|You gave the three-figure bearing from your drawing.|About 294° (must match your drawing)
+c|You gave the distance back from your drawing, in km.|About 3060 km (must match your drawing)
+== 5
+a|You handled the extra hours for Option 1, or the new rate for Option 2.|5 extra hours = 7.5 paid hours, or £21 an hour
+a|You worked out the pay for one option.|£595 (Option 1) or £616 (Option 2)
+a|You worked out the other option and chose the higher one.|£616 is more than £595, so Option 2
+b|You worked out the cost at Shop A.|£800
+b|You worked out the cost at Shop B.|£918
+b|You worked out Shop C and picked the cheapest.|Shop C is £900, so Shop A at £800 is cheapest
+c|You found the total worker-hours.|4 × 15 = 60
+c|You shared this between 6 workers.|60 ÷ 6 = 10 hours
+d|You worked out the profit.|£3800 − £2300 − £672 = £828
+d|You wrote the profit as a percentage of the total cost.|828 ÷ 2972 × 100 = 27.86%
+!c|More workers means LESS time.
+== 6
+a|You worked out 4.8% of 25 kg.|1.2 kg
+a|You wrote down both limits.|23.8 kg and 26.2 kg
+a|You listed all the bags that are outside the limits.|20.1, 23.7, 26.5 and 29.9
+b|You worked out the mean.|29
+b|You squared each difference from the mean (or found Σx and Σx²).|36, 121, 1, 1, 9, 121, 81
+b|You put them into the standard deviation formula.|√(370 ÷ 6)
+b|You finished the standard deviation.|7.85
+c|You compared the means, in words about spades and hose pipes.|On average, more spades were sold.
+c|You compared the standard deviations, in words about sales.|The number of hose pipes sold was more varied.
+d|You worked out the total price of the payment plan.|£900 × 1.18 = £1062
+d|You worked out the deposit.|£1062 ÷ 5 = £212.40
+d|You took away the deposit and final payment, then divided by 10.|(1062 − 212.40 − 160) ÷ 10 = £68.96
+== 7
+a|You found one share.|102 ÷ 3 = 34
+a|You found the total number of members.|34 × 8 = 272
+b|You worked out the volume of the cone.|⅓ × π × 3.5² × 4 = 51.31… (height 11 − 7 = 4 cm)
+b|You worked out the volume of the sphere.|4/3 × π × 3.5³ = 179.59…
+b|You added them and wrote the units.|230.9 cm³
+c|You used Pythagoras in the first triangle.|274² − 270²
+c|You found that height.|46.64… (or height² = 2176)
+c|You used Pythagoras again with the rest of the 430 m.|160² + 46.64…²
+c|You found the distance to the flag.|166.7 m
+d|You worked out how many boxes fit along each side, one way round.|52 ÷ 12.9 → 4 and 65 ÷ 17.2 → 3
+d|You did the same with the boxes turned the other way.|52 ÷ 17.2 → 3 and 65 ÷ 12.9 → 5
+d|You rounded DOWN, included the height, and gave the bigger total.|40 ÷ 4.3 → 9. 108 or 135 boxes, so 135
+!d|Working with volumes only gets 0.

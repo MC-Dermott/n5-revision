@@ -1,0 +1,49 @@
+== 1
+-|You worked out how much Josh saves each week.|9 × 30 − 220 = £50
+-|You divided the total he needs by this and rounded UP.|1366 ÷ 50 = 27.3…, so 28 weeks
+== 2
+-|You marked 56 on the mph scale (or read a matching pair of speeds).|56 mph marked, or 100 mph = 160 km/h
+-|You gave the speed in km/h.|90 km/h (88 to 92 is fine)
+== 3
+-|You found a common bottom number (or changed to decimals).|thirty-fifths (or 0.428… and 0.4)
+-|You added the two fractions.|29/35 (or 0.828…)
+-|You found the fraction that were neutral.|6/35 (or 0.171)
+== 4
+-|You found the value of one share.|£3304 ÷ 7 = £472
+-|You found another amount, or the total number of shares.|£944 or £2832, or 15 shares
+-|You found the total amount of money.|£7080
+== 5
+-|You found the total number of combinations.|25
+-|You counted the ones that do NOT win.|21
+-|You wrote the probability of not winning.|21/25
+== 6
+-|You worked out the sale price with 20% off.|£520
+-|You worked out 2.5% of the SALE price.|£13
+-|You took this off to get the final price.|£507
+== 7
+-|You worked out how many tins fit along each side of BOTH boxes.|4, 5, 3 and 4, 7, 2
+-|You worked out the number of tins for each box.|60 and 56, so the most is 60
+!-|Working with volumes only gets 0.
+== 8
+-|You worked out the driving time.|136 ÷ 40 = 3.4 hours
+-|You changed it into hours and minutes.|3 hours 24 minutes
+-|You took away the driving and the 50 minute stop to find the start time.|06:01 (6:01 am)
+== 9
+-|You wrote the lower limit.|0.35 − 0.01 = 0.34
+-|You worked out the gradient, using the same units.|70/210 or 0.7/2.1
+-|You wrote it as a decimal, compared it and gave an answer.|0.33… is less than 0.34, so it is NOT suitable
+== 10
+a|You put at least 5 tasks and times in the correct boxes.|B and J can swap with C and I.
+a|You completed the whole diagram correctly.|
+b|You chose the longest path through the diagram.|F, A, C, I, D = 2 + 1 + 7 + 4 + 2
+b|You gave the minimum time and answered the question.|16 minutes, so No, John is not correct
+== 11
+-|You found the total number of people.|80 + 40 + 60 = 180
+-|You worked out at least 2 of the angles.|Apple 160°, Cherry 80°, Lemon 120°
+-|You drew the pie chart and labelled each slice.|
+== 12
+-|You worked out the price of 1 kiwi (or 5) for one option.|Option 1: 17p each (85p for 5)
+-|You did the same for the other option and chose.|Option 2: 18p each (90p for 5), so Option 1 is better value
+== 13
+-|You worked out how many vanilla candles were expected (or what percentage 65 is).|35% of 180 = 63 (or 65 out of 180 = 36.1%)
+-|You said MORE than expected.|More

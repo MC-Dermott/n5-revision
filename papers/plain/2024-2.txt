@@ -1,0 +1,67 @@
+== 1
+-|You knew how to increase by 5.3%.|× 1.053
+-|You knew to do this for 4 years.|× 1.053⁴
+-|You worked out the number of pupils.|1475…
+-|You rounded to 3 significant figures.|1480
+!-|A correct answer with no working gets 0.
+== 2
+a|You used the sphere formula with the radius (2.6 cm).|4/3 × π × 2.6³
+a|You worked out the volume and wrote the units.|73.6 cm³
+b|You divided mass by volume.|142 ÷ 73.62 = 1.93 g/cm³
+== 3
+-|You found how many balls are left, or how many are less than 8.|43 left, or 5 balls
+-|You found the other number and wrote the probability.|5/43
+!-|A ratio is not accepted.
+== 4
+-|You worked out the area of the circle.|π × 4² = 50.27 m²
+-|You found the lengths needed for the triangles (or the diagonals).|7 and 9 (or 14 and 18)
+-|You worked out the total area of the four triangles.|126 m²
+-|You took the circle away to get the patio.|126 − 50.27 = 75.73 m²
+== 5
+a|You found how much pay is taxed at 12%.|£23 086
+a|You worked out 12% of it.|£2770.32
+b|You worked out the pension payment.|£3352.98
+b|You took away NI, tax and pension, then divided by 52.|£491.39
+== 6
+-|You used Pythagoras in the first triangle.|600² − 500²
+-|You found the distance from the harbour to A.|331.66… m
+-|You used Pythagoras again with the longer base.|500² + 731.66²
+-|You found the distance from B to the lighthouse.|886.2 m
+== 7
+a|You worked out the total paid for the house.|1.015 × £85 800 + £250 = £87 337
+b|You worked out the cost at Shop A.|£780
+b|You worked out the cost at Shop B.|£806.40
+b|You worked out Shop C and stated the lowest price.|Shop C is £792, so the lowest is £780 (Shop A)
+c|You put at least 5 tasks and times in the correct boxes.|E and G can swap. D and H can swap.
+c|You completed the whole diagram correctly.|
+c|You chose the longest path through the diagram.|7 + 18 + 15 + 9 + 8 + 1
+c|You gave the minimum time for your path.|58 days
+d|You found the total worker-days (or days for 1 worker).|3 × 10 = 30
+d|You worked out the days for 5 workers.|30 ÷ 5 = 6 days
+d|You counted working days to find the finishing date.|Monday 9 October
+!d|More workers means LESS time.
+== 8
+a|You worked out the mean.|39
+a|You squared each difference from the mean (or found Σx and Σx²).|25, 256, 49, 0, 16, 169, 25
+a|You put them into the standard deviation formula.|√(540 ÷ 6)
+a|You finished the standard deviation.|9.49
+b|You compared the means, naming the shops.|On average, more people visit the Aberdeen shop on a Sunday.
+b|You compared the standard deviations, naming the shops.|The number of visitors in Aberdeen was more consistent.
+c|You found one share.|172 ÷ 4 = 43
+c|You found the total number of bathrooms.|43 × 9 = 387
+d|You worked out the deposit.|12.5% of £6700 = £837.50
+d|You worked out the total cost of the payment plan.|£6700 + £325 = £7025
+d|You took away the deposit and divided by 50.|£123.75
+== 9
+a|You changed the dollars into pounds.|100 ÷ 1.30 = £76.92
+a|You changed the pounds into euros.|85.38 euros
+b|You worked out the normal pay.|37.5 × £12.80 = £480
+b|You worked out the overtime hours.|47.5 − 37.5 = 10 hours
+b|You worked out the total pay with time and a half.|£672
+c|You worked out the number of gallons.|492 ÷ 48 = 10.25
+c|You changed gallons into litres.|10.25 × 4.545 = 46.59
+c|You worked out the total cost from Manchester.|46.59 × 1.42 + 152 + 49 = £267.15
+c|You worked out the Edinburgh total and chose.|£270.50, so Manchester is cheaper
+d|You worked out the flight time.|1552.5 ÷ 575 = 2.7 hours
+d|You changed it to hours and minutes and added it on.|2 h 42 min after 11:30 is 14:12
+d|You added 1 hour for the time difference.|15:12 (3:12 pm)

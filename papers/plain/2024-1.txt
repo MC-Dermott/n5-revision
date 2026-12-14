@@ -1,0 +1,50 @@
+== 1
+-|You marked ONE temperature correctly on the thermometer.|37.5 °C or 98 °F
+-|You marked the OTHER one and said which day was higher.|Both marked. Wednesday was higher.
+== 2
+-|You worked out both limits.|47.5 kg and 51.5 kg
+-|You found all the foals outside the limits.|46.9, 47.0, 47.4, 51.6, 51.8
+-|You wrote that number as a percentage of the 20 foals.|5 out of 20 = 25%
+== 3
+-|You worked out Lee’s weekly pay.|30 × £11.50 = £345
+-|You took away all the costs.|£270
+-|You saved a third each week and found the number of weeks, rounding UP.|470 ÷ 90 = 5.2…, so 6 weeks
+== 4
+-|You put both lengths into the same unit.|850 mm and 1650 mm (or 85 cm and 165 cm)
+-|You wrote height over length and simplified.|17/33
+!-|A decimal or percentage on its own does not get the second mark.
+== 5
+a|You found the median (numbers in order first).|7, 9, 10, 12, 13, 19, 19, 21, 22, 26, 34, 38. Median = 19
+a|You found both quartiles.|Lower = 11, upper = 24
+a|Your box plot ends are in the right places.|7 and 38
+a|You drew the box with the lower quartile, median and upper quartile.|11, 19 and 24
+b|You took the lower quartile from the upper quartile.|24 − 11 = 13
+b|You compared the spread, mentioning films and Megan or Tommy.|The number of films Tommy downloaded was more consistent.
+!b|Do not write “on average” here. This is about spread.
+== 6
+-|You used a common bottom number (or found how much of each cake was left).|twelfths (or 1/3 and 1/4 left)
+-|You added the fractions.|17/12 eaten (or 4/12 + 3/12 left)
+-|You found the total cake left over.|7/12 of a cake
+== 7
+-|You found the volume of the triangular prism (or the area of the triangle).|1500 cm³ (or 75 cm²)
+-|You found the volume of the cuboid (or the whole end area).|12 000 or 15 000 cm³ (or 675 cm²)
+-|You added up the volume and changed it to litres.|13.5 litres
+== 8
+-|You worked out how many boxes fit along the floor, one way round.|410 ÷ 60 → 6 and 190 ÷ 40 → 4
+-|You did the same with the boxes turned.|410 ÷ 40 → 10 and 190 ÷ 60 → 3
+-|You included the height and gave the bigger total.|220 ÷ 20 = 11. 264 or 330, so 330 boxes
+!-|Working with volumes only gets 0.
+== 9
+-|You found the curved part (two quarter circles make a half circle).|62.8 cm
+-|You added the straight sides.|62.8 + 160 + 160 + 40 = 422.8 cm
+!-|Use π × diameter for the curve, not π r².
+== 10
+-|You wrote National 5 as a fraction for one year.|50/120 in 2023, or 144/360 in 2022
+-|You made the two years comparable.|150/360 and 144/360. Or 0.416 and 0.4. Or 50 pupils and 48 pupils.
+-|You said YES, there was an increase, and showed both numbers.|Yes: 50 is more than 48 (150° is more than 144°)
+== 11
+a|You worked out both lengths for the drawing.|6 cm and 4.5 cm
+a|You measured the first bearing correctly from the start.|227° (within 1°)
+a|You drew 6 cm, then measured 152° and drew 4.5 cm from the end of the first line.|
+b|You gave a three-figure bearing from your drawing.|About 016° (must match your drawing)
+b|You gave the distance back from your drawing.|About 84 km (must match your drawing)

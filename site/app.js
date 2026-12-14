@@ -569,6 +569,7 @@
         <a class="card" href="#/practice"><h3>Practice</h3><p class="soft">Try questions. Get help if you are stuck.</p></a>
         <a class="card" href="#/gaps"><h3>Gap Buster</h3><p class="soft">Fix the mistakes people often make in the exam.</p></a>
         <a class="card" href="#/test"><h3>Test</h3><p class="soft">Timed, no help, marked at the end with what to revise.</p></a>
+        <a class="card" href="#/exams"><h3>Past Papers</h3><p class="soft">Real exam questions, by year or topic. Mark them yourself.</p></a>
         <a class="card" href="#/gym"><h3>Skill Gym</h3><p class="soft">Quick number practice with no calculator.</p></a>
         <a class="card" href="#/scaffolds"><h3>Scaffolds</h3><p class="soft">Lattice, bus stop, chimney sums and more, step by step.</p></a>
       </div>
@@ -997,10 +998,12 @@
       add(app, "table", {}, `<thead><tr><th>Date</th><th>Test</th><th>Score</th></tr></thead><tbody>` +
         store.tests.slice().reverse().map(x => `<tr><td>${esc(x.when)}</td><td>${esc(x.kind || "Mixed")}</td><td>${x.score}/${x.total}</td></tr>`).join("") + "</tbody>");
     }
+    window.EXAMS.history(app);
     add(app, "h2", {}, "Start again");
     const clear = button(app, "Clear all my answers", () => {
       if (!clear.dataset.sure) { clear.dataset.sure = "1"; clear.textContent = "Tap again to delete everything"; return; }
       try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+      window.EXAMS.clear();
       store = {done: {}, flags: {}, tests: [], best: {}};
       tally(); results();
     });
@@ -1011,7 +1014,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, explain: physicsExplain, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, gym, scaffolds, results};
+    const pages = {"": home, explain: physicsExplain, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");
