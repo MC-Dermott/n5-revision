@@ -1774,7 +1774,7 @@ COURSES.ah.chain={13:[0,1],15:[1,0],34:'any',44:'any',46:'any'};
 
 
 /* ───────── state ───────── */
-let C,TOPICS,TOP,QS,CKEY,F,DEF,TC,CL,ALLC;
+let C,TOPICS,TOP,QS,CKEY,F,DEF,CL,ALLC;
 const SK='explainTrainer.flash.v1';
 let ST={};try{ST=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
 const persist=()=>{try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}};
@@ -1808,16 +1808,15 @@ function setCourse(k){
   orig:/^Original/.test(r[1]),open:r[10]==='open',
   kind:r[10]==='open'?'open':(/^(State what is meant|Explain what is meant|State the principle|State the conditions)/i.test(r[3])?'define':'other')}));
  DEF=QS.filter(q=>q.kind==='define').map(q=>({id:'d'+q.id,topic:q.t,kind:'def',front:q.q,ctx:q.ctx,back:q.pts.join(' '),avoid:q.avoid,src:q.src,orig:q.orig}));
- TC=TOPICS.map(t=>({id:'t'+t.k,topic:t.k,kind:'topic',front:t.n+': write down the '+t.pr.length+' key principle'+(t.pr.length>1?'s':'')+' for this topic.',list:t.pr}));
  CL=[];TOPICS.forEach(t=>t.pr.forEach((p,i)=>{
   const ws=[...new Set((p.match(/[A-Za-z’'\-]{7,}/g)||[]))].filter(w=>!t.n.toLowerCase().includes(w.toLowerCase())).sort((x,y)=>y.length-x.length).slice(0,3);
   if(!ws.length)return;let f=p;ws.forEach(w=>{f=f.replace(w,'▁'.repeat(Math.max(5,Math.min(w.length,9))))});
   CL.push({id:'p'+t.k+i,topic:t.k,kind:'cloze',front:'Fill in the missing key words of this principle.',cue:f,back:p,words:ws});}));
- ALLC=DEF.concat(TC).concat(CL);
+ ALLC=DEF.concat(CL);
  ST[k]=ST[k]||{};F=ST[k];F.cards=F.cards||{};F.conf=F.conf||{};F.top=F.top||{};F.hyper=F.hyper||[];
  try{localStorage.setItem('explainTrainer.course',k)}catch(e){}
  $('#h1').textContent='Key Principle Flashcards — '+C.short;
- $('#sub').innerHTML=esc(C.name)+' · '+TC.length+' topic cards, '+CL.length+' principle cards, '+DEF.length+' definition cards, '+QS.length+' situations · <a class="lnk" href="index.html?course='+k+'">⌂ All trainers</a> · <a class="lnk" href="explain.html?course='+k+'">Explain Question Trainer →</a> · <a class="lnk" href="openended.html?course='+k+'">Open-ended trainer →</a>';
+ $('#sub').innerHTML=esc(C.name)+' · '+CL.length+' principle cards, '+DEF.length+' definition cards, '+QS.length+' situations · <a class="lnk" href="index.html?course='+k+'">⌂ All trainers</a> · <a class="lnk" href="explain.html?course='+k+'">Explain Question Trainer →</a> · <a class="lnk" href="openended.html?course='+k+'">Open-ended trainer →</a>';
  document.title=C.name+' – Key Principle Flashcards';
  document.querySelectorAll('#courses button').forEach(b=>b.classList.toggle('on',b.dataset.c===k));
  S.topics=null;S.round=null;
@@ -1857,7 +1856,7 @@ function flipHome(){
  <p class="mute">Retrieval practice with spacing: <b>say or type your answer before you flip</b>, then mark yourself honestly. Cards you know come back less often (1, 3, 7, 14 days); cards you miss come straight back. Topics are mixed so you practise recalling, not just recognising.</p>
  <div class="row">${topicSelect()}${limitSelect()}<button class="btn" data-a="startFlip"${due.length?'':' disabled'}>Start (${Math.min(due.length,12)} of ${due.length} due)</button><button class="btn ghost" data-a="startFlipAll">Practise any 12</button></div>
  <h3>Your boxes</h3><div class="row">${['New','Box 1','Box 2','Box 3','Box 4 (mastered)'].map((n,i)=>`<span class="pill${i===4?' done':''}">${n}: ${boxes[i]}</span>`).join('')}</div>
- <h3>What’s in the deck</h3><ul class="pr"><li><b>Timing:</b> each answer is timed. A correct answer that was slow stays in its box instead of moving up, so you build fluency, not just accuracy. Choose a <b>countdown</b> for a beat-the-clock round (off by default).</li><li><b>Topic cards</b> — name every key principle for a topic.</li><li><b>Principle cards</b> — fill in the missing key words of a principle (the exact terms examiners want).</li><li><b>Definition cards</b> — “state what is meant by…” with the wording the marking instructions accept.</li></ul></div>`;
+ <h3>What’s in the deck</h3><ul class="pr"><li><b>Timing:</b> each answer is timed. A correct answer that was slow stays in its box instead of moving up, so you build fluency, not just accuracy. Choose a <b>countdown</b> for a beat-the-clock round (off by default).</li><li><b>Principle cards</b> — fill in the missing key words of a principle (the exact terms examiners want).</li><li><b>Definition cards</b> — “state what is meant by…” with the wording the marking instructions accept.</li></ul></div>`;
 }
 function startFlip(all){
  const now=Date.now();let pool=ALLC.filter(c=>inSel(c.topic));
