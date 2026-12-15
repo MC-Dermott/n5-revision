@@ -389,7 +389,9 @@
   }
 
   /* Buttons for the multiplication and division scaffolds: the pupil types in the numbers. */
-  const TOOLS = {multiply: {label: "× Multiplication scaffold", h: 520}, divide: {label: "÷ Division scaffold", h: 460}};
+  const TOOLS = {multiply: {label: "× Multiplication scaffold", h: 520}, divide: {label: "÷ Division scaffold", h: 460},
+    add: {label: "+ Chimney sum: adding", h: 520}, subtract: {label: "− Chimney sum: subtracting", h: 520}, round: {label: "Rounding number line", h: 480},
+    hcf: {label: "Highest common factor (simplifying)", h: 560}, time: {label: "🕒 Time conversion", h: 480}};
   function toolButtons(parent, q) {
     if (!q.tools) return;
     const row = add(parent, "div", {class: "row tools"});

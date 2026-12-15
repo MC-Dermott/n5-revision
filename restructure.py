@@ -21,6 +21,62 @@ CORE_FROM = {"Fractions": ["Simplifying Fractions", "Mixed Fractions", "Fraction
              "Percentages": ["Fractions, Decimals and Percentages"]}
 
 
+SITE = Path(__file__).resolve().parent / "site"
+NC_TOPICS = {"Fractions", "Probability", "Task (Precedence) Diagrams", "Reading Scales and Tables"}   # always non-calculator (see levelMode in app.js)
+TOOL_HIDE = "<style>.backBtn, .appContainer h1, .appContainer .sub, .appContainer .foot{display:none!important}</style>"
+# scaffold page tool -> the app inside scaffolds.html
+EXTRA_TOOLS = {"add": "ca-app", "subtract": "cs-app", "round": "rn-app", "hcf": "hcf-app", "time": "tc-app"}
+
+
+def write_extra_tools(site=SITE):
+    """One small page per extra scaffold, built from the Scaffolds page (the multiply and divide pages come from N5apps)."""
+    page = (site / "scaffolds.html").read_text()
+    head, _, tail = page.rpartition("</body>")
+    (site / "widgets").mkdir(exist_ok=True)
+    for op, app in EXTRA_TOOLS.items():
+        script = (f"{TOOL_HIDE}<script>window.addEventListener('load',function(){{showApp('{app}');"
+                  f"var p=document.querySelector('#{app} .pill[data-mode=\"custom\"]');if(p)p.click();}});</script></body>")
+        (site / "widgets" / f"tool-{op}.html").write_text(head + script + tail)
+
+
+def _text(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<svg[\s\S]*?</svg>", " ", h or "")))
+
+
+def tools_for(q):
+    """Scaffold buttons a non-calculator question can use, from its wording and working. Keeps the tools it already has."""
+    parts = q.get("parts") or [q]
+    asked = _text(" ".join([q.get("text", "")] + [p.get("text", "") for p in parts]))
+    working = _text(" ".join(x for p in parts for x in list(p.get("sol", [])) + [st["p"] for st in p.get("steps", [])]))
+    every = asked + " " + working
+    ops = list(q.get("tools", []))
+    def want(op, cond):
+        if cond and op not in ops:
+            ops.append(op)
+    want("multiply", "×" in every)
+    want("divide", "÷" in every)
+    want("add", re.search(r"\d{2,}\s*\+\s*[£\d]|\+\s*£?\d{2,}", every))
+    want("subtract", re.search(r"\d{2,}\s*[−-]\s*[£\d]", working) or re.search(r"[−-]\s*£?\d{2,}", working))
+    want("round", re.search(r"significant figure|nearest|decimal place|round", every, re.I))
+    want("hcf", re.search(r"simplest form|simplify", asked, re.I))
+    want("time", re.search(r"24-hour|\b\d{1,2}(:\d\d)? ?(am|pm)\b", asked, re.I))
+    return ops[:4]
+
+
+def add_tools(bank):
+    """Non-calculator questions (non-calculator copies, always-non-calculator topics and the Skill Gym) get the scaffold buttons they can use."""
+    for t in bank["topics"]:
+        for l in t["levels"]:
+            if not (l.get("noncalc") or t.get("gym") or t["name"] in NC_TOPICS) or t.get("assess"):
+                continue
+            for q in l["questions"]:
+                ops = tools_for(q)
+                if ops:
+                    q["tools"] = ops
+                else:
+                    q.pop("tools", None)
+
+
 def restructure(bank):
     topics = [t for t in bank["topics"] if t["name"] not in DROP_TOPICS]
     gone = {t["id"] for t in bank["topics"] if t["name"] in DROP_TOPICS}
@@ -62,6 +118,8 @@ def restructure(bank):
         srcs = [by_name[n]["id"] for n in CORE_FROM.get(t["name"], []) if n in by_name]
         if srcs:
             t["coreFrom"] = srcs
+    add_tools(bank)
+    write_extra_tools()
     return bank
 
 
