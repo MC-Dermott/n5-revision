@@ -193,7 +193,11 @@
 
   const N = "numeracy-";
   window.NUMERACY_SIMS = [
-    [N + "non-calculator-skills", "Number skills", [[2, "lineUp"], [3, "sameFraction"], [6, "belowZero"], [10, "placeShift"], [11, "unroll"], [12, "circleArea"], [15, "placeShift"], [16, "toDecimal"], [17, "toDecimal"]]],
+    [N + "adding-and-subtracting", "Adding and subtracting", [[2, "lineUp"], [5, "belowZero"]]],
+    [N + "fractions-add-subtract-and-convert", "Fractions", [[1, "sameFraction"], [3, "toDecimal"], [4, "toDecimal"]]],
+    [N + "multiplying", "Multiplying", [[3, "placeShift"]]],
+    [N + "multiplying-with-pi", "Multiplying with π", [[1, "unroll"], [2, "circleArea"]]],
+    [N + "dividing", "Dividing", [[3, "placeShift"]]],
     [N + "converting-minutes-and-hours", "Time", [[1, "minuteClock"], [2, "minuteClock"], [3, "painters"]]],
     [N + "speed-distance-and-time", "Speed, distance and time", [[1, "drive"], [2, "minuteClock"], [3, "units"], [6, "delays"]]],
     [N + "pie-charts", "Pie charts", [[1, "pie"], [2, "missingAngle"], [4, "oneSegment"], [5, "compareShare"]]],

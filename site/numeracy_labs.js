@@ -282,7 +282,8 @@
   const N = "numeracy-";
   /* [id (a lesson, or "" for practice-only topics), heading, [[section, tool]]] */
   window.NUMERACY_LABS = [
-    [N + "non-calculator-skills", "Number skills", [[3, "fractionLab"], [7, "fractionLab"], [18, "orderLab"]]],
+    [N + "fractions-add-subtract-and-convert", "Fractions", [[1, "fractionLab"], [2, "fractionLab"]]],
+    [N + "order-of-operations", "Order of operations", [[1, "orderLab"]]],
     [N + "converting-minutes-and-hours", "Time", [[1, "minutesLab"], [2, "minutesLab"]]],
     [N + "speed-distance-and-time", "Speed, distance and time", [[1, "sdtLab"], [4, "intervalLab"]]],
     [N + "pie-charts", "Pie charts", [[4, "pieLab"]]],

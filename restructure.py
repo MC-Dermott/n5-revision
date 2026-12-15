@@ -16,6 +16,15 @@ DROP_TOPICS = {"Fractions and Percentages of Shapes"}
 # (new title, [lesson titles to join, in order])
 MERGE_LESSONS = [("Fractions", ["Simplifying Fractions", "Mixed Fractions"]),
                  ("Rounding", ["Rounding", "Decimal Places", "Rounding Money", "Significant Figures"])]
+# The long "Non-Calculator Skills" worksheet lesson is cut into smaller lessons: (new title, [section numbers, counting from 0]).
+# Each new lesson keeps "from" and "fromIdx" so the site can carry the plain-English notes over (see plain_lessons_3.js).
+SPLIT_LESSONS = {"numeracy-non-calculator-skills": [
+    ("Adding and Subtracting", [0, 1, 3, 4, 5]),
+    ("Fractions: Add, Subtract and Convert", [2, 6, 15, 16]),
+    ("Multiplying", [7, 8, 9]),
+    ("Multiplying with π", [10, 11]),
+    ("Dividing", [12, 13, 14]),
+    ("Order of Operations", [17])]}
 # course topic -> Skill Gym topics that are its core skills
 CORE_FROM = {"Fractions": ["Simplifying Fractions", "Mixed Fractions", "Fractions, Decimals and Percentages"],
              "Percentages": ["Fractions, Decimals and Percentages"]}
@@ -96,6 +105,15 @@ def restructure(bank):
     for l in lessons:
         if l["unit"] == "Number skills":
             l["unit"] = "Numeracy"
+    for src, parts in SPLIT_LESSONS.items():
+        at = next((i for i, l in enumerate(lessons) if l["id"] == src), None)
+        if at is None:
+            continue
+        old = lessons[at]
+        new = [{**{k: v for k, v in old.items() if k != "sections"}, "id": "numeracy-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "pi",
+                "title": title, "sections": [old["sections"][i] for i in idx], "from": src, "fromIdx": idx} for title, idx in parts]
+        new[3]["id"] = "numeracy-multiplying-with-pi"
+        lessons[at:at + 1] = new
     bank["lessons"] = lessons
 
     by_name = {t["name"]: t for t in topics}

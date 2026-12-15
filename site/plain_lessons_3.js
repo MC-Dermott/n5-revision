@@ -383,6 +383,12 @@
   join("core-skills-simplifying-fractions", ["core-skills-mixed-fractions"]);
   delete window.PLAIN["core-skills-fractions-and-percentages-of-shapes"];
 
+  /* A lesson cut out of a longer one (restructure.py SPLIT_LESSONS) takes its notes from the sections it kept. */
+  for (const l of (window.BANK || {}).lessons || []) {
+    if (l.from && window.PLAIN[l.from]) window.PLAIN[l.id] = l.fromIdx.map(i => window.PLAIN[l.from][i] || []);
+  }
+  for (const l of (window.BANK || {}).lessons || []) if (l.from) delete window.PLAIN[l.from];
+
   window.usePlainLessons = bank => {
     for (const lesson of bank.lessons) {
       const plain = window.PLAIN[lesson.id];
