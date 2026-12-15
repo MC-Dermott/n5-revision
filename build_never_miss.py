@@ -52,7 +52,7 @@ LESSONS = {
  "finance-and-statistics-wages": ["Pay and wages"], "finance-and-statistics-commission": ["Pay and wages"],
  "finance-and-statistics-hire-purchase": ["Budgeting, saving, payment plans and costs"],
  "finance-and-statistics-statistical-graphs": ["Bar, line and conversion graphs; stem-and-leaf"],
- "core-skills-simplifying-fractions": ["Fractions, decimals and percentages"], "core-skills-mixed-fractions": ["Fractions, decimals and percentages"],
+ "core-skills-simplifying-fractions": ["Fractions, decimals and percentages"],
  "core-skills-reading-scales": ["Reading scales and tables"],
 }
 freq = {}

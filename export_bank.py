@@ -36,6 +36,7 @@ from PIL import Image
 from core.engine import question_factory as factory
 from core.ui import question_ui, scaffold_ui, working_tools
 import worksheet_lessons
+from restructure import restructure
 from lessons import lesson, parse
 
 PER_LEVEL = 14        # questions kept for each skill
@@ -411,6 +412,7 @@ def main():
     print(f"non-calculator versions: {extra}")
     bank = {"course": "National 5 Applications of Mathematics", "topics": topics,
             "lessons": build_lessons(topics, all_notes), "pastPapers": past_papers()}
+    restructure(bank)
     (SITE / "data/bank.js").write_text(
         "window.BANK = " + json.dumps(bank, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"\n{total} questions, {len(list((SITE / 'img').iterdir()))} pictures")

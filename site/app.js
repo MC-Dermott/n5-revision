@@ -75,12 +75,25 @@
   }
 
   // ---------------------------------------------------------------- question card
+  /* Calculator mode of a skill: "nocalc" (non-calculator copy, or a topic that is always non-calculator), "either" (the site has a non-calculator copy
+     with easier numbers), or "calc". */
+  const NC_TOPICS = new Set(["Fractions", "Probability", "Task (Precedence) Diagrams", "Reading Scales and Tables"]);
+  const twinOf = l => { const {t} = BYID[l.questions[0].id]; return t.levels.find(x => x.noncalc && x.base === l.name); };
+  function levelMode(l) {
+    if (l.noncalc) return "nocalc";
+    if (twinOf(l)) return "either";
+    const t = BYID[l.questions[0].id].t;
+    return t.gym || NC_TOPICS.has(t.name) ? "nocalc" : "calc";     // the Skill Gym is always non-calculator
+  }
+  const calcPill = (parent, noCalc) => add(parent, "span", {class: "pill " + (noCalc ? "nocalc" : "calc")}, noCalc ? "✏️ No calculator" : "🧮 Calculator allowed");
+
   function header(card, q, number) {
     const {t, l} = BYID[q.id];
     const head = add(card, "div", {class: "head"});
     add(head, "h3", {}, `${number} · ${esc(t.name)}`);
     const right = add(head, "div", {class: "row"});
     if (q.ch) add(right, "span", {class: "pill hard"}, "🔥 Challenging");
+    calcPill(right, levelMode(l) === "nocalc");
     add(right, "span", {class: "pill"}, esc(l.name));
     const flag = button(right, store.flags[q.id] ? "⚑ Flagged" : "⚐ Flag", () => {
       if (store.flags[q.id]) delete store.flags[q.id]; else store.flags[q.id] = true;
@@ -276,7 +289,7 @@
 
   function learn() {
     app.innerHTML = `<h1>Learn</h1><p class="soft">Read how to do it. Look at an example. Then try one yourself.</p><p class="row"><a class="btn" href="sims.html">Ratio and proportion pictures →</a><a class="btn" href="sims.html?set=finance">Finance pictures →</a><a class="btn" href="sims.html?set=stats">Statistics pictures and graphs →</a><a class="btn" href="sims.html?set=geometry">Geometry and measure pictures →</a><a class="btn" href="sims.html?set=numeracy">Numeracy pictures →</a></p><h2>Quick games</h2><p class="row"><a class="btn" href="area_perimeter.html">Area or perimeter? →</a><a class="btn" href="unit_match.html">Match the unit →</a></p>`;
-    for (const u of [...UNITS, "Number skills"]) {
+    for (const u of UNITS) {
       add(app, "h2", {}, u);
       const grid = add(app, "div", {class: "grid"});
       for (const lesson of B.lessons.filter(x => x.unit === u)) {
@@ -591,7 +604,7 @@
       button(row, u, () => {
         const topics = COURSE.filter(t => u === "All units" || t.unit === u);
         runSet(`Mixed set: ${u}`, "10 questions from different topics.",
-          () => shuffle(topics).slice(0, 10).concat(shuffle(topics)).slice(0, 10).map(t => pick([shuffle(t.levels)[0]], 1)[0]), "#/practice");
+          () => shuffle(topics).slice(0, 10).concat(shuffle(topics)).slice(0, 10).map(t => pick([shuffle(t.levels.filter(l => !l.noncalc))[0]], 1)[0]), "#/practice");
       }, u === "All units" ? "primary" : "");
     }
     const flagged = Object.keys(store.flags).filter(id => BYID[id]);
@@ -689,18 +702,47 @@
     if (sub === "papers" && pastPapersFor(t)) return pastPaperPage(t);
     app.innerHTML = `<p><a href="#/practice">← All topics</a></p><h1>${esc(t.name)}</h1>`;
     const actions = add(app, "div", {class: "row"});
-    button(actions, "A mix of everything", () => runSet(t.name, "", () => pick(t.levels, 8), "#/topic/" + t.id), "primary");
+    button(actions, "A mix of everything", () => runSet(t.name, "", () => pick(t.levels.filter(l => !l.noncalc), 8), "#/topic/" + t.id), "primary");
     const pp = pastPapersFor(t);
     if (pp) add(actions, "a", {class: "btn", href: `#/topic/${t.id}/papers`}, `📄 Past paper questions only (${pp[1].length})`);
     const taught = lessonLink(t.levels[0].name, t.id);
     if (taught) add(actions, "a", {class: "btn", href: taught.replace(/\/\d+$/, "")}, "Read the lesson");
-    add(app, "h2", {}, "Or one skill at a time");
-    const grid = add(app, "div", {class: "grid"});
-    for (const l of t.levels) {
-      const s = stats(l.questions);
-      const a = add(grid, "a", {class: "card", href: "#/topic/" + t.id, style: `--unit:${COLOURS[t.unit] || "var(--accent)"}`},
-        `<h3>${esc(l.name)}</h3><div class="bar"><i style="width:${100 * s.right / s.n}%"></i></div><div class="soft small">${s.right}/${s.n} right</div>`);
-      a.addEventListener("click", e => { e.preventDefault(); runSet(l.name, esc(t.name), () => pick([l], 6), "#/topic/" + t.id); });
+    /* Two sections: core skills (the small steps, some from a Skill Gym topic) and exam-style questions (the whole question).
+       Each section can have sub-headings (level.group). Skills that can be on either paper get a calculator / no calculator choice. */
+    const sources = (t.coreFrom || []).map(id => B.topics.find(x => x.id === id)).filter(Boolean);
+    const coreLevels = [...sources.flatMap(x => x.levels.filter(l => !l.noncalc)), ...t.levels.filter(l => l.kind === "core" && !l.noncalc)];
+    const examLevels = t.levels.filter(l => l.kind !== "core" && !l.noncalc);
+    const section = (title, blurb, levels) => {
+      if (!levels.length) return;
+      if (coreLevels.length && examLevels.length) { add(app, "h2", {}, title); add(app, "p", {class: "soft"}, blurb); }
+      else add(app, "h2", {}, "Or one skill at a time");
+      for (const g of [...new Set(levels.map(l => l.group || ""))]) {
+        if (g) add(app, "h3", {}, esc(g));
+        const grid = add(app, "div", {class: "grid"});
+        for (const l of levels.filter(x => (x.group || "") === g)) {
+          const mode = levelMode(l), nc = mode === "either" ? twinOf(l) : null, style = `--unit:${COLOURS[t.unit] || "var(--accent)"}`;
+          const badge = mode === "nocalc" ? "✏️ No calculator" : nc ? "🧮 or ✏️ Either" : "🧮 Calculator";
+          const bar = st => `<div class="bar"><i style="width:${100 * st.right / st.n}%"></i></div><div class="soft small">${st.right}/${st.n} right</div>`;
+          if (!nc) {
+            const a = add(grid, "a", {class: "card", href: "#/topic/" + t.id, style}, `<h3>${esc(l.name)}</h3><div class="soft small">${badge}</div>${bar(stats(l.questions))}`);
+            a.addEventListener("click", e => { e.preventDefault(); runSet(l.name, esc(t.name), () => pick([l], 6), "#/topic/" + t.id); });
+            continue;
+          }
+          const card = add(grid, "div", {class: "card", style}, `<h3>${esc(l.name)}</h3><div class="soft small">${badge}</div>`);
+          const row = add(card, "div", {class: "row", style: "margin:8px 0"});
+          for (const [x, label] of [[l, "🧮 Calculator"], [nc, "✏️ No calculator"]]) {
+            const b = button(row, label, () => runSet(x.name, esc(t.name), () => pick([x], 6), "#/topic/" + t.id));
+            b.title = x === l ? "Practise with a calculator" : "Easier numbers, with working scaffolds";
+          }
+          card.insertAdjacentHTML("beforeend", bar(stats([...l.questions, ...nc.questions])));
+        }
+      }
+    };
+    section("Core skills", "The small steps. Get these right first.", coreLevels);
+    section("Exam-style questions", "Whole questions like the ones in the exam.", examLevels);
+    for (const x of sources) {
+      const lesson = B.lessons.find(y => y.sections.some(sec => sec.refs.some(r => r[0] === x.id)));
+      if (lesson) add(app, "p", {}, `<a class="btn" href="#/learn/${lesson.id}">Read the ${esc(lesson.title)} lesson</a>`);
     }
     const wanted = PP_ALIAS[t.name] || t.name;
     const key = [t.unit + "|" + wanted, ...Object.keys(B.pastPapers)].find(k => B.pastPapers[k] && k.split("|")[1] === wanted);
@@ -772,6 +814,7 @@
   let clock = null, test = null;
   const stopClock = () => { clearInterval(clock); clock = null; };
 
+  const testMode = {v: "mixed"};   // kept while the pupil moves between pages
   function testSetup() {
     app.innerHTML = `<h1>Timed test</h1><p class="soft">There is no help. You get your marks at the end. Each part is worth 1 point.</p>`;
     if (NM.length) {
@@ -782,6 +825,15 @@
         button(nmRow, label, () => startTest(null, n, mins, "Never miss"), "primary");
       add(app, "h2", {}, "Or choose your own");
     }
+    add(app, "h2", {}, "Calculator");
+    const modeRow = add(app, "div", {class: "row"});
+    const drawMode = () => {
+      modeRow.innerHTML = "";
+      for (const [v, label] of [["mixed", "Mixture of both"], ["calc", "🧮 Calculator only"], ["nocalc", "✏️ No calculator only"]])
+        button(modeRow, label, () => { testMode.v = v; drawMode(); }, testMode.v === v ? "primary" : "").setAttribute("aria-pressed", testMode.v === v);
+    };
+    drawMode();
+    add(app, "p", {class: "soft"}, "Each question says whether a calculator is allowed. Non-calculator questions have scaffold buttons where they help.");
     const chosen = new Set(UNITS);
     add(app, "h2", {}, "Units");
     add(app, "p", {class: "soft"}, "Tick every unit you want in the test.");
@@ -808,8 +860,9 @@
     }
   }
 
-  /* One question per topic where possible, from exam-style skills or the harder half of the skills. */
-  function startTest(topics, n, mins, kind) {
+  /* Chooses the test questions. No two questions come from the same skill (question type) unless the test has more questions than skills.
+     mode: "mixed" (about half and half), "calc" or "nocalc". Returns [{q, level, nc}]. */
+  function pickTest(topics, n, kind, mode = "mixed") {
     let order = [];
     if (kind === "Never miss") {        // one question per topic first (higher-mark topics first), then go round again
       const items = NM.filter(i => nmLevels(i).length);
@@ -817,18 +870,46 @@
       while (order.length < n) order = order.concat(nmOrder().map(i => topics[items.indexOf(i)]));
     }
     while (order.length < n) order = order.concat(shuffle(topics));
-    const used = new Set(), questions = [];
-    for (const t of order) {
-      if (questions.length >= n) break;
-      const usual = t.levels.filter(l => !l.noncalc);   // the non-calculator copies are for practice
-      const exam = usual.filter(l => l.exam);
-      const levels = exam.length ? exam : usual.slice(Math.floor(usual.length / 2));
-      const pool = levels.flatMap(l => l.questions).filter(q => !used.has(q.id) && partsOf(q).some(p => !p.explain));
-      if (!pool.length) continue;
-      const q = shuffle(pool)[0];
-      used.add(q.id);
-      questions.push(q);
+    const usedQ = new Set(), usedL = new Set(), picked = [];
+    const allowed = l => { const m = levelMode(l); return mode === "mixed" || (mode === "nocalc" ? m !== "calc" : m !== "nocalc"); };
+    const examLevels = t => t.levels.filter(l => !l.noncalc && allowed(l));      // the non-calculator copies are chosen below
+    const harder = t => { const u = examLevels(t), e = u.filter(l => l.exam); return e.length ? e : u.slice(Math.floor(u.length / 2)); };
+    let ncCount = 0;
+    /* pass 1: a new skill from the harder half of the topic; pass 2: any new skill; pass 3: only when the test is longer than the number of skills */
+    for (const pass of [1, 2, 3]) {
+      for (let progress = true; progress && picked.length < n;) {
+        progress = false;
+      for (const t of order) {
+        if (picked.length >= n) break;
+        const levels = (pass === 1 ? harder(t) : examLevels(t)).filter(l => pass === 3 || !usedL.has(l));
+        const usable = l => l.questions.filter(q => !usedQ.has(q.id) && partsOf(q).some(p => !p.explain));
+        let candidates = levels.filter(l => usable(l).length);
+        const flexible = candidates.filter(l => levelMode(l) !== "calc");
+        if (mode === "mixed" && ncCount < picked.length - ncCount && flexible.length) candidates = flexible;   // behind on non-calculator: prefer skills that can be
+        if (!candidates.length) continue;
+        const level = shuffle(candidates)[0];
+        let nc = levelMode(level) === "nocalc", from = level;
+        const twin = levelMode(level) === "either" ? twinOf(level) : null;
+        if (twin) {            // can be on either paper: follow the mode, or balance the mix
+          nc = mode === "nocalc" || (mode === "mixed" && ncCount < picked.length - ncCount);
+          if (nc) from = twin;
+        }
+        const qs = from.questions.filter(q => !usedQ.has(q.id) && partsOf(q).some(p => !p.explain));
+        const q = shuffle(qs.length ? qs : usable(level))[0];
+        usedQ.add(q.id); usedL.add(level);
+        if (nc) ncCount++;
+        picked.push({q, level, nc});
+        progress = true;
+      }
+      }
     }
+    return picked;
+  }
+  window.pickTest = pickTest;   // used by the tests
+
+  function startTest(topics, n, mins, kind) {
+    const picked = pickTest(topics, n, kind, testMode.v);
+    const questions = picked.map(x => x.q), labels = new Map(picked.map(x => [x.q.id, x.nc]));
     test = {questions, answers: {}, kind, ends: Date.now() + mins * 60000};
     app.innerHTML = "";
     const bar = add(app, "div", {class: "timer"});
@@ -843,6 +924,8 @@
       const card = add(app, "article", {class: "card q"});
       header(card, q, i + 1);
       card.querySelector(".head .row").remove();      // no skill name or flag in a test
+      calcPill(card.querySelector(".head"), labels.get(q.id)).style.marginLeft = "8px";
+      if (labels.get(q.id) && q.tools) toolButtons(card, q);
       partsOf(q).forEach((part, j) => {
         if (part.explain) return;
         const wrap = add(card, "div", {class: q.parts ? "part" : ""});

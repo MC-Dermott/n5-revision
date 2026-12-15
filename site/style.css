@@ -23,6 +23,8 @@ a{color:var(--accent)}
 .small{font-size:13.5px}
 .pill{display:inline-block;background:var(--tint);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600}
 .pill:empty{display:none}
+.pill.calc{background:var(--good-bg);color:var(--good)}
+.pill.nocalc{background:var(--warn-bg);color:var(--warn)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
 .btn{font:inherit;font-weight:600;font-size:14.5px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{border-color:var(--accent)}

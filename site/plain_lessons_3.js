@@ -377,6 +377,12 @@
   ]);
 
   /* Swap the lesson notes on the page for the plain ones. Examples (the actual questions) are not changed. */
+    /* One lesson each for fractions and rounding (see restructure.py): join the notes of the lessons that were merged, and drop the shapes lesson. */
+  const join = (into, from) => { window.PLAIN[into] = [].concat(window.PLAIN[into] || [], ...from.map(id => window.PLAIN[id] || [])); from.forEach(id => delete window.PLAIN[id]); };
+  join("core-skills-rounding", ["rounding-decimal-places", "rounding-rounding-money", "rounding-significant-figures"]);
+  join("core-skills-simplifying-fractions", ["core-skills-mixed-fractions"]);
+  delete window.PLAIN["core-skills-fractions-and-percentages-of-shapes"];
+
   window.usePlainLessons = bank => {
     for (const lesson of bank.lessons) {
       const plain = window.PLAIN[lesson.id];
