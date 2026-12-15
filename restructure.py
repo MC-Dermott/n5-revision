@@ -21,8 +21,7 @@ MERGE_LESSONS = [("Fractions", ["Simplifying Fractions", "Mixed Fractions"]),
 SPLIT_LESSONS = {"numeracy-non-calculator-skills": [
     ("Adding and Subtracting", [0, 1, 3, 4, 5]),
     ("Fractions: Add, Subtract and Convert", [2, 6, 15, 16]),
-    ("Multiplying", [7, 8, 9]),
-    ("Multiplying with π", [10, 11]),
+    ("Multiplying", [7, 8, 9, 10, 11]),
     ("Dividing", [12, 13, 14]),
     ("Order of Operations", [17])]}
 # course topic -> Skill Gym topics that are its core skills
@@ -112,7 +111,6 @@ def restructure(bank):
         old = lessons[at]
         new = [{**{k: v for k, v in old.items() if k != "sections"}, "id": "numeracy-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "pi",
                 "title": title, "sections": [old["sections"][i] for i in idx], "from": src, "fromIdx": idx} for title, idx in parts]
-        new[3]["id"] = "numeracy-multiplying-with-pi"
         lessons[at:at + 1] = new
     bank["lessons"] = lessons
 
