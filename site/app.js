@@ -1076,6 +1076,7 @@
     const tabs = add(app, "p", {class: "row"});
     for (const [id, label] of [["", "📅 Revision planner"], ["checklist", "✅ Revision checklist"]])
       add(tabs, "a", {class: "btn" + ((sub || "") === id ? " primary" : ""), href: "#/revise" + (id ? "/" + id : "")}, label);
+    add(tabs, "a", {class: "btn", href: "#/exams"}, "📄 Past papers");
     if (sub === "checklist") checklist(); else planner();
   }
 
@@ -1273,7 +1274,7 @@
     if (level && page === "topic") runSet(level.name, esc(found.name), () => pick([level], 6), "#/topic/" + found.id);
     else if (level && page === "gym") drill(found, level.name, [level]);
     else (pages[page] || home)();
-    const here = page === "topic" ? "practice" : page;
+    const here = page === "topic" ? "practice" : page === "exams" ? "revise" : page;
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + here));
     window.scrollTo(0, 0);
   }
