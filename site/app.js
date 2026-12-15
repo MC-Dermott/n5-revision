@@ -69,10 +69,6 @@
     if (/^\d+\/\d+$/.test(a)) return "e.g. 3/4";
     return "Your answer";
   }
-  function tally() {
-    const right = Object.values(store.done).filter(Boolean).length;
-    document.getElementById("tally").textContent = right ? `${right} questions right` : "";
-  }
 
   // ---------------------------------------------------------------- question card
   /* Calculator mode of a skill: "nocalc" (non-calculator copy, or a topic that is always non-calculator), "either" (the site has a non-calculator copy
@@ -242,7 +238,7 @@
       results[i] = ok;
       if (!ok) store.done[q.id] = false;
       else if (Object.keys(results).length === needed && Object.values(results).every(Boolean)) store.done[q.id] = true;
-      save(); tally();
+      save();
       if (store.done[q.id] && where.onRight) where.onRight();
     }));
     if (where.lesson) return card;
@@ -984,7 +980,7 @@
     });
     store.tests.push({when: new Date().toISOString().slice(0, 10), score, total, kind: test.kind});
     store.tests = store.tests.slice(-20);
-    save(); tally();
+    save();
     app.innerHTML = `<h1>${score} out of ${total}</h1><p class="soft">${Math.round(100 * score / total)}% on this test.</p>`;
     const weak = Object.entries(byTopic).filter(([, s]) => s.right < s.n);
     if (weak.length) {
@@ -1051,7 +1047,7 @@
         const r = mark(get(), part, optsFor(q, part));
         store.done[q.id] = r.ok;
         if (r.ok) { right++; streak++; store.best[t.id] = Math.max(store.best[t.id] || 0, streak); } else streak = 0;
-        save(); tally();
+        save();
         add(out, "div", {class: "fb " + (r.ok ? "good" : "bad")}, r.ok ? "✓ Correct" : `✗ The answer is ${esc(part.a)}${typeof part.tol === "number" ? ` (anything from ${+(part.a - part.tol).toFixed(3)} to ${+(part.a + part.tol).toFixed(3)} is accepted)` : ""}`);
         if (!r.ok) solution(out, part);
         go.textContent = "Next";
@@ -1259,7 +1255,7 @@
       try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
       window.EXAMS.clear();
       store = {done: {}, flags: {}, tests: [], best: {}};
-      tally(); results();
+      results();
     });
   }
 
@@ -1279,7 +1275,6 @@
     else (pages[page] || home)();
     const here = page === "topic" ? "practice" : page;
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + here));
-    tally();
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
