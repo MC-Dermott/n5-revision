@@ -288,7 +288,7 @@
   }
 
   function learn() {
-    app.innerHTML = `<h1>Learn</h1><p class="soft">Read how to do it. Look at an example. Then try one yourself.</p><p class="row"><a class="btn" href="sims.html">Ratio and proportion pictures →</a><a class="btn" href="sims.html?set=finance">Finance pictures →</a><a class="btn" href="sims.html?set=stats">Statistics pictures and graphs →</a><a class="btn" href="sims.html?set=geometry">Geometry and measure pictures →</a><a class="btn" href="sims.html?set=numeracy">Numeracy pictures →</a></p><h2>Quick games</h2><p class="row"><a class="btn" href="area_perimeter.html">Area or perimeter? →</a><a class="btn" href="unit_match.html">Match the unit →</a></p>`;
+    app.innerHTML = `<h1>Learn</h1><p class="soft">Read how to do it. Look at an example. Then try one yourself.</p>`;
     for (const u of UNITS) {
       add(app, "h2", {}, u);
       const grid = add(app, "div", {class: "grid"});
@@ -996,7 +996,8 @@
 
   // ---------------------------------------------------------------- skill gym
   function gym() {
-    app.innerHTML = `<h1>Skill Gym</h1><p class="soft">10 quick questions. No calculator. Do your working on paper.</p>`;
+    app.innerHTML = `<h1>Skill Gym</h1><p class="soft">10 quick questions. No calculator. Do your working on paper.</p>
+      <h2>Quick games</h2><p class="row"><a class="btn" href="area_perimeter.html">Area or perimeter? →</a><a class="btn" href="unit_match.html">Match the unit →</a></p><h2>Number skills</h2>`;
     for (const t of GYM) {
       const card = add(app, "div", {class: "card q"});
       add(card, "h3", {}, esc(t.unit === "Rounding" ? "Rounding: " + t.name : t.name));
