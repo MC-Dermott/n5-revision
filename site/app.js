@@ -760,12 +760,12 @@
   const practiceFilter = {unit: "All units", never: false};   // kept while the pupil moves between topics
   const NM = (window.NEVER_MISS || {items: []}).items;
   const NM_LOOKUP = id => COURSE.find(t => t.id === id);
-  const nmLevels = item => item.from.flatMap(([id, skills]) => {
+  const nmLevels = (item, units) => item.from.flatMap(([id, skills]) => {
     const t = NM_LOOKUP(id);
-    return t ? t.levels.filter(l => !l.noncalc && (!skills.length || skills.includes(l.name))) : [];
+    return t && (!units || units.has(t.unit)) ? t.levels.filter(l => !l.noncalc && (!skills.length || skills.includes(l.name))) : [];
   });
     /* Topics in a random order, the ones worth more marks tending to come first. */
-  const nmOrder = () => shuffle(NM.filter(i => nmLevels(i).length))
+  const nmOrder = units => shuffle(NM.filter(i => nmLevels(i, units).length))
     .map(i => ({i, k: -Math.log(Math.random()) / i.marksPerYear})).sort((a, b) => a.k - b.k).map(x => x.i);
 
   /* Gap Buster looks like Practice: pick a topic (filtered by unit), then see that topic's common mistakes. */
@@ -819,14 +819,6 @@
   const testMode = {v: "mixed"};   // kept while the pupil moves between pages
   function testSetup() {
     app.innerHTML = `<h1>Timed test</h1><p class="soft">There is no help. You get your marks at the end. Each part is worth 1 point.</p>`;
-    if (NM.length) {
-      add(app, "h2", {}, "Never-miss test");
-      add(app, "p", {class: "soft"}, `Questions only from the ${NM.length} topics that came up in every exam since ${window.NEVER_MISS.first}. The topics that earn the most marks come up most often.`);
-      const nmRow = add(app, "div", {class: "row"});
-      for (const [label, n, mins] of [["Never miss: 10 questions, 20 minutes", 10, 20], ["Never miss: 20 questions, 45 minutes", 20, 45]])
-        button(nmRow, label, () => startTest(null, n, mins, "Never miss"), "primary");
-      add(app, "h2", {}, "Or choose your own");
-    }
     add(app, "h2", {}, "Calculator");
     const modeRow = add(app, "div", {class: "row"});
     const drawMode = () => {
@@ -851,12 +843,25 @@
         warn.textContent = "";
       });
     }
+    if (NM.length) {
+      add(app, "h2", {}, "Never miss");
+      const nmLabel = add(app, "label", {class: "btn tick" + (testMode.nm ? " on" : "")});
+      const nmBox = add(nmLabel, "input", {type: "checkbox"});
+      nmLabel.append(" ⭐ Never-miss topics only");
+      nmBox.checked = !!testMode.nm;
+      nmBox.addEventListener("change", () => { testMode.nm = nmBox.checked; nmLabel.classList.toggle("on", nmBox.checked); warn.textContent = ""; });
+      add(app, "p", {class: "soft"}, `Only the topics from the units you ticked that came up in every exam since ${window.NEVER_MISS.first}. The topics that earn the most marks come up most often.`);
+    }
     add(app, "h2", {}, "Length");
     const row2 = add(app, "div", {class: "row"});
     const warn = add(app, "p", {class: "soft"});
     for (const [label, n, mins] of [["Short: 10 questions, 20 minutes", 10, 20], ["Full: 20 questions, 45 minutes", 20, 45]]) {
       button(row2, label, () => {
         if (!chosen.size) { warn.textContent = "Choose at least one unit."; return; }
+        if (testMode.nm) {
+          if (!NM.some(i => nmLevels(i, chosen).length)) { warn.textContent = "None of the ticked units has never-miss topics."; return; }
+          return startTest(null, n, mins, "Never miss", chosen);
+        }
         startTest(COURSE.filter(t => chosen.has(t.unit)), n, mins);
       }, "primary");
     }
@@ -864,12 +869,12 @@
 
   /* Chooses the test questions. No two questions come from the same skill (question type) unless the test has more questions than skills.
      mode: "mixed" (about half and half), "calc" or "nocalc". Returns [{q, level, nc}]. */
-  function pickTest(topics, n, kind, mode = "mixed") {
+  function pickTest(topics, n, kind, mode = "mixed", units) {
     let order = [];
     if (kind === "Never miss") {        // one question per topic first (higher-mark topics first), then go round again
-      const items = NM.filter(i => nmLevels(i).length);
-      topics = items.map(i => ({levels: nmLevels(i)}));
-      while (order.length < n) order = order.concat(nmOrder().map(i => topics[items.indexOf(i)]));
+      const items = NM.filter(i => nmLevels(i, units).length);
+      topics = items.map(i => ({levels: nmLevels(i, units)}));
+      while (order.length < n) order = order.concat(nmOrder(units).map(i => topics[items.indexOf(i)]));
     }
     while (order.length < n) order = order.concat(shuffle(topics));
     const usedQ = new Set(), usedL = new Set(), picked = [];
@@ -909,8 +914,8 @@
   }
   window.pickTest = pickTest;   // used by the tests
 
-  function startTest(topics, n, mins, kind) {
-    const picked = pickTest(topics, n, kind, testMode.v);
+  function startTest(topics, n, mins, kind, units) {
+    const picked = pickTest(topics, n, kind, testMode.v, units);
     const questions = picked.map(x => x.q), labels = new Map(picked.map(x => [x.q.id, x.nc]));
     test = {questions, answers: {}, kind, ends: Date.now() + mins * 60000};
     app.innerHTML = "";
