@@ -1071,13 +1071,15 @@
   const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const nice = d => `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${d.toLocaleString("en-GB", {month: "short"})}`;
 
-  function revise(sub) {
+  function revise(sub, arg) {
     app.innerHTML = `<h1>Revise</h1>`;
-    const tabs = add(app, "p", {class: "row"});
-    for (const [id, label] of [["", "📅 Revision planner"], ["checklist", "✅ Revision checklist"]])
+    const tabs = add(app, "p", {class: "row rv-tabs"});
+    for (const [id, label] of [["", "📅 Revision planner"], ["checklist", "✅ Revision checklist"], ["outcomes", "🎯 Learning outcomes"]])
       add(tabs, "a", {class: "btn" + ((sub || "") === id ? " primary" : ""), href: "#/revise" + (id ? "/" + id : "")}, label);
     add(tabs, "a", {class: "btn", href: "#/exams"}, "📄 Past papers");
-    if (sub === "checklist") checklist(); else planner();
+    if (sub === "checklist") checklist();
+    else if (sub === "outcomes") window.OUTCOMES_PAGE.page(add(app, "div"), arg);
+    else planner();
   }
 
   /* A tick list of every skill. Pupils rate themselves; the results from Practice are shown beside it. */
@@ -1266,7 +1268,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, outcomes: () => window.OUTCOMES_PAGE.page(app, arg), learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, revise: () => revise(arg), exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
+    const pages = {"": home, outcomes: () => location.replace("#/revise/outcomes" + (arg ? "/" + arg : "")), learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, revise: () => revise(arg, sub), exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");
