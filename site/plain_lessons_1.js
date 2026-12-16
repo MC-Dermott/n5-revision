@@ -1,6 +1,6 @@
 /* Lesson explanations in plain English, for pupils with a low reading age. These replace the worksheet notes on the site.
    One [explanation, warning] pair per lesson section, in order. In an explanation, each line is a numbered step, except:
-   "! " a plain sentence, "= " a rule to remember, "eg " an example. A warning of "" means none. */
+   "! " a plain sentence, "def " a definition, "= " a key rule, "eg " an example (the last three kinds and the steps are boxed). A warning of "" means none. */
 (function () {
   window.PLAIN = window.PLAIN || {};
   const P = (id, list) => { window.PLAIN[id] = list; };
@@ -18,7 +18,7 @@
       Put the dot in your answer under the other dots.
       eg 3.5 + 2.25 is 3.50 + 2.25 = 5.75`,
       "Line up the dots, not the last numbers."],
-    [`! You can only add fractions when the bottom numbers are the same.
+    [`= You can only add fractions when the bottom numbers are the same.
       Times the top and bottom of the first fraction by the other bottom number.
       Do the same to the second fraction.
       Add the top numbers. Keep the bottom number.
@@ -33,7 +33,7 @@
       "Do not swap the numbers round in a column. Borrow instead. Check by adding your answer back on."],
     ["", "Put 0 in any gap before you take away. Money needs 2 numbers after the dot: £3.50, not £3.5."],
     ["", "Taking a big number from a small number gives a minus answer. 6 − 34 = −28, not 28."],
-    [`! You can only take away fractions when the bottom numbers are the same.
+    [`= You can only take away fractions when the bottom numbers are the same.
       Times the top and bottom of the first fraction by the other bottom number.
       Do the same to the second fraction.
       Take away the top numbers. Keep the bottom number.
@@ -54,13 +54,13 @@
       ! To times by 200: times by 2, then times by 100.`,
       "Guess the size first. 12.75 × 3.6 is about 13 × 4 = 52. So 4.59 or 459 must be wrong."],
     ["", "Check which way the digits move. Times makes the number bigger. Divide makes it smaller."],
-    [`! The circumference is the distance round a circle.
-      ! The diameter goes all the way across. The radius goes half way across.
+    [`def The circumference is the distance round a circle.
+      def The diameter goes all the way across. The radius goes half way across.
       = Circumference = π × diameter
       Got the radius? Double it first.
       eg diameter 10 cm: 3.14 × 10 = 31.4 cm`,
       "Use the whole way across (diameter), not half way."],
-    [`! Area is the space inside a shape.
+    [`def Area is the space inside a shape.
       = Area of a circle = π × radius × radius
       Got the diameter? Halve it first.
       For a cost, times the area by the price of 1 square metre.`,
@@ -72,7 +72,7 @@
       "Finish the sum. If a digit will not divide, write 0 above it."],
     ["", "Do not stop at a left-over. Do not round early."],
     ["", "Hard number to divide by? Split it. To divide by 35, divide by 5, then by 7."],
-    [`! Fractions, decimals and percentages are 3 ways to write the same amount.
+    [`= Fractions, decimals and percentages are 3 ways to write the same amount.
       Fraction to decimal: top ÷ bottom.
       Decimal to percentage: × 100.
       Percentage to decimal: ÷ 100.
@@ -84,7 +84,7 @@
   ]);
 
   P("numeracy-ratio", [
-    [`! A ratio like 3 : 5 means "for every 3 of one, there are 5 of the other".
+    [`def A ratio like 3 : 5 means "for every 3 of one, there are 5 of the other".
       Add the numbers in the ratio. This is the number of shares.
       Total ÷ number of shares = 1 share.
       Times 1 share by the number you need.
@@ -105,7 +105,7 @@
   ]);
 
   P("numeracy-direct-proportion", [
-    [`! Direct proportion: when one amount goes up, the other goes up too. Twice the cakes needs twice the eggs.
+    [`def Direct proportion: when one amount goes up, the other goes up too. Twice the cakes needs twice the eggs.
       Draw a table with 2 columns.
       Put what you want to find in the right column.
       Find the amount for 1.
@@ -127,7 +127,7 @@
   ]);
 
   P("numeracy-indirect-proportion", [
-    [`! Indirect proportion: when one amount goes up, the other goes down. More people means the job takes less time.
+    [`def Indirect proportion: when one amount goes up, the other goes down. More people means the job takes less time.
       Find the time for 1 person: people × time.
       Divide by the new number of people.
       eg 4 people take 6 hours. 1 person takes 24 hours. 8 people take 3 hours.`,
@@ -140,7 +140,7 @@
   ]);
 
   P("numeracy-converting-minutes-and-hours", [
-    [`! There are 60 minutes in 1 hour.
+    [`= There are 60 minutes in 1 hour.
       = hours = minutes ÷ 60
       eg 45 minutes: 45 ÷ 60 = 0.75 hours`,
       "33 minutes is NOT 0.33 hours. Divide by 60."],
@@ -155,13 +155,13 @@
   ]);
 
   P("numeracy-speed-distance-and-time", [
-    [`! D is distance (how far). S is speed (how fast). T is time (how long).
+    [`= D is distance (how far). S is speed (how fast). T is time (how long).
       = D = S × T    S = D ÷ T    T = D ÷ S
       Write down what you know.
       Write down what you want to find.
       Pick the formula for what you want.`,
       "Units must match. If speed is in metres per second, the time must be in seconds."],
-    [`! Time must be a decimal number of hours in the formula.
+    [`= Time must be a decimal number of hours in the formula.
       Minutes to hours: ÷ 60.
       Hours back to minutes: part after the dot × 60.
       eg 45 minutes = 0.75 hours. 0.4 hours = 24 minutes.`,

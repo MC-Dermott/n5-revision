@@ -2,11 +2,11 @@
 (function () {
   const P = (id, list) => { window.PLAIN[id] = list; };
 
-  const circle = `! The circumference is the distance round a circle.
-      ! The diameter goes all the way across. The radius goes half way.
+  const circle = `def The circumference is the distance round a circle.
+      def The diameter goes all the way across. The radius goes half way.
       = circumference = π × diameter`;
   P("geometry-and-measure-perimeter", [
-    [`! Perimeter is the distance all the way round the outside.
+    [`def Perimeter is the distance all the way round the outside.
       Write down all 4 sides.
       Add them.
       Write the units.
@@ -42,14 +42,14 @@
       "Round up before you work out the cost."]
   ]);
 
-  const circleArea = `! Area is the space inside.
+  const circleArea = `def Area is the space inside.
       = area of a circle = π × radius × radius
       Got the diameter? Halve it first.`;
   P("geometry-and-measure-area", [
-    [`! Area is the space inside a shape. It is measured in squares, like m².
+    [`def Area is the space inside a shape. It is measured in squares, like m².
       = rectangle: length × breadth
       = triangle: half × base × height
-      ! The height goes straight up from the base.`,
+      = The height goes straight up from the base.`,
       "Halve it for a triangle. The sloping side is not the height."],
     [circleArea, "Use the radius, not the diameter."],
     [`${circleArea}
@@ -73,8 +73,8 @@
   ]);
 
   P("geometry-and-measure-volume", [
-    [`! Volume is the space inside a solid.
-      ! A prism has the same shape all the way along.
+    [`def Volume is the space inside a solid.
+      def A prism has the same shape all the way along.
       Find the area of the end.
       Times by the length.
       = 1 litre = 1000 cm³    1 m³ = 1000 litres`,
@@ -87,8 +87,8 @@
     [`! A sphere is a ball. A cone is shaped like an ice cream cone.
       = ball: 4 ÷ 3 × π × r × r × r
       = cone: 1 ÷ 3 × π × r × r × height
-      ! r is the radius: half the diameter.
-      ! A hemisphere is half a ball, so ÷ 2.`,
+      = r is the radius: half the diameter.
+      = A hemisphere is half a ball, so ÷ 2.`,
       "Use r three times for a ball. Write the units."],
     [`Split the solid into shapes you know.
       Find the volume of each.
@@ -103,7 +103,7 @@
   ]);
 
   P("geometry-and-measure-gradient", [
-    [`! Gradient tells you how steep a slope is. Bigger number means steeper.
+    [`def Gradient tells you how steep a slope is. Bigger number means steeper.
       = gradient = height up ÷ distance along
       Write it as a fraction.
       Make the fraction as simple as you can.
@@ -158,20 +158,20 @@
   ]);
 
   P("numeracy-probability", [
-    [`! Probability is the chance of something happening.
-      ! It goes from 0 (cannot happen) to 1 (must happen).
+    [`def Probability is the chance of something happening.
+      = It goes from 0 (cannot happen) to 1 (must happen).
       = chance = number you want ÷ total number
       Make the fraction simpler.
-      ! For both of two separate things to happen, times the two chances.
+      = For both of two separate things to happen, times the two chances.
       ! For two dice, draw a table of all the totals.`, ""]
   ]);
   P("finance-and-statistics-simple-interest", [
-    [`! Interest is extra money the bank pays you, or that you pay back on a loan.
+    [`def Interest is extra money the bank pays you, or that you pay back on a loan.
       = interest = start money × rate × years ÷ 100
       eg £200 at 3% for 2 years: 200 × 3 × 2 ÷ 100 = £12`, ""]
   ]);
   P("finance-and-statistics-hire-purchase", [
-    [`! Hire purchase means paying for something bit by bit.
+    [`def Hire purchase means paying for something bit by bit.
       ! You pay a deposit first, then the same amount each month.
       Times the monthly payment by the number of months.
       Add the deposit.
@@ -180,7 +180,7 @@
       ! To find a missing payment, take the parts you know away from the total.`, ""]
   ]);
   P("finance-and-statistics-wages", [
-    [`! Overtime means extra hours. They are often paid at a higher rate.
+    [`def Overtime means extra hours. They are often paid at a higher rate.
       = time and a half = pay for 1 hour × 1.5
       = double time = pay for 1 hour × 2
       Normal pay = hourly pay × normal hours.
@@ -189,7 +189,7 @@
       ! Net pay is what is left after tax, NI and pension are taken off.`, ""]
   ]);
   P("finance-and-statistics-commission", [
-    [`! Commission is extra pay for selling things. It is a percentage of the sales.
+    [`def Commission is extra pay for selling things. It is a percentage of the sales.
       Take the target away from the sales.
       Find the percentage of what is left.
       Add it to the normal pay.
@@ -205,7 +205,7 @@
       = part = top of the part − bottom of the part
       eg a part goes from 10 to 30. It is worth 20.`,
       "Do not just read the top number for an upper part."],
-    [`! A conversion graph changes one unit into another.
+    [`def A conversion graph changes one unit into another.
       Start at the number you know.
       Go to the line.
       Then go across or down to read the answer.
@@ -220,13 +220,13 @@
       eg radius 3 cm: 3.14 × 3 × 3 = 28.26 cm²`, ""]
   ]);
   P("geometry-and-measure-time-zones", [
-    [`! GMT is the time in the UK in winter.
+    [`def GMT is the time in the UK in winter.
       ! GMT+3 means 3 hours later than GMT. GMT−5 means 5 hours earlier.
       Change the time you know into GMT first (do the opposite).
       Then add or take away for the new place.`, ""]
   ]);
   P("geometry-and-measure-tolerance", [
-    [`! Tolerance is how far a size is allowed to be wrong.
+    [`def Tolerance is how far a size is allowed to be wrong.
       = smallest = target − tolerance
       = biggest = target + tolerance
       ! For a percentage tolerance, find that percentage of the target first.
@@ -247,7 +247,7 @@
       eg 8/12: divide both by 4 to get 2/3`, ""]
   ]);
   P("core-skills-mixed-fractions", [
-    [`! A mixed number has a whole number and a fraction, like 3 and 1/2.
+    [`def A mixed number has a whole number and a fraction, like 3 and 1/2.
       To make it top-heavy: whole number × bottom, then add the top.
       Write that over the bottom number.
       eg 3 and 1/2: 3 × 2 + 1 = 7, so 7/2
@@ -288,15 +288,25 @@
     [`! Significant figures are counted from the first digit that is not 0.\nCount along as many digits as you are asked for.\nLook at the digit on its right.\n5 or more: round up.\nPut zeros in front of the dot to keep the number the same size.\neg 4567 to 2 significant figures is 4600`, ""]
   ]);
 
-  /* Turn the plain text into the site's HTML. */
+  /* Turn the plain text into the site's HTML. Definitions, key rules and methods (the numbered steps) each get a
+     coloured box, as on the S3 Physics site. Lines of one kind that follow each other share a box. */
+  const box = (kind, name, inner) => `<div class="keybox ${kind}"><span class="keytag">${name}</span>${inner}</div>`;
   const html = text => {
-    let out = "", steps = [];
-    const flush = () => { if (steps.length) { out += `<ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol>`; steps = []; } };
+    let out = "", items = [], kind = "";
+    const flush = () => {
+      const paras = items.map(x => `<p>${x}</p>`).join(""), list = `<ol>${items.map(x => `<li>${x}</li>`).join("")}</ol>`;
+      if (kind === "def") out += box("def", items.length > 1 ? "Definitions" : "Definition", paras);
+      else if (kind === "rule") out += box("rule", "Key rule", paras);
+      else if (kind === "how") out += items.length > 1 ? box("how", "Method", list) : paras;   // one line is not a method
+      items = []; kind = "";
+    };
+    const add = (k, line) => { if (k !== kind) flush(); kind = k; items.push(line); };
     for (const line of text.split("\n").map(s => s.trim()).filter(Boolean)) {
-      if (line.startsWith("! ")) { flush(); out += `<p>${line.slice(2)}</p>`; }
-      else if (line.startsWith("= ")) { flush(); out += `<p class="rule"><strong>${line.slice(2)}</strong></p>`; }
+      if (line.startsWith("def ")) add("def", line.slice(4));
+      else if (line.startsWith("= ")) add("rule", line.slice(2));
+      else if (line.startsWith("! ")) { flush(); out += `<p>${line.slice(2)}</p>`; }
       else if (line.startsWith("eg ")) { flush(); out += `<p class="eg"><em>For example:</em> ${line.slice(3)}</p>`; }
-      else steps.push(line);
+      else add("how", line);
     }
     flush();
     return out;
@@ -334,11 +344,11 @@
   ]);
 
   P("geometry-and-measure-scale-drawings-and-bearings", [
-    [`! A scale of 1 cm : 10 km means 1 cm on the drawing is 10 km for real.
+    [`def A scale of 1 cm : 10 km means 1 cm on the drawing is 10 km for real.
       = Real to drawing: ÷ the scale
       = Drawing to real: × the scale
-      ! A bearing is an angle from North. Turn clockwise. Write 3 figures. 45° is 045°.
-      ! To go back, turn round. The bearing changes by 180°.
+      def A bearing is an angle from North. Turn clockwise. Write 3 figures. 45° is 045°.
+      = To go back, turn round. The bearing changes by 180°.
       Less than 180°? Add 180°.
       180° or more? Take away 180°.
       eg 065° back is 245°.
@@ -347,7 +357,7 @@
   ]);
 
   P("geometry-and-measure-task-precedence-diagrams", [
-    [`! A job is split into tasks. Some tasks cannot start until others finish.
+    [`def A job is split into tasks. Some tasks cannot start until others finish.
       In the table, the preceding task is the one that must finish first.
       None means the task can start straight away.
       ! In the diagram each task is a box. The letter is on top. The time is below.

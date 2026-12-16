@@ -3,7 +3,7 @@
   const P = (id, list) => { window.PLAIN[id] = list; };
 
   P("numeracy-currency-exchange", [
-    [`! The exchange rate tells you how much foreign money you get for £1.
+    [`def The exchange rate tells you how much foreign money you get for £1.
       = Pounds to foreign money: × the rate
       = Foreign money to pounds: ÷ the rate
       eg £1 = €1.15. £100 gives 100 × 1.15 = €115.`,
@@ -32,7 +32,7 @@
   ]);
 
   P("numeracy-appreciation-and-depreciation", [
-    [`! A multiplier is one number you times by to make an amount go up or down.
+    [`def A multiplier is one number you times by to make an amount go up or down.
       Going up: add the percentage to 100.
       Then divide by 100.
       eg up 7%: 100 + 7 = 107. 107 ÷ 100 = 1.07`,
@@ -45,13 +45,13 @@
       Times the starting amount by it. That is the new amount.
       eg £40 up 12%: 40 × 1.12 = £44.80`,
       "Do not stop at 12% of £40. That is only the extra, not the new price."],
-    [`! Appreciation means the value goes UP.
+    [`def Appreciation means the value goes UP.
       Find the multiplier (more than 1).
       Times by it once for each year.
       = new value = start × multiplier^years
       eg £100 up 10% for 2 years: 100 × 1.1 × 1.1 = £121`,
       "Each year works on the new amount. Round your answer the way the question asks."],
-    [`! Depreciation means the value goes DOWN.
+    [`def Depreciation means the value goes DOWN.
       Find the multiplier (less than 1).
       Times by it once for each year.
       eg £100 down 10% for 2 years: 100 × 0.9 × 0.9 = £81`,
@@ -76,7 +76,7 @@
       Make the fraction simpler.
       eg 90° is 90/360 = 1/4`,
       "If it asks for a fraction, give a fraction, not a number of people."],
-    [`! All the angles in a pie chart add up to 360°.
+    [`= All the angles in a pie chart add up to 360°.
       Add the angles you know.
       Take that away from 360.
       eg 150 + 120 = 270. 360 − 270 = 90°`,
@@ -99,7 +99,7 @@
       "Show your working. \"Yes\" on its own gets no marks."]
   ]);
 
-  const niBands = `! National Insurance (NI) is money taken from your pay.
+  const niBands = `def National Insurance (NI) is money taken from your pay.
       ! You pay nothing on the first part. The question tells you the bands.`;
   P("finance-and-statistics-income-tax-and-national-insurance", [
     [`${niBands}
@@ -113,37 +113,37 @@
       Top band: pay − top of the middle band. Find its percentage.
       Add the two amounts.`,
       "Each band has its own percentage. Only charge it on the money in that band."],
-    [`! Income tax is also taken from your pay.
-      ! The first part is tax free. It is called the personal allowance.
+    [`def Income tax is also taken from your pay.
+      def The first part is tax free. It is called the personal allowance.
       Take off the personal allowance.
       Split the rest into the bands.
       Find the tax for each band. Add them.`,
       "Do not tax all of the pay. The first part is free."],
-    [`! Gross pay is pay before anything is taken off. Net pay is what you take home.
+    [`def Gross pay is pay before anything is taken off. Net pay is what you take home.
       Pension: a percentage of the gross pay.
       = Net pay = gross pay − NI − pension − tax`,
       "Work out the pension from the gross pay, before taking anything off."]
   ]);
 
   P("finance-and-statistics-comparing-data-sets", [
-    [`! The median is the middle number. Quartiles cut the list into quarters.
+    [`def The median is the middle number. Quartiles cut the list into quarters.
       Write the numbers in order, smallest first.
       Find the middle number. This is the median.
       Find the middle of the bottom half. This is Q1.
       Find the middle of the top half. This is Q3.
       ! Two middle numbers? Go half way between them.`,
       "Put the numbers in order FIRST."],
-    [`! A boxplot is a drawing of 5 numbers: lowest, Q1, median, Q3, highest.
+    [`def A boxplot is a drawing of 5 numbers: lowest, Q1, median, Q3, highest.
       Draw a number line.
       Draw a box from Q1 to Q3.
       Draw a line in the box at the median.
       Draw lines out to the lowest and highest numbers.`,
       "Crosses or dots alone get no marks. Draw the box and the lines."],
-    [`! The interquartile range (IQR) shows how spread out the middle numbers are.
+    [`def The interquartile range (IQR) shows how spread out the middle numbers are.
       = IQR = Q3 − Q1
-      ! A bigger IQR means more spread out.`,
+      = A bigger IQR means more spread out.`,
       "Say whose numbers are more spread out. For example: \"The times for Boat A are more spread out than for Boat B.\""],
-    [`! The mean is the average. The standard deviation shows how spread out the numbers are.
+    [`def The mean is the average. The standard deviation shows how spread out the numbers are.
       Add the numbers. Divide by how many. This is the mean.
       Take the mean from each number. Square each answer.
       Add the squares.
@@ -161,13 +161,13 @@
       Check what one small square is worth.
       To draw it: mark each point with a small cross. Join them with a ruler.`,
       "Check the value of one small square before you plot."],
-    [`! A scatter graph shows if two things are linked. Each pair is one cross. Do not join them.
-      ! Positive: both go up together. Negative: one goes up, the other goes down.
+    [`def A scatter graph shows if two things are linked. Each pair is one cross. Do not join them.
+      = Positive: both go up together. Negative: one goes up, the other goes down.
       Draw one straight line through the middle of the crosses.
       Keep some crosses above and some below.
       To estimate: go up to your line, then across.`,
       "Do not join the crosses. The line does not have to start at 0."],
-    [`! A stem and leaf diagram shows every number. The stem is the tens. The leaf is the units.
+    [`def A stem and leaf diagram shows every number. The stem is the tens. The leaf is the units.
       ! Read the key first. 2 | 1 means 21.
       The leaves are already in order. Count the leaves, not the stems.
       The middle leaf is the median.
@@ -178,7 +178,7 @@
   ]);
 
   P("finance-and-statistics-probability-and-expected-frequency", [
-    [`! Probability is the chance of something happening.
+    [`def Probability is the chance of something happening.
       = chance = number you want ÷ total number
       eg 3 red balls out of 10 balls: 3/10 = 0.3 = 30%`,
       "Do not write it as a ratio like 3 : 10. If something was taken out, the total is smaller."],
@@ -192,7 +192,7 @@
       Fill in every box.
       Count the boxes you want. Put this over the total number of boxes.`,
       "Count the boxes in YOUR table. Not every game has 36."],
-    [`! Expected means how many times you think it will happen.
+    [`def Expected means how many times you think it will happen.
       = expected = chance × number of tries
       eg chance 1/5, 100 tries: 100 ÷ 5 = 20 times`,
       "Times the chance by the number of tries. Do not divide the tries by something else."],
@@ -205,7 +205,7 @@
 
   P("geometry-and-measure-pythagoras-theorem", [
     [`! This works for triangles with a square corner (a right angle).
-      ! The longest side is opposite the square corner. It is called the hypotenuse.
+      def The longest side is opposite the square corner. It is called the hypotenuse.
       Square the two short sides (times each by itself).
       ADD them.
       Press √.
@@ -218,7 +218,7 @@
       Press √.
       eg 25 − 9 = 16. √16 = 4`,
       "Take away, and put the longest side first."],
-    [`! An isosceles triangle has 2 sides the same length.
+    [`def An isosceles triangle has 2 sides the same length.
       Draw a line straight down the middle. Now you have a right-angled triangle.
       Use HALF the base.
       Take away to find the height.
