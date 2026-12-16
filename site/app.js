@@ -1255,6 +1255,7 @@
       if (!clear.dataset.sure) { clear.dataset.sure = "1"; clear.textContent = "Tap again to delete everything"; return; }
       try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
       window.EXAMS.clear();
+      window.OUTCOMES_PAGE.clear();
       store = {done: {}, flags: {}, tests: [], best: {}};
       results();
     });
@@ -1265,7 +1266,7 @@
     stopClock(); test = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const [page = "", arg, sub] = location.hash.replace(/^#\/?/, "").split("/");
-    const pages = {"": home, learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, revise: () => revise(arg), exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
+    const pages = {"": home, outcomes: () => window.OUTCOMES_PAGE.page(app, arg), learn: () => arg ? lessonPage(arg, sub) : learn(), practice, topic: () => topic(arg, sub), gaps: () => arg ? gapTopic(arg) : gaps(), test: testSetup, revise: () => revise(arg), exams: () => window.EXAMS.page(app, arg, sub), gym, scaffolds, results};
     const inLesson = page === "learn" && !!arg;
     document.body.classList.toggle("wide", inLesson);
     if (!inLesson) document.body.classList.remove("teaching");

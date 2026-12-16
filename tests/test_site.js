@@ -205,6 +205,24 @@ console.log(`${questions} questions, ${wrongs} common errors, ${GAPS.length} gap
   expect(!C.mark("7.8", part, {}).ok && !C.mark("7.4", part, {}).ok && !C.mark("", part, {}).ok && !C.mark("x", part, {}).ok, "readings outside it are not");
   expect(!C.mark("7.8", {a: 7.65}, {exact: true}).ok, "no tolerance on an ordinary answer");
 }
+// learning outcomes: every lesson and question type link exists, and every past paper code has an outcome
+{
+  require("../site/outcomes_data.js");
+  require("../site/outcomes.js");
+  require("../site/data/papers.js");
+  const {BANK, PAPERS, OUTCOMES_PAGE} = global.window;
+  const used = new Set();
+  let count = 0;
+  for (const u of OUTCOMES_PAGE.resolve(BANK)) for (const t of u.topics) for (const o of t.outcomes) {
+    count++;
+    used.add(o.code);
+    for (const [id, s] of o.lessons) if (!((BANK.lessons.find(l => l.id === id) || {}).sections || [])[s - 1]) fails.push(`outcome lesson ${id} ${s}`);
+    for (const [id, i] of o.practice) if (!((BANK.topics.find(x => x.id === id) || {}).levels || [])[i]) fails.push(`outcome practice ${id} ${i}`);
+    if (!o.practice.length) fails.push(`outcome without practice: ${o.text}`);
+  }
+  for (const q of Object.values(PAPERS.questions)) for (const c of q.codes) if (!used.has(c)) fails.push(`past paper code with no outcome: ${c}`);
+  console.log(`${count} learning outcomes checked`);
+}
 if (fails.length) {
   console.log(`${fails.length} FAILURES`);
   console.log(fails.slice(0, 40).join("\n"));

@@ -298,3 +298,18 @@ figure .drawing{font-size:17px}figure .drawing .hi{font-size:20px}
 .keytag{display:block;color:color-mix(in srgb,var(--k) 70%,var(--ink));font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .keybox p{margin:4px 0}.keybox ol{margin:4px 0;padding-left:22px}
 details.more{margin:10px 0}details.more>summary{cursor:pointer;color:var(--soft);font-weight:600}
+
+/* Learning outcomes page (outcomes.js) */
+.lo-tabs{margin-bottom:8px}
+.lo-print{margin-left:8px}
+.lo-topic{margin:20px 0 8px}
+.lo{margin-bottom:10px;break-inside:avoid}
+.lo-text{margin:0 0 8px;font-weight:600}
+.lo-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:4px 0}
+.lo-links span{min-width:6.5em;color:var(--soft);font-weight:700}
+.lo-rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lo-rate .btn{font-size:13px;padding:4px 12px}
+.lo-rate .r.on{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.lo-rate .a.on{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.lo-rate .g.on{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+@media print{header,.lo-tabs,.lo-print{display:none}}
