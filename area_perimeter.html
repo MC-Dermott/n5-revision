@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area or Perimeter?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>(()=>{try{const s=JSON.parse(localStorage.getItem("n5apps-revision-v1")||"{}");document.documentElement.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()</script>
+<style>
+  
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);margin:0}
+  header h1{margin:0;font-size:1.3rem}
+  .stats{display:flex;gap:18px;font-size:1.05rem}
+  .stats b{font-size:1.25rem}
+  .tools{display:flex;gap:8px}
+  .tools button{background:var(--tint);color:var(--ink);border:1px solid var(--line);border:0;border-radius:8px;padding:8px 12px;font-size:.95rem;cursor:pointer}
+  .tools button:hover{border-color:var(--accent)}
+  main{max-width:960px;margin:0 auto;padding:22px}
+  .reminder{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .rem{border-radius:14px;padding:12px 16px;font-size:1.05rem;line-height:1.35}
+  .rem.area{background:var(--area-bg);border:2px solid var(--area)}
+  .rem.peri{background:var(--peri-bg);border:2px solid var(--peri)}
+  .rem h3{margin:0 0 4px;font-size:1.15rem}
+  .rem.area h3{color:var(--area)} .rem.peri h3{color:var(--peri)}
+  .card{background:var(--card);border-radius:18px;padding:30px 30px 26px;box-shadow:0 4px 18px rgba(15,23,42,.1)}
+  .qnum{color:var(--soft);font-size:.95rem;margin-bottom:8px}
+  .context{font-size:2rem;line-height:1.35;margin:0 0 26px;font-weight:500}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .choices button{font-size:1.8rem;font-weight:700;padding:22px 10px;border-radius:14px;border:3px solid;cursor:pointer;transition:transform .08s}
+  .choices button:hover:not(:disabled){transform:translateY(-2px)}
+  .choices button:disabled{cursor:default;opacity:.55}
+  #btnArea{background:var(--area-bg);border-color:var(--area);color:var(--area)}
+  #btnPeri{background:var(--peri-bg);border-color:var(--peri);color:var(--peri)}
+  .choices button.picked{opacity:1;box-shadow:0 0 0 4px rgba(15,23,42,.25)}
+  .feedback{display:none;margin-top:22px;border-radius:14px;padding:16px 20px;font-size:1.3rem;line-height:1.4}
+  .feedback.good{display:block;background:var(--good-bg);border:2px solid var(--good)}
+  .feedback.bad{display:block;background:var(--bad-bg);border:2px solid var(--bad)}
+  .feedback .verdict{font-weight:700;font-size:1.5rem;margin-bottom:4px}
+  .feedback.good .verdict{color:var(--good)} .feedback.bad .verdict{color:var(--bad)}
+  .next{display:none;margin-top:18px;font-size:1.3rem;font-weight:700;padding:12px 28px;border:0;border-radius:12px;background:#1e293b;color:#fff;cursor:pointer}
+  .next:hover{background:#334155}
+  .hint{margin-top:16px;color:var(--soft);font-size:.95rem}
+  body.big .context{font-size:2.8rem} body.big .choices button{font-size:2.4rem;padding:30px 10px}
+  body.big .feedback{font-size:1.8rem} body.big .rem{font-size:1.3rem}
+  body.hideRem .reminder{display:none}
+  @media (max-width:640px){
+    .context{font-size:1.5rem}.choices button{font-size:1.4rem}.reminder{grid-template-columns:1fr}
+  }
+:root{--area:#2563eb;--area-bg:#e8f0ff;--peri:#d9480f;--peri-bg:#fff0e8}:root[data-theme=dark]{--area:#7aa7ff;--area-bg:#172240;--peri:#ff9a5c;--peri-bg:#3a2316}.card{box-shadow:none;border:1px solid var(--line)}.next{background:var(--accent)!important;color:var(--accent-ink)!important}.feedback.good,.feedback.bad{color:var(--ink)}.feedback.good{background:var(--good-bg)}.feedback.bad{background:var(--bad-bg)}.rem.area{background:var(--area-bg)}.rem.peri{background:var(--peri-bg)}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.feedback.good .verdict{color:var(--good)}.feedback.bad .verdict{color:var(--bad)}</style>
+</head>
+<body>
+<header>
+  <a href="index.html#/learn">← Lessons</a>
+  <h1>Area or Perimeter?</h1>
+  <div class="stats">
+    <div>Score <b id="score">0</b> / <b id="played">0</b></div>
+    <div>Streak <b id="streak">0</b></div>
+  </div>
+  <div class="tools">
+    <button id="tglRem">Hide reminders</button>
+    <button id="tglBig">Big text</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+
+<main>
+  <div class="reminder">
+    <div class="rem area"><h3>Area</h3>The space <b>inside</b> a shape. Covering it, filling it. Units like m², cm².</div>
+    <div class="rem peri"><h3>Perimeter</h3>The distance <b>around the edge</b> of a shape. Units like m, cm.</div>
+  </div>
+
+  <div class="card">
+    <div class="qnum" id="qnum"></div>
+    <p class="context" id="context"></p>
+    <div class="choices">
+      <button id="btnArea">Area</button>
+      <button id="btnPeri">Perimeter</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="next">Next &rarr;</button>
+    <div class="hint">Keyboard: press <b>A</b> for area, <b>P</b> for perimeter, <b>Enter</b> or <b>Space</b> for next.</div>
+  </div>
+</main>
+
+<script>
+/* ---------- random helpers ---------- */
+const rnd = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick = arr=>arr[Math.floor(Math.random()*arr.length)];
+const NAMES = ["Amy","Callum","Priya","Jack","Fatima","Ross","Chloe","Ewan","Zara","Liam","Mia","Kai","Nadia","Ben","Isla","Omar","Sophie","Dylan","Hana","Euan"];
+
+/* Each context: type ("area"|"peri"), text, why.
+   Placeholders: {n} name, {a} {b} {c} numbers (a>b), {u} unit (m or cm as given by "u"). */
+const CONTEXTS = [
+  // ---- PERIMETER: going around / edges / lengths of border ----
+  {t:"peri", u:"m", text:"{n} is putting a fence around a rectangular garden that is {a} m long and {b} m wide. {n} needs to know how much fencing to buy.", why:"Fencing goes around the edge of the garden."},
+  {t:"peri", u:"m", text:"A school is putting up bunting along all four edges of the {a} m by {b} m playground.", why:"Bunting runs along the edges, so you need the distance around."},
+  {t:"peri", u:"cm", text:"{n} is gluing a ribbon around the edge of a rectangular photo frame, {a} cm by {b} cm.", why:"The ribbon goes around the edge of the frame."},
+  {t:"peri", u:"m", text:"A farmer wants to know how far a sheepdog runs if it goes once around the edge of a rectangular field, {a} m by {b} m.", why:"Going once around the edge is a distance around: the perimeter."},
+  {t:"peri", u:"m", text:"{n} is putting a border of edging stones around a flower bed, {a} m by {b} m.", why:"Edging stones go along the outside edge of the bed."},
+  {t:"peri", u:"m", text:"A running track is a rectangle {a} m by {b} m. {n} runs 3 laps. How far did {n} run?", why:"One lap is the distance around the track: the perimeter."},
+  {t:"peri", u:"cm", text:"{n} is sewing lace trim along the edges of a rectangular tablecloth, {a} cm by {b} cm.", why:"Trim sewn along the edges means the distance around."},
+  {t:"peri", u:"m", text:"A builder is fitting skirting board along the bottom of every wall of a {a} m by {b} m room.", why:"Skirting board goes along the walls, which is the distance around the room."},
+  {t:"peri", u:"m", text:"{n} wants to put a string of fairy lights around the edge of a {a} m by {b} m patio.", why:"The lights go around the edge of the patio."},
+  {t:"peri", u:"m", text:"A rope is tied around the outside of a rectangular boxing ring, {a} m by {a} m.", why:"A rope round the outside is a distance around: the perimeter."},
+  {t:"peri", u:"cm", text:"{n} is putting masking tape around the edges of a rectangular window, {a} cm by {b} cm, before painting the frame.", why:"The tape goes along the edges."},
+  {t:"peri", u:"m", text:"The council is putting a hedge along the boundary of a rectangular park, {a} m by {b} m.", why:"A boundary is the edge, so you need the distance around."},
+  {t:"peri", u:"cm", text:"{n} is making a picture frame from wood strips for a rectangular picture, {a} cm by {b} cm. How much wood is needed?", why:"The strips go around the edge of the picture."},
+  {t:"peri", u:"m", text:"A swimming pool is {a} m long and {b} m wide. A rope of floats is put around the edge of the pool.", why:"The rope goes around the edge of the pool."},
+
+  // ---- AREA: covering / filling / amount of surface ----
+  {t:"area", u:"m", text:"{n} is laying turf to cover a rectangular lawn that is {a} m long and {b} m wide. {n} needs to know how much turf to buy.", why:"Turf covers the whole surface of the lawn."},
+  {t:"area", u:"m", text:"A decorator is painting one wall that is {a} m wide and {b} m high.", why:"Paint covers the whole surface of the wall."},
+  {t:"area", u:"m", text:"{n} is buying carpet to cover the floor of a bedroom, {a} m by {b} m.", why:"Carpet covers the whole floor."},
+  {t:"area", u:"cm", text:"{n} is covering a rectangular noticeboard, {a} cm by {b} cm, with wrapping paper.", why:"The paper covers the whole surface of the board."},
+  {t:"area", u:"m", text:"A farmer is spreading fertiliser over a rectangular field, {a} m by {b} m. The fertiliser is sold by the square metre.", why:"Fertiliser covers the whole field, and square metres measure area."},
+  {t:"area", u:"m", text:"{n} is tiling the floor of a bathroom, {a} m by {b} m.", why:"Tiles cover the whole floor."},
+  {t:"area", u:"m", text:"A school is buying artificial grass to cover a rectangular sports pitch, {a} m by {b} m.", why:"Grass covers the whole surface of the pitch."},
+  {t:"area", u:"cm", text:"{n} is painting a rectangular poster, {a} cm by {b} cm, completely in blue.", why:"Painting it completely means covering the whole surface."},
+  {t:"area", u:"m", text:"A car park is {a} m by {b} m. It needs to be resurfaced with tarmac.", why:"Tarmac covers the whole surface of the car park."},
+  {t:"area", u:"m", text:"{n} is buying paving slabs to cover a rectangular patio, {a} m by {b} m.", why:"Slabs cover the whole patio."},
+  {t:"area", u:"cm", text:"{n} is covering the top of a rectangular table, {a} cm by {b} cm, with sticky-back plastic.", why:"The plastic covers the whole top of the table."},
+  {t:"area", u:"m", text:"How much glass is needed for a rectangular window that is {b} m wide and {a} m high?", why:"The glass fills the whole window, so it is the space inside."},
+  {t:"area", u:"m", text:"A farmer wants to know how much grazing land a rectangular field, {a} m by {b} m, gives her sheep.", why:"Grazing land is the space inside the field."},
+  {t:"area", u:"m", text:"{n} is laying a vinyl floor over the whole of a {a} m by {b} m kitchen.", why:"Vinyl flooring covers the whole floor."},
+
+  // ---- No-number / mixed-sense contexts (ask them to think about the idea) ----
+  {t:"peri", u:"m", text:"Which would you need to find to work out the length of wire needed to go around a rectangular allotment?", why:"Wire that goes around is a length around the edge."},
+  {t:"area", u:"m", text:"Which would you need to find to work out how much paint is needed for a rectangular ceiling?", why:"Paint covers a surface, so you need the space inside."},
+  {t:"peri", u:"m", text:"{n} walks all the way around the edge of a rectangular playing field, {a} m by {b} m, on a sponsored walk.", why:"Walking round the edge is a distance around: the perimeter."},
+  {t:"area", u:"m", text:"{n} is working out how many square tiles are needed to cover a rectangular wall, {a} m by {b} m.", why:"Tiles cover the surface, so it is area."},
+  {t:"peri", u:"cm", text:"{n} is putting a metal strip around the outside edge of a rectangular tray, {a} cm by {b} cm.", why:"The strip goes around the edge."},
+  {t:"area", u:"cm", text:"A rectangular sheet of card, {a} cm by {b} cm, is to be covered completely in glitter.", why:"Covering the whole sheet means the space inside: area."}
+];
+
+/* ---------- state ---------- */
+let deck = [], current = null, answered = false, played = 0, score = 0, streak = 0;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function refillDeck(){
+  // alternate types as evenly as possible so it isn't predictable
+  deck = shuffle(CONTEXTS.map((c,i)=>i));
+}
+
+function fill(c){
+  const n = pick(NAMES);
+  let b = rnd(3,12), a = b + rnd(1,10);
+  if(c.u==="cm"){ b = rnd(4,20); a = b + rnd(2,20); }
+  if(c.u==="m" && Math.random()<.4){ b = rnd(10,40); a = b + rnd(5,40); }
+  return c.text.replace(/\{n\}/g,n).replace(/\{a\}/g,a).replace(/\{b\}/g,b);
+}
+
+function nextQuestion(){
+  if(deck.length===0) refillDeck();
+  const idx = deck.pop();
+  current = {c:CONTEXTS[idx], text: fill(CONTEXTS[idx])};
+  answered = false;
+  document.getElementById("qnum").textContent = "Question " + (played+1);
+  document.getElementById("context").textContent = current.text;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback"; fb.innerHTML = "";
+  document.getElementById("next").style.display = "none";
+  for(const id of ["btnArea","btnPeri"]){
+    const b = document.getElementById(id); b.disabled = false; b.classList.remove("picked");
+  }
+}
+
+function answer(choice){
+  if(answered) return;
+  answered = true;
+  const right = current.c.t;
+  const ok = choice===right;
+  played++; if(ok){score++; streak++;} else streak=0;
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback " + (ok?"good":"bad");
+  const name = right==="area" ? "area" : "perimeter";
+  const unit = current.c.u==="cm" ? (right==="area" ? "cm²" : "cm") : (right==="area" ? "m²" : "m");
+  fb.innerHTML = '<div class="verdict">' + (ok ? "Correct!" : "Not quite.") + '</div>' +
+    'This one is <b>' + name + '</b>. ' + current.c.why +
+    '<br>The answer would be measured in <b>' + unit + '</b>.';
+  for(const id of ["btnArea","btnPeri"]) document.getElementById(id).disabled = true;
+  document.getElementById(choice==="area"?"btnArea":"btnPeri").classList.add("picked");
+  document.getElementById("next").style.display = "inline-block";
+  document.getElementById("score").textContent = score;
+  document.getElementById("played").textContent = played;
+  document.getElementById("streak").textContent = streak;
+}
+
+document.getElementById("btnArea").onclick = ()=>answer("area");
+document.getElementById("btnPeri").onclick = ()=>answer("peri");
+document.getElementById("next").onclick = nextQuestion;
+document.getElementById("reset").onclick = ()=>{
+  played=score=streak=0;
+  for(const id of ["score","played","streak"]) document.getElementById(id).textContent = 0;
+  refillDeck(); nextQuestion();
+};
+document.getElementById("tglBig").onclick = ()=>document.body.classList.toggle("big");
+document.getElementById("tglRem").onclick = e=>{
+  document.body.classList.toggle("hideRem");
+  e.target.textContent = document.body.classList.contains("hideRem") ? "Show reminders" : "Hide reminders";
+};
+document.addEventListener("keydown", e=>{
+  const k = e.key.toLowerCase();
+  if(!answered){ if(k==="a") answer("area"); else if(k==="p") answer("peri"); }
+  else if(k==="enter" || k===" "){ e.preventDefault(); nextQuestion(); }
+});
+
+refillDeck(); nextQuestion();
+</script>
+</body>
+</html>
