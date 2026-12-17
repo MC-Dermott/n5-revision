@@ -223,6 +223,11 @@ console.log(`${questions} questions, ${wrongs} common errors, ${GAPS.length} gap
   for (const q of Object.values(PAPERS.questions)) for (const c of q.codes) if (!used.has(c)) fails.push(`past paper code with no outcome: ${c}`);
   console.log(`${count} learning outcomes checked`);
 }
+require(path.join(site, "exam_tips.js"));
+for (const [id, tips] of Object.entries(global.window.EXAM_TIPS)) {
+  const titles = ((BANK.lessons.find(l => l.id === id) || {}).sections || []).map(s => s.title);
+  for (const title of Object.keys(tips)) if (!titles.includes(title)) fails.push(`exam tip with no section: ${id} / ${title}`);
+}
 if (fails.length) {
   console.log(`${fails.length} FAILURES`);
   console.log(fails.slice(0, 40).join("\n"));

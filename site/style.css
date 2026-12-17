@@ -313,3 +313,6 @@ details.more{margin:10px 0}details.more>summary{cursor:pointer;color:var(--soft)
 .lo-rate .a.on{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
 .lo-rate .g.on{background:var(--good-bg);border-color:var(--good);color:var(--good)}
 @media print{header,.rv-tabs,.lo-tabs,.lo-print{display:none}}
+
+.examtip{border:2px dashed var(--accent);background:var(--tint);border-radius:12px;padding:12px 16px;margin:14px 0}
+.examtip p{margin:4px 0 0;font-weight:700;font-size:17px}

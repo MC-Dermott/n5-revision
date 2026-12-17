@@ -544,6 +544,8 @@
       });
       for (const name of sims.filter(s => labNames.has(s))) window.SIMS[name](add(block, "div", {class: "card q"}));
       if (x.keyIdea) add(block, "div", {class: "keyidea"}, `<div class="kicker">Remember</div>${esc(x.keyIdea)}`);
+      const tip = ((window.EXAM_TIPS || {})[lesson.id] || {})[section.title];
+      if (tip) add(block, "div", {class: "examtip"}, `<div class="kicker">✏️ Exam tip</div><p>${esc(tip)}</p>`);
       if (x.why) add(block, "details", {class: "card q"}, `<summary>Why? ${esc(x.why[0])}</summary><p>${esc(x.why[1])}</p>`);
       if (section.warnings.length) {
         add(block, "details", {class: "card q tips"},
