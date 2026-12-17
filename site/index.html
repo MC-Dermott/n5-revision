@@ -17,7 +17,7 @@
     </div>
   </div>
   <nav class="wrap" id="nav">
-    <a href="#/learn">Learn</a><a href="#/practice">Practice</a><a href="#/gaps">Gap Buster</a><a href="#/test">Test</a><a href="#/revise">Revise</a><a href="#/gym">Skill Gym</a><a href="#/scaffolds">Scaffolds</a><a href="#/results">Results</a><a href="https://n5-live.n5maths-live.workers.dev/live/join" target="_blank" rel="noopener">Class question</a><a id="teacherView" href="https://n5-live.n5maths-live.workers.dev/live/present">Teacher view</a>
+    <a href="#/learn">Learn</a><a href="#/practice">Practice</a><a href="#/gaps">Gap Buster</a><a href="#/test">Test</a><a href="#/revise">Revise</a><a href="#/gym">Skill Gym</a><a href="#/scaffolds">Scaffolds</a><a href="#/results">Results</a><a href="https://n5-live.n5maths-live.workers.dev/live/join" target="_blank" rel="noopener">Class question</a><a id="teacherView" href="live/present.html" hidden>Teacher view</a>
   </nav>
 </header>
 <main class="wrap" id="app"><noscript>This site needs JavaScript switched on.</noscript></main>
@@ -49,6 +49,7 @@
 <script src="never_miss.js"></script>
 <script src="extras.js"></script>
 <script src="exam_tips.js"></script>
+<script src="difficulty.js"></script>
 <script src="ratio_sims.js"></script>
 <script src="finance_sims.js"></script>
 <script src="stats_labs.js"></script>
@@ -66,6 +67,6 @@
 <script src="outcomes.js"></script>
 <script src="app.js"></script>
 <script src="search.js"></script>
-<script>if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) document.getElementById("teacherView").href = "live/present.html";</script>
+<script>if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) document.getElementById("teacherView").hidden = false;</script>
 </body>
 </html>

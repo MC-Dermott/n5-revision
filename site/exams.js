@@ -34,6 +34,7 @@
   const name = q => `${paperName(q)} Question ${q.n}`;
   const marksText = n => `${n} mark${n === 1 ? "" : "s"}`;
   const calc = q => higher ? "" : q.paper === 1 ? `<span class="pill warn">No calculator</span>` : `<span class="pill">Calculator</span>`;
+  const level = q => higher || !window.DIFFICULTY ? "" : window.DIFFICULTY.paper(q.year, q.paper, q.n);
   const years = [...new Set(Object.values(Q).map(q => q.year))].sort((a, b) => b - a);
   const inPaper = (y, p) => Object.keys(Q).filter(k => Q[k].year === y && Q[k].paper === p).sort((a, b) => Q[a].n - Q[b].n);
   const inTopic = t => Object.keys(Q).filter(k => Q[k].codes.some(c => t.codes.includes(c)))
@@ -133,7 +134,7 @@
       boxes[k].addEventListener("change", () => { if (boxes[k].checked) picked.add(k); else picked.delete(k); update(); });
       add(row, "strong", {}, name(q));
       add(row, "span", {class: "soft small"}, marksText(total(q)));
-      add(row, "span", {}, calc(q) + (q.software ? `<span class="pill">Needs a computer</span>` : ""));
+      add(row, "span", {}, calc(q) + level(q) + (q.software ? `<span class="pill">Needs a computer</span>` : ""));
       if (d) add(row, "span", {class: "pill ex-last"}, `Last time ${d.score}/${d.total}`);
     }
     update();
@@ -174,7 +175,7 @@
     for (const k of set.keys) {
       const q = Q[k];
       const card = add(app, "article", {class: "card q ex-q"});
-      add(card, "div", {class: "head"}, `<h2>${name(q)}</h2><span><span class="pill">${marksText(total(q))}</span> ${calc(q)}</span>`);
+      add(card, "div", {class: "head"}, `<h2>${name(q)}</h2><span><span class="pill">${marksText(total(q))}</span> ${calc(q)} ${level(q)}</span>`);
       questionBits(card, q, true);
     }
     const end = add(app, "div", {class: "row"});

@@ -223,6 +223,16 @@ console.log(`${questions} questions, ${wrongs} common errors, ${GAPS.length} gap
   for (const q of Object.values(PAPERS.questions)) for (const c of q.codes) if (!used.has(c)) fails.push(`past paper code with no outcome: ${c}`);
   console.log(`${count} learning outcomes checked`);
 }
+require(path.join(site, "data/papers.js"));
+require(path.join(site, "difficulty.js"));
+for (const [paper, set] of Object.entries(global.window.DIFFICULTY.HARD)) for (const [n, parts] of Object.entries(set)) {
+  const q = global.window.PAPERS.questions[`${paper}-${n}`];
+  const have = q ? q.scheme.marks.map(m => m[0]) : [];
+  if (!q) fails.push(`difficulty: no question ${paper}-${n}`);
+  else for (const p of parts) if (!have.some(h => String(h).startsWith(p))) fails.push(`difficulty: no part ${paper}-${n}(${p})`);
+}
+for (const s of global.window.DIFFICULTY.SKILLS)
+  if (!BANK.topics.some(t => t.levels.some(l => l.name === s))) fails.push(`difficulty: no skill ${s}`);
 require(path.join(site, "exam_tips.js"));
 for (const [id, tips] of Object.entries(global.window.EXAM_TIPS)) {
   const titles = ((BANK.lessons.find(l => l.id === id) || {}).sections || []).map(s => s.title);

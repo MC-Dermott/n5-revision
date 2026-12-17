@@ -88,7 +88,7 @@
     const head = add(card, "div", {class: "head"});
     add(head, "h3", {}, `${number} · ${esc(t.name)}`);
     const right = add(head, "div", {class: "row"});
-    if (q.ch) add(right, "span", {class: "pill hard"}, "🔥 Challenging");
+    right.insertAdjacentHTML("beforeend", window.DIFFICULTY.practice(q, l.name));
     calcPill(right, levelMode(l) === "nocalc");
     add(right, "span", {class: "pill"}, esc(l.name));
     const flag = button(right, store.flags[q.id] ? "⚑ Flagged" : "⚐ Flag", () => {
@@ -691,6 +691,7 @@
       box.checked = !!store.pp[l.url];
       box.addEventListener("change", () => { if (box.checked) store.pp[l.url] = true; else delete store.pp[l.url]; save(); update(); });
       add(r, "strong", {}, esc(l.label));
+      r.insertAdjacentHTML("beforeend", window.DIFFICULTY.link(l.label));
       add(r, "a", {class: "btn", href: l.url, target: "_blank", rel: "noopener"}, "Open question ↗");
     }
     update();
